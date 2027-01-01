@@ -1,9 +1,32 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><!-- sparkle-sign-warning:
+IMPORTANT: This file was signed by Sparkle. Any modifications to this file requires re-signing this file with generate_appcast or sign_update! The signed signature will be embedded at the end of this file.
+--><rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <title>Antara</title>
         <link>https://github.com/sushildas100/Antaraa</link>
         <description>Antara for macOS updates</description>
         <language>en</language>
+        <sparkle:bundleIdentifier>com.sushil.antara</sparkle:bundleIdentifier>
+        <item>
+            <title>1.3.3</title>
+            <pubDate>Fri, 01 Jan 2027 19:15:10 +0000</pubDate>
+            <sparkle:fullReleaseNotesLink>https://github.com/sushildas100/Antaraa/releases/tag/v1.3.3</sparkle:fullReleaseNotesLink>
+            <sparkle:version>30</sparkle:version>
+            <sparkle:shortVersionString>1.3.3</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>15.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[Antara 1.3.3 is the first release of Antara for Mac, iPhone and iPad, developed by Sushil Kumar Das.
+
+## What's new
+
+- **A new look:** Antara's own name, logo and colours across the app, widgets and share cards.
+- **A logo for every festival:** the Antara logo dresses up for New Year, Sankranti, Holi, Eid, Diwali, Christmas and more. Tap it on Home for confetti.
+- **Its own updates:** Antara now checks its own releases.
+]]></description>
+            <enclosure url="https://github.com/sushildas100/Antaraa/releases/download/v1.3.3/Antara-1.3.3-build30-mac-arm64.dmg" length="29349450" type="application/octet-stream" sparkle:edSignature="khCw86S5K6N/Sn4Qn4MK9gbU5RZm9nHGfm2SdobacxvWhuF9QqURtFG3/KfGSlNitYsfRaJOaPaF5cNs+5SWDw=="></enclosure>
+        </item>
     </channel>
-</rss>
+</rss><!-- sparkle-signatures:
+edSignature: /iAtgqD+x4SblomYIpUplPXkB/lGsZugilDjoZZZ/EWrO458flWdoBDrOWD77pLr/yVoM0IYWhra3iBcvj0SDQ==
+length: 2023
+-->
