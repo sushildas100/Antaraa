@@ -18,6 +18,8 @@ enum AntaraBrand {
 struct AntaraAboutHeader: View {
     let version: String
 
+    private var occasion: Occasion? { OccasionClock.shared.today }
+
     var body: some View {
         VStack(spacing: 6) {
             Image("bch-logo")
@@ -28,6 +30,8 @@ struct AntaraAboutHeader: View {
                 .foregroundStyle(.white)
                 .frame(width: 84, height: 84)
                 .background(AntaraBrand.gradient, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+                .festiveTile(occasion, side: 84)
+                .padding(.top, occasion == nil ? 0 : 30)
                 .accessibilityHidden(true)
                 .padding(.bottom, 8)
             Text(verbatim: "Antara")

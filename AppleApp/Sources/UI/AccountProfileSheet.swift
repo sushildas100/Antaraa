@@ -627,10 +627,14 @@ struct Avatar: View {
 /// A page's leading top-bar items: the Antara mark and, on the iPad, back and
 /// forward through the tab's pages, beside it as the Mac's titlebar has them.
 struct TopBarLeadingItems: ToolbarContent {
+    /// Off on a page that shows the mark itself.
+    var showsMark = true
     @Environment(\.pageHistory) private var history
 
     var body: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) { TopBarLeadingMark() }
+        if showsMark {
+            ToolbarItem(placement: .topBarLeading) { TopBarLeadingMark() }
+        }
         if let history {
             if #available(iOS 26.0, *) {
                 ToolbarSpacer(.fixed, placement: .topBarLeading)
@@ -673,11 +677,18 @@ struct PageHistoryButtons: View {
 /// Root-page brand mark: upstream FrostedTopBar's leading Antara logo,
 /// sized and positioned for native Apple navigation bars across all primary tabs.
 struct TopBarLeadingMark: View {
+    private var occasion: Occasion? { OccasionClock.shared.today }
+
     var body: some View {
         Image(.bchLogo)
             .resizable()
             .scaledToFit()
             .frame(width: 28, height: 18)
+            .festive(occasion, markHeight: 18)
+            // The bar gives an item its own size and no more, so the art,
+            // which overflows the mark, is given room here.
+            .padding(.top, occasion == nil ? 0 : 9)
+            .padding(.horizontal, occasion == nil ? 0 : 4)
             .accessibilityHidden(true)
     }
 }

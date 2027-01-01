@@ -70,9 +70,6 @@ extension SettingsView {
         }
 
         rows.group()
-        rows.row("GitHub", "source code", "website") {
-            webRow("GitHub", "https://github.com/sushildas100/Antaraa")
-        }
         rows.row("Developer", "contact", "author") {
             webRow("Developer", "https://github.com/sushildas100")
         }

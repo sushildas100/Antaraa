@@ -171,6 +171,7 @@ struct OnboardingView: View {
             .resizable()
             .scaledToFit()
             .frame(width: 46, height: 31)
+            .festive(OccasionClock.shared.today, markHeight: 31)
             .accessibilityHidden(true)
     }
 

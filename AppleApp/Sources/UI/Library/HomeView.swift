@@ -25,15 +25,21 @@ struct HomeView: View {
 
     @State private var chipState = HomeChipState()
     @State private var homeEditorPresented = false
+    /// Counts taps on the dressed-up mark; each sets off confetti.
+    @State private var confettiBurst = 0
+
+    private var occasion: Occasion? { OccasionClock.shared.today }
 
     var body: some View {
         PageStack {
             content
+                .overlay { FestiveConfetti(occasion: occasion, burst: confettiBurst) }
                 .navigationTitle(greetingTitle)
                 .toolbar {
                     #if os(iOS)
                     // Upstream FrostedTopBar's root-page leading Antara logo.
-                    TopBarLeadingItems()
+                    // On a festive day the page carries the mark, larger.
+                    TopBarLeadingItems(showsMark: occasion == nil)
                     if let recap = feed.recap, let entry = RecapStore.fresh(in: recap) {
                         RecapBadgeToolbarItem(entry: entry, page: recap)
                     }
@@ -192,11 +198,25 @@ struct HomeView: View {
         }
     }
 
+    /// The mark, dressed up for the day, at the head of the page.
+    @ViewBuilder
+    private var festiveMark: some View {
+        if let occasion {
+            FestiveHomeMark(occasion: occasion) { confettiBurst += 1 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 24)
+                .padding(.top, 8)
+        }
+    }
+
     @ViewBuilder
     private var content: some View {
         switch feed.phase {
         case .loading:
-            ScrollView { HomeFeedSkeleton() }
+            ScrollView {
+                festiveMark
+                HomeFeedSkeleton()
+            }
         case .failed(let message):
             EmptyStateView(
                 icon: Image(.bchMusicNote),
@@ -206,6 +226,7 @@ struct HomeView: View {
             ) { Task { await feed.load() } }
         case .loaded(let shelves):
             ScrollView {
+                festiveMark
                 if !feed.chips.isEmpty {
                     HomeChipBar(chips: feed.chips, state: chipState).padding(.top, 12)
                 }
