@@ -14,13 +14,13 @@ struct ReleaseNotesEntry: Identifiable {
 /// are not plain app versions (the Automix model releases, for example) and
 /// drafts or pre-releases are left out.
 enum ReleaseHistory {
-    private static let listURL = URL(string: "https://api.github.com/repos/bagumamartin/BitChord/releases?per_page=50")!
+    private static let listURL = URL(string: "https://api.github.com/repos/sushildas100/Antaraa/releases?per_page=50")!
 
     /// Releases newer than `installed` up to and including `through`.
     static func entries(after installed: String, through: String) async -> [ReleaseNotesEntry]? {
         var request = URLRequest(url: listURL, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 20)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
-        request.setValue("BitChord Apple updater", forHTTPHeaderField: "User-Agent")
+        request.setValue("Antara Apple updater", forHTTPHeaderField: "User-Agent")
         guard let session = ProxyTransport.shared.session(for: listURL),
               let (data, response) = try? await session.data(for: request),
               let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode),
@@ -32,7 +32,7 @@ enum ReleaseHistory {
             guard !payload.draft, !payload.prerelease,
                   payload.tag_name.range(of: #"^[vV]?\d+\.\d+\.\d+$"#, options: .regularExpression) != nil,
                   let page = URL(string: payload.html_url), page.scheme == "https", page.host == "github.com",
-                  page.path.hasPrefix("/bagumamartin/BitChord/releases/tag/") else { return nil }
+                  page.path.hasPrefix("/sushildas100/Antaraa/releases/tag/") else { return nil }
             let version = payload.tag_name.replacingOccurrences(of: "^[vV]", with: "", options: .regularExpression)
             let identity = ReleaseIdentity(version: version, build: nil)
             guard identity.compared(to: lower) == .newer,
@@ -100,9 +100,9 @@ struct ReleaseNotesSections: View {
                 Link("Release page", destination: entry.url).font(.footnote)
             } header: {
                 if let date = entry.publishedAt {
-                    Text("BitChord \(entry.version) · \(date.formatted(date: .abbreviated, time: .omitted))")
+                    Text("Antara \(entry.version) · \(date.formatted(date: .abbreviated, time: .omitted))")
                 } else {
-                    Text("BitChord \(entry.version)")
+                    Text("Antara \(entry.version)")
                 }
             }
         }

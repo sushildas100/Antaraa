@@ -62,7 +62,7 @@ struct OutputPickerSheet: View {
                     NSWorkspace.shared.open(url)
                 }
             }
-            .help("Choose an AirPlay speaker as the output in Sound settings, and BitChord plays there.")
+            .help("Choose an AirPlay speaker as the output in Sound settings, and Antara plays there.")
             Divider().padding(.horizontal, 8).padding(.vertical, 8)
             title("Chromecast and Google Cast")
             castRows
@@ -139,7 +139,7 @@ struct OutputPickerSheet: View {
         if let error = manager.error {
             Text(error).foregroundStyle(.red)
         } else if listed.isEmpty {
-            Text("Devices need to be on the same Wi‑Fi network, and BitChord needs Local Network access in Settings.")
+            Text("Devices need to be on the same Wi‑Fi network, and Antara needs Local Network access in Settings.")
         }
     }
 

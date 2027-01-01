@@ -228,7 +228,7 @@ final class LoginFlow {
         if let refusal { return refusal.summary }
         if reachedMusicOrigin {
             return signedInProfileAvailable
-                ? String(localized: "Choose your profile using the avatar, then tap Use This Profile to finish signing in to BitChord.")
+                ? String(localized: "Choose your profile using the avatar, then tap Use This Profile to finish signing in to Antara.")
                 : String(localized: "Finish signing in and selecting your profile, then tap Use This Profile.")
         }
         if let offOriginHost { return SignInNavigation.offSignInHostAdvice(host: offOriginHost) }

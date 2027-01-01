@@ -97,7 +97,7 @@ struct SMBLibraryView: View {
             EmptyStateView(
                 icon: Image(.bchLibrary),
                 title: "No network shares yet",
-                subtitle: "Connect to a server directly, mount a share in Finder on a Mac, or connect in the Files app, then add its folder here. BitChord reads it like any local folder — tags, covers, gapless playback and seek included.",
+                subtitle: "Connect to a server directly, mount a share in Finder on a Mac, or connect in the Files app, then add its folder here. Antara reads it like any local folder — tags, covers, gapless playback and seek included.",
                 buttonTitle: "Add Share"
             ) { showingSignIn = true }
         } else {

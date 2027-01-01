@@ -348,7 +348,7 @@ enum AutoBackupEngine {
         if nsError.domain == NSCocoaErrorDomain {
             switch nsError.code {
             case NSFileWriteNoPermissionError:
-                return String(localized: "The backup folder refused the write. Check that the folder is still shared with BitChord.")
+                return String(localized: "The backup folder refused the write. Check that the folder is still shared with Antara.")
             case NSFileWriteFileExistsError:
                 return String(localized: "A file with the same name already exists in the backup folder.")
             default:

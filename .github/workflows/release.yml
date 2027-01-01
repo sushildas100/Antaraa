@@ -122,7 +122,7 @@ jobs:
           [[ "$MODE" == draft ]] && flags+=(--draft)
           gh release create "$TAG" \
             --target "$GITHUB_SHA" \
-            --title "BitChord $VERSION" \
+            --title "Antara $VERSION" \
             --notes-file "$RUNNER_TEMP/release-body.md" \
             "${flags[@]}" \
             BitChord-$VERSION-build*-ios-unsigned.ipa \

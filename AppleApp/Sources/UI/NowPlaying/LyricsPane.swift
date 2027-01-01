@@ -714,7 +714,7 @@ struct LyricsPane: View {
         Task { @MainActor in
             let authorization = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
             guard authorization == .authorized else {
-                photoSaveMessage = String(localized: "Allow BitChord to add photos in Settings to save this card.")
+                photoSaveMessage = String(localized: "Allow Antara to add photos in Settings to save this card.")
                 showPhotoSaveAlert = true
                 return
             }
@@ -735,14 +735,14 @@ struct LyricsPane: View {
     private var attribution: String? {
         guard let sourceLabel, !sourceLabel.isEmpty else { return nil }
         if alignmentInProgress { return String(localized: "Lyrics by \(sourceLabel) · aligning locally…") }
-        if alignmentState == .complete { return String(localized: "Lyrics by \(sourceLabel) · fully synced locally by BitChord") }
-        if alignmentState == .partial { return String(localized: "Lyrics by \(sourceLabel) · partially synced locally by BitChord") }
+        if alignmentState == .complete { return String(localized: "Lyrics by \(sourceLabel) · fully synced locally by Antara") }
+        if alignmentState == .partial { return String(localized: "Lyrics by \(sourceLabel) · partially synced locally by Antara") }
         // Claim only what the audio actually timed. "Synced by BitChord" used
         // to appear when a single line matched; a part-timed lyric now says
         // how much, and a pass that matched nothing claims nothing.
         if let coverage = alignedLocally, coverage.timed > 0 {
-            if coverage.fraction >= 0.8 { return String(localized: "Lyrics by \(sourceLabel) · Synced by BitChord") }
-            return String(localized: "Lyrics by \(sourceLabel) · BitChord synced \(coverage.timed) of \(coverage.total) lines")
+            if coverage.fraction >= 0.8 { return String(localized: "Lyrics by \(sourceLabel) · Synced by Antara") }
+            return String(localized: "Lyrics by \(sourceLabel) · Antara synced \(coverage.timed) of \(coverage.total) lines")
         }
         let document = cache.document(for: lines)
         guard document.synced else { return String(localized: "Lyrics by \(sourceLabel) · unsynced") }

@@ -272,7 +272,7 @@ struct SavedPlaylistsView: View {
         }
         .sheet(item: $importDraft) { draft in
             PlaylistImportReviewView(draft: draft) { importError in
-                importMessage = importError ?? String(localized: "Playlist saved to BitChord. Reimporting this file will update the same playlist.")
+                importMessage = importError ?? String(localized: "Playlist saved to Antara. Reimporting this file will update the same playlist.")
                 showImportMessage = true
             }
         }

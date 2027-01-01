@@ -23,7 +23,7 @@ struct MediaWidgetEntry: TimelineEntry {
     /// Upstream's last-played fallback: the widget is never blank after a
     /// first play, so an empty snapshot renders the placeholder, not nothing.
     static let empty = MediaWidgetEntry(
-        date: .now, title: "BitChord", artist: String(localized: "Nothing queued"),
+        date: .now, title: "Antara", artist: String(localized: "Nothing queued"),
         playing: false, canNext: false, canPrevious: false,
         artwork: nil, hasSession: false
     )
@@ -263,7 +263,7 @@ struct BitChordMediaWidget: Widget {
         StaticConfiguration(kind: WidgetSnapshot.kind, provider: MediaWidgetProvider()) { entry in
             MediaWidgetView(entry: entry)
         }
-        .configurationDisplayName("BitChord")
+        .configurationDisplayName("Antara")
         .description("Now-playing state, transport controls, and a tap back into the player.")
         // systemSmall ~= upstream square, systemMedium ~= upstream wide (spec §9).
         .supportedFamilies([.systemSmall, .systemMedium])
@@ -319,7 +319,7 @@ struct BitChordPlaybackControl: ControlWidget {
             .disabled(!value.hasSession)
         }
         .displayName("Play or Pause")
-        .description("Play or pause what BitChord is playing.")
+        .description("Play or pause what Antara is playing.")
     }
 }
 
@@ -332,7 +332,7 @@ struct BitChordNextControl: ControlWidget {
             .disabled(!value.canNext || !value.hasSession)
         }
         .displayName("Next Track")
-        .description("Skip to the next song in BitChord.")
+        .description("Skip to the next song in Antara.")
     }
 }
 #endif

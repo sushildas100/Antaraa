@@ -123,7 +123,7 @@ struct SourceEditorSheet: View {
                 if isUserAdded {
                     Section {
                         SettingsPicker("Connection", selection: $proxyMode.animation()) {
-                            Text("Same as BitChord").tag("INHERIT")
+                            Text("Same as Antara").tag("INHERIT")
                             Text("Direct").tag("DIRECT")
                             Text("Own Proxy").tag("CUSTOM")
                         }
@@ -149,7 +149,7 @@ struct SourceEditorSheet: View {
                                  ? "Unlock your device to change the saved password."
                                  : "If the proxy can’t be reached, this source won’t play.")
                             if proxyProtocol == "HTTPS" {
-                                Text("BitChord connects to an HTTPS proxy without encryption.")
+                                Text("Antara connects to an HTTPS proxy without encryption.")
                             }
                         }
                     }
@@ -278,7 +278,7 @@ struct SourceEditorSheet: View {
                         detail: detail.isEmpty
                             ? (ok
                                 ? String(localized: "Reachable")
-                                : String(localized: "This address isn’t a BitChord source"))
+                                : String(localized: "This address isn’t an Antara source"))
                             : detail,
                     )
                 }

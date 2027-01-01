@@ -194,7 +194,7 @@ struct RootView: View {
             RenamePlaylistAlert()
         }
         #if os(iOS)
-        .alert("A BitChord update is available", isPresented: Binding(
+        .alert("An Antara update is available", isPresented: Binding(
             get: { updateChecker.available != nil },
             set: { if !$0 { updateChecker.dismiss() } }
         ), presenting: updateChecker.available) { release in
@@ -208,7 +208,7 @@ struct RootView: View {
             Button("View Update") { updateDetails = release }
             Button("Later", role: .cancel) {}
         } message: { release in
-            Text("BitChord \(release.identity.label) is available. Use the same signing team and bundle ID to keep your data.")
+            Text("Antara \(release.identity.label) is available. Use the same signing team and bundle ID to keep your data.")
         }
         .sheet(item: $updateDetails) { release in UpdateSheet(release: release) }
         .modifier(RenewalPrompts(ready: onboardingDone && !onboardingPresented && whatsNew.entries.isEmpty))
@@ -537,7 +537,7 @@ struct RootView: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 8)
         }
-        .navigationTitle("BitChord")
+        .navigationTitle("Antara")
     }
 
     @ViewBuilder

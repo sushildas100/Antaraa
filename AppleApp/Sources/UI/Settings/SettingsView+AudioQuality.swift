@@ -272,7 +272,7 @@ struct SoundModePage: View {
                     set: { controller.matchesSoundModeLoudness = $0 }
                 ))
             } footer: {
-                Text("Plays every mode equally loud so you can compare them fairly. Turns off when you quit BitChord.")
+                Text("Plays every mode equally loud so you can compare them fairly. Turns off when you quit Antara.")
             }
         }
         .formStyle(.grouped)

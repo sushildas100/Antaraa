@@ -4,6 +4,8 @@
 
 # Antara
 
+Developed by [**Sushil Kumar Das**](https://github.com/sushildas100)
+
 **An open-source, native music client for Mac, iPhone and iPad.**<br>
 YouTube Music, your own library, DJ-style Automix and Hi-Res playback.
 

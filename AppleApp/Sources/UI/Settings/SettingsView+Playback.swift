@@ -41,13 +41,13 @@ extension SettingsView {
         }
         #if os(iOS)
         rows.row("Play Alongside Other Apps", "mix", "background audio", "interrupt") {
-            SettingsToggle("Play Alongside Other Apps", detail: "Other apps keep their sound while BitChord plays. iOS may then hide BitChord's controls on the Lock Screen and in Control Center.", isOn: Binding(
+            SettingsToggle("Play Alongside Other Apps", detail: "Other apps keep their sound while Antara plays. iOS may then hide Antara's controls on the Lock Screen and in Control Center.", isOn: Binding(
                 get: { controller.mixWithOtherAudio }, set: { _ in controller.toggleMixWithOtherAudioSayingSo() }
             ))
         }
         #endif
         rows.row("Auto-play on Bluetooth", "bluetooth", "auto", "play", "headphones", "speaker", "connect") {
-            SettingsToggle("Auto-play on Bluetooth", detail: "Resumes playback when Bluetooth headphones or a speaker connect, unless you paused it yourself. While BitChord is open or in the background.", isOn: Binding(
+            SettingsToggle("Auto-play on Bluetooth", detail: "Resumes playback when Bluetooth headphones or a speaker connect, unless you paused it yourself. While Antara is open or in the background.", isOn: Binding(
                 get: { PlatformSettings.shared.getBoolean(key: "autoplay_on_bluetooth", default: false) },
                 set: { PlatformSettings.shared.putBoolean(key: "autoplay_on_bluetooth", value: $0) }
             ))
@@ -95,8 +95,8 @@ extension SettingsView {
 
         #if os(macOS)
         rows.group("Pause Music")
-        rows.row("When BitChord Is Hidden", "stop when backgrounded", "background", "pause") {
-            Toggle("When BitChord Is Hidden", isOn: $stopBackground)
+        rows.row("When Antara Is Hidden", "stop when backgrounded", "background", "pause") {
+            Toggle("When Antara Is Hidden", isOn: $stopBackground)
         }
         rows.row("When the Window Closes", "stop music on close", "quit", "pause") {
             Toggle("When the Window Closes", isOn: $stopMusicOnClose)

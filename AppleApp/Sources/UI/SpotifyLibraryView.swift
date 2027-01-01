@@ -60,7 +60,7 @@ struct SpotifyLibraryView: View {
             Button("Import from a link") { showImport = true }
             if !hasCookie {
                 Section {
-                    Text("Connect Spotify to browse your library, Liked Songs and playlists. The sp_dc cookie from an open Spotify web session is all BitChord needs — it stays in the Keychain and is never sent anywhere but Spotify.")
+                    Text("Connect Spotify to browse your library, Liked Songs and playlists. The sp_dc cookie from an open Spotify web session is all Antara needs — it stays in the Keychain and is never sent anywhere but Spotify.")
                         .fixedSize(horizontal: false, vertical: true)
                     Text("Add it in Settings › Spotify Canvas, then come back.")
                         .font(.caption)

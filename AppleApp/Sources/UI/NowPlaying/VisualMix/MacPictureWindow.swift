@@ -228,7 +228,7 @@ private struct MacPictureControls: View {
             HStack {
                 small("xmark", String(localized: "Close"), action: close)
                 Spacer()
-                small("pip.exit", String(localized: "Open BitChord"), action: goBack)
+                small("pip.exit", String(localized: "Open Antara"), action: goBack)
             }
             Spacer(minLength: 0)
             HStack(spacing: 26) {

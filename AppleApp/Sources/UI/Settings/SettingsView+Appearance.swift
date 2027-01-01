@@ -193,7 +193,7 @@ struct SpotifyCanvasAuthView: View {
                     Button("Remove Cookie", role: .destructive) { cookie = "" }
                 }
             } footer: {
-                Text("Sign in at open.spotify.com, then copy the cookie named sp_dc from your browser. BitChord uses it only to find looping artwork.")
+                Text("Sign in at open.spotify.com, then copy the cookie named sp_dc from your browser. Antara uses it only to find looping artwork.")
             }
         }
         .formStyle(.grouped)

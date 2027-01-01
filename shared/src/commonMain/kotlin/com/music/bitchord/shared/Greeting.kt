@@ -5,4 +5,4 @@ package com.music.bitchord.shared
  * compiles, links into the SwiftUI app, and is callable from Swift.
  * Replace with real ported logic as milestones 2+ land.
  */
-fun sharedGreeting(): String = "BitChord shared module — Kotlin Multiplatform OK"
+fun sharedGreeting(): String = "Antara shared module — Kotlin Multiplatform OK"

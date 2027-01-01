@@ -260,10 +260,10 @@ extension NowPlayingView {
                 .accessibilityLabel("Mix with Other Apps")
                 .accessibilityValue(controller.mixWithOtherAudio ? "On" : "Off")
                 .accessibilityHint(controller.mixWithOtherAudio
-                    ? "Turn off to give BitChord audio priority. Other apps may pause."
+                    ? "Turn off to give Antara audio priority. Other apps may pause."
                     : "Turn on to keep other apps audible.")
                 .accessibilityAddTraits(controller.mixWithOtherAudio ? .isSelected : [])
-                .help(controller.mixWithOtherAudio ? "Mixing on" : "BitChord audio priority")
+                .help(controller.mixWithOtherAudio ? "Mixing on" : "Antara audio priority")
 
                 pillDivider
             }

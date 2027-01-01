@@ -30,7 +30,7 @@ bundle into a folder named `BitChord.app` inside an export directory:
 ```sh
 xcodebuild \
   -project AppleApp/BitChord.xcodeproj \
-  -scheme BitChord \
+  -scheme Antara \
   -configuration Release \
   -destination 'platform=macOS,arch=arm64' \
   -archivePath "$TMPDIR/BitChord-mac.xcarchive" \
@@ -64,16 +64,16 @@ and ask before changing GitHub; `--create-release` requires an existing pushed
 `vVERSION` tag. No tag, signature, notarization, or upload is created by this
 local packaging command.
 
-## Open BitChord on macOS
+## Open Antara on macOS
 
 Because the download is not Developer ID signed or notarized, Gatekeeper may
 block its first launch. Only continue if you downloaded the DMG from the
-official BitChord release and trust it.
+official Antara release and trust it.
 
-1. Drag BitChord to Applications.
-2. In Applications, Control-click BitChord and choose **Open**, then confirm
+1. Drag Antara to Applications.
+2. In Applications, Control-click Antara and choose **Open**, then confirm
    **Open** in the warning dialog. If that choice is not available, open
-   System Settings → Privacy & Security and choose **Open Anyway** for BitChord.
+   System Settings → Privacy & Security and choose **Open Anyway** for Antara.
 
 After moving the app to Applications, an informed user can also clear the
 quarantine flag in Terminal:

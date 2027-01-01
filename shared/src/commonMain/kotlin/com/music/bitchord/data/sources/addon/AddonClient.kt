@@ -99,7 +99,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
                 }
                 if (!manifest.isPlayable) {
                     val declared = manifest.resources.joinToString(", ")
-                    throw AddonException("This addon declares $declared — BitChord needs search and stream")
+                    throw AddonException("This addon declares $declared — Antara needs search and stream")
                 }
                 manifest
             }.recoverCatching { failure ->
@@ -306,7 +306,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
         while (true) {
             quietUntil?.let { quiet ->
                 val remaining = -quiet.elapsedNow()
-                if (remaining > MAX_CALL_WAIT) throw AddonUnavailable("This addon is rate limiting BitChord")
+                if (remaining > MAX_CALL_WAIT) throw AddonUnavailable("This addon is rate limiting Antara")
                 if (remaining > Duration.ZERO) delay(remaining) else quietUntil = null
             }
 
@@ -356,7 +356,7 @@ class AddonClient(rawBaseUrl: String, refreshSource: String? = null) {
                     response.status != 429 -> throw AddonException("HTTP ${response.status}")
                     attempt >= MAX_RETRIES -> {
                         quietFor(retryAfter(response.retryAfter, response.body, attempt))
-                        throw AddonUnavailable("This addon is rate limiting BitChord")
+                        throw AddonUnavailable("This addon is rate limiting Antara")
                     }
                     else -> retryAfter(response.retryAfter, response.body, attempt)
                 }

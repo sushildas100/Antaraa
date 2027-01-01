@@ -121,13 +121,13 @@ enum BitChordIntentError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .emptyQuery:
-            String(localized: "What should BitChord look for?")
+            String(localized: "What should Antara look for?")
         case .nothingPlaying:
-            String(localized: "Nothing is playing in BitChord.")
+            String(localized: "Nothing is playing in Antara.")
         case .signedOut:
-            String(localized: "Sign in to BitChord to like songs.")
+            String(localized: "Sign in to Antara to like songs.")
         case .noResults(let query):
-            String(localized: "BitChord couldn't find a song for “\(query)”.")
+            String(localized: "Antara couldn't find a song for “\(query)”.")
         case .refused(let message):
             message
         case .noBestPart:

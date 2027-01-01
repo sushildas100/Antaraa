@@ -166,7 +166,7 @@ enum BackupError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unreadable: String(localized: "That file is not a BitChord backup.")
+        case .unreadable: String(localized: "That file is not an Antara backup.")
         case .foreignApp: String(localized: "That backup is from another app.")
         }
     }
@@ -198,7 +198,7 @@ enum BackupSnapshotCodec {
         let version = obj["version"] as? Int ?? 1
         if version > schemaVersion {
             var preview = basePreview(obj: obj, version: version, fileSize: fileSize)
-            preview.refusal = String(localized: "That snapshot was written by a newer version of BitChord.")
+            preview.refusal = String(localized: "That snapshot was written by a newer version of Antara.")
             return ParsedBackup(
                 kind: .snapshot, rawText: rawText, prefs: [:],
                 listeningData: nil, months: [], imported: [:], preview: preview
@@ -281,7 +281,7 @@ enum BackupSnapshotCodec {
             }
         }
         if bare {
-            preview.warnings.append(String(localized: "This file has no BitChord envelope; only settings can be restored from it."))
+            preview.warnings.append(String(localized: "This file has no Antara envelope; only settings can be restored from it."))
         }
         return ParsedBackup(
             kind: .legacy, rawText: rawText, prefs: prefs,

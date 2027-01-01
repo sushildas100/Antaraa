@@ -1,10 +1,10 @@
 # macOS automatic updates
 
-BitChord uses Sparkle 2.10 for macOS updates. It checks the `appcast.xml` feed
+Antara uses Sparkle 2.10 for macOS updates. It checks the `appcast.xml` feed
 in this repository, downloads the DMG attached to a GitHub Release, and verifies
 Sparkle's EdDSA signature before installing it. iPhone and iPad builds instead
 show an update alert and link to the same repository's release notes; the user
-updates through the channel they originally used to install BitChord.
+updates through the channel they originally used to install Antara.
 
 ## Channels
 
@@ -25,7 +25,7 @@ refuses a DMG for one kind of Mac in the other's feed.
 
 The About section on macOS has a manual **Check for Updates** action, an automatic
 check toggle, and an automatic download/install toggle. With automatic installation
-enabled, Sparkle downloads a verified update and installs it when BitChord quits.
+enabled, Sparkle downloads a verified update and installs it when Antara quits.
 When it is disabled, Sparkle can still check automatically and present its normal
 update prompt for the user to install. Sparkle exposes these two independent
 preferences; there is no separate built-in “download automatically, then ask before
@@ -52,7 +52,7 @@ install” setting.
    the login Keychain, embeds the notes, and writes the signed enclosure entry to
    `appcast.xml`. Resolve the Xcode package once if that tool is not present yet.
 4. Commit and push the updated `appcast.xml` to `main`. Confirm the raw feed is
-   reachable at `https://raw.githubusercontent.com/bagumamartin/BitChord/main/appcast.xml`.
+   reachable at `https://raw.githubusercontent.com/sushildas100/Antaraa/main/appcast.xml`.
 
 The private EdDSA key stays in the login Keychain under the `BitChord` account.
 Only the corresponding `SUPublicEDKey` is in `AppleApp/project.yml`. Never commit

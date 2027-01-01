@@ -504,7 +504,7 @@ final class KeepAwakeAssertion {
         IOPMAssertionCreateWithName(
             kIOPMAssertionTypeNoDisplaySleep as CFString,
             IOPMAssertionLevel(kIOPMAssertionLevelOn),
-            "BitChord Now Playing" as CFString,
+            "Antara Now Playing" as CFString,
             &assertionID
         )
     }

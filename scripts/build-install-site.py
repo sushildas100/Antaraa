@@ -17,8 +17,8 @@ import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
-repo = "bagumamartin/BitChord"
-base = "https://bagumamartin.github.io/BitChord/"
+repo = "sushildas100/Antaraa"
+base = "https://sushildas100.github.io/Antaraa/"
 icon = base + "icon.png"
 
 

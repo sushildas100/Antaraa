@@ -168,7 +168,7 @@ object DiscordBridge {
         val start = now - (positionMs / speedSafe).toLong()
         val end = if (durationMs > 0) start + (durationMs / speedSafe).toLong() else start + 1
         val details = if (speedSafe != 1f) "$detailsRaw [${speedSafe}x]" else detailsRaw
-        val activityName = AppSettings.discordActivityName.value.ifBlank { "BitChord" }
+        val activityName = AppSettings.discordActivityName.value.ifBlank { "Antara" }
         val activityType = when (AppSettings.discordActivityType.value.lowercase()) {
             "playing" -> 0
             "streaming" -> 1
@@ -190,7 +190,7 @@ object DiscordBridge {
             if (AppSettings.discordButton2Visible.value) {
                 add(
                     resolveVariables(
-                        AppSettings.discordButton2Text.value.ifBlank { "Visit BitChord" },
+                        AppSettings.discordButton2Text.value.ifBlank { "Visit Antara" },
                         title, artist, album,
                     ),
                 )

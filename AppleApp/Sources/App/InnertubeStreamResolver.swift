@@ -201,7 +201,7 @@ final class InnertubeStreamResolver: Sendable {
                 return String(localized: "That track isn’t available right now.")
             }
             if said.contains("no signature timestamp") {
-                return String(localized: "BitChord could not read YouTube’s player, so it could not open a stream. Check the connection and try again.")
+                return String(localized: "Antara could not read YouTube’s player, so it could not open a stream. Check the connection and try again.")
             }
             return String(localized: "Couldn’t open a stream for that track.")
         }

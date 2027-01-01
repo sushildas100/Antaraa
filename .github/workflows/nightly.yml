@@ -129,7 +129,7 @@ jobs:
           gh release create "$TAG" \
             --target "$GITHUB_SHA" \
             --prerelease \
-            --title "BitChord $VERSION (Nightly)" \
+            --title "Antara $VERSION (Nightly)" \
             --notes-file "$RUNNER_TEMP/release-body.md" \
             BitChord-$VERSION-build*-ios-unsigned.ipa \
             BitChord-$VERSION-build*-mac-arm64.dmg \
