@@ -6,7 +6,7 @@ struct LicenseAcknowledgementsView: View {
     private let acknowledgements: [Acknowledgement] = [
         .init(
             name: "Antara and InnerTubeX",
-            detail: "The Apple port is derived from BitChord by Kushagra Singh. YouTube Music extraction uses the vendored InnerTubeX client and its QuackJS interpreter.",
+            detail: "YouTube Music extraction uses the vendored InnerTubeX client and its QuackJS interpreter.",
             license: "GPL-3.0",
             file: "GPL-3.0.txt",
             url: "https://github.com/sushildas100/Antaraa/blob/main/LICENSE"
@@ -135,7 +135,7 @@ struct LicenseAcknowledgementsView: View {
     var body: some View {
         List {
             Section {
-                Text("Antara is developed by Sushil Kumar Das. It is derived from BitChord, the Android project by Kushagra Singh. The Apple-platform port and original additions are Copyright © 2026 Martin BAGUMA.")
+                Text("Antara is developed by Sushil Kumar Das.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                 Link("Full third-party notices", destination: URL(string: "https://github.com/sushildas100/Antaraa/blob/main/THIRD_PARTY_NOTICES.md")!)
