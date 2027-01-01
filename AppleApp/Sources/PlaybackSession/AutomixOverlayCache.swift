@@ -55,7 +55,7 @@ enum AutomixOverlayCache {
                 systemVersion: ProcessInfo.processInfo.operatingSystemVersionString, overlay: CodableOverlay(overlay, rhythmAnalysed: rhythmAnalysed)))
             try data.write(to: url, options: .atomic)
         } catch {
-            NSLog("[BitChord] overlay cache write failed: %@", String(describing: error))
+            NSLog("[Antara] overlay cache write failed: %@", String(describing: error))
         }
     }
 

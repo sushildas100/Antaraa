@@ -59,7 +59,7 @@ enum AudioSessionManager {
             + "active=\(isActive) otherAudio=\(session.isOtherAudioPlaying) "
             + String(format: "outputDelay=%.3f ioBuffer=%.3f", session.outputLatency, session.ioBufferDuration)
         PlaybackDebugLog.shared.record(message)
-        NSLog("[BitChord] %@", message)
+        NSLog("[Antara] %@", message)
         #endif
     }
 
@@ -189,7 +189,7 @@ enum AudioSessionManager {
         // counters cannot show: the output ring can be full and the callback
         // punctual while the system takes the audio away underneath both.
         let output = session.currentRoute.outputs.first
-        NSLog("[BitChord] audio session %@",
+        NSLog("[Antara] audio session %@",
               "category=\(session.category.rawValue) mode=\(session.mode.rawValue) "
               + "options=\(session.categoryOptions.rawValue) volume=\(session.outputVolume) "
               + "policy=\(session.routeSharingPolicy.rawValue) "
@@ -263,11 +263,11 @@ enum AudioSessionManager {
             else { return }
             switch reason {
             case .oldDeviceUnavailable:
-                NSLog("[BitChord] audio route device unavailable (e.g. headphones unplugged)")
+                NSLog("[Antara] audio route device unavailable (e.g. headphones unplugged)")
                 onOldDeviceUnavailable?()
                 handler()
             case .newDeviceAvailable:
-                NSLog("[BitChord] audio route changed (reason %d)", raw)
+                NSLog("[Antara] audio route changed (reason %d)", raw)
                 // The same headphones coming back must count each time; the
                 // controller debounces a connection reported twice.
                 if let port = AVAudioSession.sharedInstance().currentRoute.outputs.first,
@@ -276,7 +276,7 @@ enum AudioSessionManager {
                 }
                 handler()
             case .routeConfigurationChange, .categoryChange, .override:
-                NSLog("[BitChord] audio route changed (reason %d)", raw)
+                NSLog("[Antara] audio route changed (reason %d)", raw)
                 handler()
             default:
                 break

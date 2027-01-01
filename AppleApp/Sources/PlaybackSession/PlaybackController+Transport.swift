@@ -143,7 +143,7 @@ extension PlaybackController {
                            output.started, formatAgrees {
                             let message = "resume retained output \(output.sampleRate) Hz / \(output.channels) ch"
                             PlaybackDebugLog.shared.record(message)
-                            NSLog("[BitChord] %@", message)
+                            NSLog("[Antara] %@", message)
                             return
                         }
                         try engine.prepareTrackOutput(
@@ -158,7 +158,7 @@ extension PlaybackController {
                         )
                     }
                 } catch {
-                    NSLog("[BitChord] resume output preparation failed; continuing with current output: \(error)")
+                    NSLog("[Antara] resume output preparation failed; continuing with current output: \(error)")
                 }
                 await MainActor.run { [weak self] in
                     guard let self,

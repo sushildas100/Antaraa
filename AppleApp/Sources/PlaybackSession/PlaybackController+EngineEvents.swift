@@ -67,7 +67,7 @@ extension PlaybackController {
                 sourceIsArmed: sourceHeadersByPath[info.source] != nil,
                 currentTitle: current?.title, currentArtist: current?.artist
             ) else {
-                NSLog("[BitChord] ignoring repeat-one handoff for superseded selection %@ — %@", info.title, info.artist)
+                NSLog("[Antara] ignoring repeat-one handoff for superseded selection %@ — %@", info.title, info.artist)
                 return
             }
         } else {
@@ -88,7 +88,7 @@ extension PlaybackController {
                 // A stale voice from a superseded arm (e.g. a blend abandoned
                 // by a manual skip). Acting on it would move or stop the wrong
                 // track.
-                NSLog("[BitChord] ignoring handoff for untracked voice %@ — %@", info.title, info.artist)
+                NSLog("[Antara] ignoring handoff for untracked voice %@ — %@", info.title, info.artist)
                 return
             }
         }

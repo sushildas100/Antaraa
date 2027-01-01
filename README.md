@@ -1,15 +1,15 @@
 <div align="center">
 
-<img src="artwork/readme/icon.png" alt="BitChord app icon" width="112" height="112">
+<img src="artwork/readme/icon.png" alt="Antara app icon" width="112" height="112">
 
-# BitChord for Apple
+# Antara
 
 **An open-source, native music client for Mac, iPhone and iPad.**<br>
 YouTube Music, your own library, DJ-style Automix and Hi-Res playback.
 
 <br>
 
-[![Release](https://img.shields.io/github/v/release/bagumamartin/BitChord?style=for-the-badge&label=release&color=2F81F7)](https://github.com/bagumamartin/BitChord/releases/latest)
+[![Release](https://img.shields.io/github/v/release/sushildas100/Antaraa?style=for-the-badge&label=release&color=2F81F7)](https://github.com/sushildas100/Antaraa/releases/latest)
 [![License](https://img.shields.io/badge/license-GPL--3.0-E8743B?style=for-the-badge)](LICENSE)
 [![Platforms](https://img.shields.io/badge/macOS_15+_·_iOS_18+-F5263F?style=for-the-badge)](#download)
 
@@ -22,7 +22,7 @@ YouTube Music, your own library, DJ-style Automix and Hi-Res playback.
 
 <br>
 
-<img src="artwork/cover-exports/BitChord-Cover-1080p-1920x1080.png" alt="BitChord on Mac, iPad and iPhone" width="100%">
+<img src="artwork/cover-exports/BitChord-Cover-1080p-1920x1080.png" alt="Antara on Mac, iPad and iPhone" width="100%">
 
 </div>
 
@@ -33,14 +33,14 @@ YouTube Music, your own library, DJ-style Automix and Hi-Res playback.
 
 <div align="center">
 
-<a href="https://github.com/bagumamartin/BitChord/releases/latest"><img src="artwork/readme/download-mac.svg" alt="Download for macOS" height="68"></a>&nbsp;&nbsp;
-<a href="https://github.com/bagumamartin/BitChord/releases/latest"><img src="artwork/readme/download-ios.svg" alt="Download for iPhone and iPad" height="68"></a>
+<a href="https://github.com/sushildas100/Antaraa/releases/latest"><img src="artwork/readme/download-mac.svg" alt="Download for macOS" height="68"></a>&nbsp;&nbsp;
+<a href="https://github.com/sushildas100/Antaraa/releases/latest"><img src="artwork/readme/download-ios.svg" alt="Download for iPhone and iPad" height="68"></a>
 
 <sub><b>Mac:</b> DMG for macOS 15 or later, one for Apple Silicon and one for Intel, with in-app updates &nbsp;·&nbsp; <b>iPhone & iPad:</b> unsigned IPA for iOS and iPadOS 18 or later</sub>
 
 </div>
 
-The installers are on the [latest release](https://github.com/bagumamartin/BitChord/releases/latest), alongside `SHA256.txt` and `release.json` with their checksums. Release builds are not signed by a developer or notarized; [Install](#install) shows how to open them. On a Mac, download the DMG ending in `mac-arm64` for Apple Silicon or `mac-intel` for Intel; **About This Mac** in the Apple menu shows which you have.
+The installers are on the [latest release](https://github.com/sushildas100/Antaraa/releases/latest), alongside `SHA256.txt` and `release.json` with their checksums. Release builds are not signed by a developer or notarized; [Install](#install) shows how to open them. On a Mac, download the DMG ending in `mac-arm64` for Apple Silicon or `mac-intel` for Intel; **About This Mac** in the Apple menu shows which you have.
 
 ## Features
 
@@ -76,9 +76,9 @@ Features that depend on external services, sources, audio routes or optional mod
 
 ### Mac
 
-1. Download the DMG for your Mac (`mac-arm64` for Apple Silicon, `mac-intel` for Intel) from the [latest release](https://github.com/bagumamartin/BitChord/releases/latest), open it, and drag BitChord to Applications.
+1. Download the DMG for your Mac (`mac-arm64` for Apple Silicon, `mac-intel` for Intel) from the [latest release](https://github.com/sushildas100/Antaraa/releases/latest), open it, and drag Antara to Applications.
 2. The DMG is ad-hoc signed and not notarized, so Gatekeeper may block the first launch. Open it either way:
-   - **System Settings:** go to Privacy & Security, scroll to Security, choose **Open Anyway** for BitChord, then confirm **Open**.
+   - **System Settings:** go to Privacy & Security, scroll to Security, choose **Open Anyway** for Antara, then confirm **Open**.
    - **Terminal:**
 
      ```sh
@@ -90,9 +90,9 @@ Later versions arrive through **Settings → Version & Updates**, with no need t
 
 ### iPhone and iPad
 
-[Install with ESign Reborn or another signer](https://bagumamartin.github.io/BitChord/) · [Official source](https://bagumamartin.github.io/BitChord/source.json)
+[Install with ESign Reborn or another signer](https://sushildas100.github.io/Antaraa/) · [Official source](https://sushildas100.github.io/Antaraa/source.json)
 
-1. Open the [BitChord installation guide](https://bagumamartin.github.io/BitChord/) on your phone. The IPA is the app file. Apple requires a signing app to authorize it before it can run.
+1. Open the [Antara installation guide](https://sushildas100.github.io/Antaraa/) on your phone. The IPA is the app file. Apple requires a signing app to authorize it before it can run.
 2. **Already set up with ESign Reborn?** Tap **Open IPA in ESign Reborn**, check that the download is from GitHub, then choose **Download & Sign** and confirm installation.
 3. **No signing app yet?** Use a computer for [SideStore setup](https://docs.sidestore.io/docs/installation/install) with your Apple account. Complete its first refresh. On your phone, download the **unsigned IPA** from this release’s Assets. In SideStore, open **My Apps**, tap **+** and choose the file in Downloads. With a free account, refresh before the seven days expire.
 
@@ -113,8 +113,8 @@ Builds currently require a Mac with Xcode and the Apple SDKs for the deployment 
 Clone the repository:
 
 ```sh
-git clone https://github.com/bagumamartin/BitChord.git
-cd BitChord
+git clone https://github.com/sushildas100/Antaraa.git
+cd Antaraa
 ```
 
 The pinned upstream submodule is kept for source comparison and attribution; it is not a build dependency. Initialize it if you want the upstream source locally:
@@ -181,7 +181,7 @@ Optional [automatic addon renewal](ADDON_REFRESH.md) uses a renewal link supplie
 
 ## Contributing
 
-Bug reports, ideas and pull requests are welcome in [Issues](https://github.com/bagumamartin/BitChord/issues) and [Pull requests](https://github.com/bagumamartin/BitChord/pulls). Please describe the device, OS version and BitChord version and build (shown in **Settings → Version & Updates**).
+Bug reports, ideas and pull requests are welcome in [Issues](https://github.com/sushildas100/Antaraa/issues) and [Pull requests](https://github.com/sushildas100/Antaraa/pulls). Please describe the device, OS version and Antara version and build (shown in **Settings → Version & Updates**).
 
 <div align="center">
 
@@ -197,11 +197,11 @@ Bug reports, ideas and pull requests are welcome in [Issues](https://github.com/
 
 ## Disclaimer & Legal Notice
 
-BitChord is an independent, unofficial third-party music player and client. It is not affiliated with or endorsed by Google LLC, YouTube Music, or the providers of any configured sources.
+Antara is an independent, unofficial third-party music player and client. It is not affiliated with or endorsed by Google LLC, YouTube Music, or the providers of any configured sources.
 
-- **No Media Hosting:** BitChord does not operate a hosted music catalog. It plays local libraries and accesses configured sources and third-party services; downloads are stored on the listener's device.
-- **Fair Use & API Usage:** BitChord is created for personal, research, educational and fair-use purposes. It does not grant rights to music or other content. You are responsible for ensuring your use complies with applicable copyright law and the terms of the services and APIs you choose to access, including YouTube and YouTube Music.
-- **No Ad-Blocking Guarantee:** BitChord makes no guarantee about the presence, behavior, or availability of advertisements or other platform features. Third-party services can change their access rules and behavior at any time.
+- **No Media Hosting:** Antara does not operate a hosted music catalog. It plays local libraries and accesses configured sources and third-party services; downloads are stored on the listener's device.
+- **Fair Use & API Usage:** Antara is created for personal, research, educational and fair-use purposes. It does not grant rights to music or other content. You are responsible for ensuring your use complies with applicable copyright law and the terms of the services and APIs you choose to access, including YouTube and YouTube Music.
+- **No Ad-Blocking Guarantee:** Antara makes no guarantee about the presence, behavior, or availability of advertisements or other platform features. Third-party services can change their access rules and behavior at any time.
 - **No warranty and limitation of liability:** For GPLv3-covered portions, the software is provided without warranty and liability is limited as stated in Sections 15 and 16 of [`LICENSE`](LICENSE), except where applicable law requires otherwise or the parties agree in writing. This summary does not replace the license; separately licensed components remain subject to their own terms.
 - **Copyleft:** GPLv3 allows redistribution, including for a fee, subject to its terms. Distributors of GPLv3-covered binaries must meet the corresponding-source and notice requirements. Components with additional terms are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 

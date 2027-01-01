@@ -40,7 +40,7 @@ final class CastBrowser: @unchecked Sendable {
         }
         browser.stateUpdateHandler = { state in
             if case let .failed(error) = state {
-                NSLog("[BitChord] Cast browser failed: %@", error.localizedDescription)
+                NSLog("[Antara] Cast browser failed: %@", error.localizedDescription)
             }
         }
         self.browser = browser

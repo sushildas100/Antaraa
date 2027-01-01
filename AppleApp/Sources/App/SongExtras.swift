@@ -11,7 +11,7 @@ private enum PublicLookup {
         let url = components.url!
         guard let session = ProxyTransport.shared.session(for: url) else { throw URLError(.cannotConnectToHost) }
         var request = URLRequest(url: url, timeoutInterval: 15)
-        request.setValue("BitChord/1.0 (song details lookup)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Antara/1.0 (song details lookup)", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await session.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
         return try JSONDecoder().decode(T.self, from: data)

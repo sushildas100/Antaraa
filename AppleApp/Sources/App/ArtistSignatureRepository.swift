@@ -33,7 +33,7 @@ actor ArtistSignatureRepository {
         }
 
         var request = URLRequest(url: url)
-        request.setValue("BitChord/1.0 (artist signature lookup)", forHTTPHeaderField: "User-Agent")
+        request.setValue("Antara/1.0 (artist signature lookup)", forHTTPHeaderField: "User-Agent")
         guard let session = ProxyTransport.shared.session(for: url),
               case let (data, response)? = try? await session.data(for: request),
               (response as? HTTPURLResponse)?.statusCode == 200 else { return .failed }

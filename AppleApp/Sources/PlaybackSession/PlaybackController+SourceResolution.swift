@@ -85,7 +85,7 @@ extension PlaybackController {
             // Kotlin's Int.max crosses the bridge as Int32.max. Normalize that
             // sentinel before applying stream caps in Swift-only source paths.
             let maxKbps = configuredMaximum >= Int(Int32.max) ? Int.max : configuredMaximum
-            NSLog("[BitChord] playback quality requested=\(streamQuality) network=\(NetworkQuality.shared.metered ? "metered" : "unmetered")")
+            NSLog("[Antara] playback quality requested=\(streamQuality) network=\(NetworkQuality.shared.metered ? "metered" : "unmetered")")
             return ResolvePrefs(
                 maxKbps: maxKbps,
                 wantLossless: streamQuality == "LOSSLESS",

@@ -380,7 +380,7 @@ final class ModuleJsEngine: NSObject, ModuleEngineImpl {
         let maxBytes = Int(ModuleSandboxPolicy.shared.MAX_MODULE_BYTES)
         var request = URLRequest(url: endpoint)
         request.timeoutInterval = requestTimeout
-        request.setValue("BitChord", forHTTPHeaderField: "User-Agent")
+        request.setValue("Antara", forHTTPHeaderField: "User-Agent")
 
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {

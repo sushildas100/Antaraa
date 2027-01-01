@@ -550,7 +550,7 @@ final class SMBStore {
                     server.register(recordID: share.id, client: client)
                 }
             } catch {
-                NSLog("[BitChord] SMB loopback server failed to start: %@", error.localizedDescription)
+                NSLog("[Antara] SMB loopback server failed to start: %@", error.localizedDescription)
             }
         }
         loopbackStartTask = task

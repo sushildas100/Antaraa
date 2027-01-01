@@ -6,121 +6,127 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord-Steuerung"
+            "value": "Antara-Steuerung"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controles de BitChord"
+            "value": "Controles de Antara"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Commandes BitChord"
+            "value": "Commandes Antara"
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הפקדים של BitChord"
+            "value": "הפקדים של Antara"
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord नियंत्रण"
+            "value": "Antara नियंत्रण"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kontrol BitChord"
+            "value": "Kontrol Antara"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controlli di BitChord"
+            "value": "Controlli di Antara"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChordの操作"
+            "value": "Antaraの操作"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sterowanie BitChord"
+            "value": "Sterowanie Antara"
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Controles do BitChord"
+            "value": "Controles do Antara"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Управление BitChord"
+            "value": "Управление Antara"
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ตัวควบคุม BitChord"
+            "value": "ตัวควบคุม Antara"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord Denetimleri"
+            "value": "Antara Denetimleri"
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Điều khiển BitChord"
+            "value": "Điều khiển Antara"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord 播放控制"
+            "value": "Antara 播放控制"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord 播放控制"
+            "value": "Antara 播放控制"
           }
         },
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord 播放控制"
+            "value": "Antara 播放控制"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord 재생 제어"
+            "value": "Antara 재생 제어"
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord-uppspelning"
+            "value": "Antara-uppspelning"
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "کنترل پخش BitChord"
+            "value": "کنترل پخش Antara"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antara Transport"
           }
         }
       }
@@ -1370,121 +1376,127 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Startet oder pausiert die Wiedergabe in BitChord."
+            "value": "Startet oder pausiert die Wiedergabe in Antara."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduce o pausa lo que suena en BitChord."
+            "value": "Reproduce o pausa lo que suena en Antara."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lance ou met en pause la lecture dans BitChord."
+            "value": "Lance ou met en pause la lecture dans Antara."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "הפעלה או השהיה של מה שמתנגן ב-BitChord."
+            "value": "הפעלה או השהיה של מה שמתנגן ב-Antara."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord में चल रहा संगीत चलाएँ या रोकें।"
+            "value": "Antara में चल रहा संगीत चलाएँ या रोकें।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Putar atau jeda yang sedang diputar BitChord."
+            "value": "Putar atau jeda yang sedang diputar Antara."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Avvia o mette in pausa la riproduzione in BitChord."
+            "value": "Avvia o mette in pausa la riproduzione in Antara."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChordの再生を開始または一時停止します。"
+            "value": "Antaraの再生を開始または一時停止します。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord에서 재생 중인 음악을 재생하거나 일시 정지합니다."
+            "value": "Antara에서 재생 중인 음악을 재생하거나 일시 정지합니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odtwarza lub wstrzymuje muzykę w BitChord."
+            "value": "Odtwarza lub wstrzymuje muzykę w Antara."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reproduz ou pausa o que está tocando no BitChord."
+            "value": "Reproduz ou pausa o que está tocando no Antara."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Запускает или приостанавливает воспроизведение в BitChord."
+            "value": "Запускает или приостанавливает воспроизведение в Antara."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Spela eller pausa det som spelas i BitChord."
+            "value": "Spela eller pausa det som spelas i Antara."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "آنچه BitChord پخش می‌کند را پخش یا مکث کنید."
+            "value": "آنچه Antara پخش می‌کند را پخش یا مکث کنید."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "เล่นหรือหยุดพักเพลงที่กำลังเล่นใน BitChord"
+            "value": "เล่นหรือหยุดพักเพลงที่กำลังเล่นใน Antara"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord’da çalanı oynatır veya duraklatır."
+            "value": "Antara’da çalanı oynatır veya duraklatır."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Phát hoặc tạm dừng nội dung BitChord đang phát."
+            "value": "Phát hoặc tạm dừng nội dung Antara đang phát."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放或暂停 BitChord 正在播放的内容。"
+            "value": "播放或暂停 Antara 正在播放的内容。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放或暫停 BitChord 正在播放的內容。"
+            "value": "播放或暫停 Antara 正在播放的內容。"
           }
         },
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "播放或暫停 BitChord 正在播放的內容。"
+            "value": "播放或暫停 Antara 正在播放的內容。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play or pause what Antara is playing."
           }
         }
       }
@@ -1618,121 +1630,127 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Springt in BitChord zum nächsten Titel."
+            "value": "Springt in Antara zum nächsten Titel."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Salta a la siguiente canción en BitChord."
+            "value": "Salta a la siguiente canción en Antara."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passe au morceau suivant dans BitChord."
+            "value": "Passe au morceau suivant dans Antara."
           }
         },
         "he": {
           "stringUnit": {
             "state": "translated",
-            "value": "מעבר לשיר הבא ב-BitChord."
+            "value": "מעבר לשיר הבא ב-Antara."
           }
         },
         "hi": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord में अगले गाने पर जाएँ।"
+            "value": "Antara में अगले गाने पर जाएँ।"
           }
         },
         "id": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lewati ke lagu berikutnya di BitChord."
+            "value": "Lewati ke lagu berikutnya di Antara."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Passa al brano successivo in BitChord."
+            "value": "Passa al brano successivo in Antara."
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChordで次の曲に進みます。"
+            "value": "Antaraで次の曲に進みます。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord에서 다음 곡으로 건너뜁니다."
+            "value": "Antara에서 다음 곡으로 건너뜁니다."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Przechodzi do następnego utworu w BitChord."
+            "value": "Przechodzi do następnego utworu w Antara."
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pula para a próxima música no BitChord."
+            "value": "Pula para a próxima música no Antara."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Переходит к следующей песне в BitChord."
+            "value": "Переходит к следующей песне в Antara."
           }
         },
         "sv": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hoppa till nästa låt i BitChord."
+            "value": "Hoppa till nästa låt i Antara."
           }
         },
         "fa": {
           "stringUnit": {
             "state": "translated",
-            "value": "در BitChord به آهنگ بعدی بروید."
+            "value": "در Antara به آهنگ بعدی بروید."
           }
         },
         "th": {
           "stringUnit": {
             "state": "translated",
-            "value": "ข้ามไปเพลงถัดไปใน BitChord"
+            "value": "ข้ามไปเพลงถัดไปใน Antara"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "BitChord’da sonraki şarkıya geçer."
+            "value": "Antara’da sonraki şarkıya geçer."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Chuyển sang bài tiếp theo trong BitChord."
+            "value": "Chuyển sang bài tiếp theo trong Antara."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "跳到 BitChord 中的下一首歌曲。"
+            "value": "跳到 Antara 中的下一首歌曲。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "跳到 BitChord 中的下一首歌曲。"
+            "value": "跳到 Antara 中的下一首歌曲。"
           }
         },
         "zh-HK": {
           "stringUnit": {
             "state": "translated",
-            "value": "跳到 BitChord 中的下一首歌曲。"
+            "value": "跳到 Antara 中的下一首歌曲。"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip to the next song in Antara."
           }
         }
       }

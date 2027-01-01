@@ -110,9 +110,9 @@ final class ConnectBrowser: @unchecked Sendable {
         browser.stateUpdateHandler = { state in
             switch state {
             case .failed(let error):
-                NSLog("[BitChord] Connect browser failed: %@", error.localizedDescription)
+                NSLog("[Antara] Connect browser failed: %@", error.localizedDescription)
             case .waiting(let error):
-                NSLog("[BitChord] Connect browser waiting: %@", error.localizedDescription)
+                NSLog("[Antara] Connect browser waiting: %@", error.localizedDescription)
             default:
                 break
             }

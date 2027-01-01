@@ -111,7 +111,7 @@ extension PlaybackController {
             // Cached negative: provider misses are often temporary, but not
             // worth re-hitting every few seconds.
             PlaybackDebugLog.shared.record("cover: no animated artwork (looked up lately)", about: entryID)
-            NSLog("[BitChord] no animated artwork for '%@' by '%@' (cached miss)", query.title, query.artist)
+            NSLog("[Antara] no animated artwork for '%@' by '%@' (cached miss)", query.title, query.artist)
             return
         case .absent:
             break
@@ -134,7 +134,7 @@ extension PlaybackController {
         } else {
             CanvasLookupStore.shared.store(nil, for: key)
             PlaybackDebugLog.shared.record("cover: no animated artwork found", about: entryID)
-            NSLog("[BitChord] no animated artwork found for '%@' by '%@'%@",
+            NSLog("[Antara] no animated artwork found for '%@' by '%@'%@",
                   query.title, query.artist,
                   afterAlbumMetadataArrived ? " after album metadata arrived" : "")
         }
@@ -162,7 +162,7 @@ extension PlaybackController {
         )
         let verdict = CanvasCandidateMatcher.evaluate(query: query, candidate: candidate)
         guard verdict.accepted else {
-            NSLog("[BitChord] rejecting animated artwork candidate for '%@' by '%@': %@ (confidence %.2f)",
+            NSLog("[Antara] rejecting animated artwork candidate for '%@' by '%@': %@ (confidence %.2f)",
                   query.title, query.artist, verdict.reasons.joined(separator: ", "), verdict.confidence)
             return nil
         }
@@ -197,7 +197,7 @@ extension PlaybackController {
             canvasBackdropURL: canvasBackdropURL
         )
         PlaybackDebugLog.shared.record("cover: animated artwork from \(payload.source)", about: entryID)
-        NSLog("[BitChord] animated artwork source=%@ host=%@ for '%@'%@",
+        NSLog("[Antara] animated artwork source=%@ host=%@ for '%@'%@",
               payload.source, url.host ?? "unknown", query.title,
               afterAlbumMetadataArrived ? " after album metadata arrived" : "")
     }

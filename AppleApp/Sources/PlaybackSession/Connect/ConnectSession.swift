@@ -59,13 +59,13 @@ final class ConnectURLSessionTransport: ConnectTransport, @unchecked Sendable {
 
     func sendText(_ text: String) {
         task.send(.string(text)) { error in
-            if let error { NSLog("[BitChord] Connect send failed: %@", error.localizedDescription) }
+            if let error { NSLog("[Antara] Connect send failed: %@", error.localizedDescription) }
         }
     }
 
     func sendBinary(_ data: Data) {
         task.send(.data(data)) { error in
-            if let error { NSLog("[BitChord] Connect send failed: %@", error.localizedDescription) }
+            if let error { NSLog("[Antara] Connect send failed: %@", error.localizedDescription) }
         }
     }
 
@@ -175,7 +175,7 @@ final class ConnectNWConnectionTransport: ConnectTransport, @unchecked Sendable 
         let context = NWConnection.ContentContext(identifier: "connect", metadata: [metadata])
         connection.send(content: data, contentContext: context, isComplete: true,
                         completion: .contentProcessed { error in
-            if let error { NSLog("[BitChord] Connect send failed: %@", error.localizedDescription) }
+            if let error { NSLog("[Antara] Connect send failed: %@", error.localizedDescription) }
         })
     }
 
@@ -529,7 +529,7 @@ final class ConnectListener: @unchecked Sendable {
             listener.stateUpdateHandler = { [weak self] state in
                 guard let self else { return }
                 if case let .failed(error) = state {
-                    NSLog("[BitChord] Connect listener failed on port %d: %@", port, error.localizedDescription)
+                    NSLog("[Antara] Connect listener failed on port %d: %@", port, error.localizedDescription)
                     // The default port may be taken by another app or an older
                     // instance; an ephemeral port still advertises fine over
                     // Bonjour, which carries the real port.

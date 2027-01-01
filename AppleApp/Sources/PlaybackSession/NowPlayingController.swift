@@ -589,7 +589,7 @@ private final class ModernNowPlaying: MediaSessionRepresentable {
         foreground: { UIApplication.shared.applicationState != .background },
         log: { message in
             PlaybackDebugLog.shared.record(message)
-            NSLog("[BitChord] %@", message)
+            NSLog("[Antara] %@", message)
         }
     )
 
@@ -646,7 +646,7 @@ private final class ModernNowPlaying: MediaSessionRepresentable {
                     ), let frame = await CanvasPreviewImage.firstFrame(of: cachedVideo, aspectRatio: targetRatio) {
                         let message = "animated artwork preview ratio=\(aspectRatio) size=\(Int(requestedSize.width))x\(Int(requestedSize.height)) source=videoFrame frame=\(frame.width)x\(frame.height)"
                         PlaybackDebugLog.shared.record(message)
-                        NSLog("[BitChord] %@", message)
+                        NSLog("[Antara] %@", message)
                         return try ArtworkRepresentation(cgImage: frame)
                     }
                     let rawData: Data?
@@ -665,7 +665,7 @@ private final class ModernNowPlaying: MediaSessionRepresentable {
                     if let cropped = CanvasPreviewImage.centerCropped(from: rawData, aspectRatio: targetRatio) {
                         let message = "animated artwork preview ratio=\(aspectRatio) size=\(Int(requestedSize.width))x\(Int(requestedSize.height)) source=coverCropped frame=\(cropped.width)x\(cropped.height)"
                         PlaybackDebugLog.shared.record(message)
-                        NSLog("[BitChord] %@", message)
+                        NSLog("[Antara] %@", message)
                         return try ArtworkRepresentation(cgImage: cropped)
                     }
                     return try ArtworkRepresentation(data: rawData)
@@ -682,7 +682,7 @@ private final class ModernNowPlaying: MediaSessionRepresentable {
                     ), rendition.isFileURL {
                         let message = "animated artwork video ratio=\(aspectRatio) size=\(Int(requestedSize.width))x\(Int(requestedSize.height)) local=true host=\(selected.host ?? "local") file=\(rendition.lastPathComponent)"
                         PlaybackDebugLog.shared.record(message)
-                        NSLog("[BitChord] %@", message)
+                        NSLog("[Antara] %@", message)
                         return rendition
                     }
                     if let fallback, fallback != selected,
@@ -691,12 +691,12 @@ private final class ModernNowPlaying: MediaSessionRepresentable {
                        ), rendition.isFileURL {
                         let message = "animated artwork video fallback-rendition ratio=\(aspectRatio) size=\(Int(requestedSize.width))x\(Int(requestedSize.height)) local=true host=\(fallback.host ?? "local") file=\(rendition.lastPathComponent)"
                         PlaybackDebugLog.shared.record(message)
-                        NSLog("[BitChord] %@", message)
+                        NSLog("[Antara] %@", message)
                         return rendition
                     }
                     let message = "animated artwork video unavailable ratio=\(aspectRatio) size=\(Int(requestedSize.width))x\(Int(requestedSize.height)) host=\(selected.host ?? "unknown")"
                     PlaybackDebugLog.shared.record(message)
-                    NSLog("[BitChord] %@", message)
+                    NSLog("[Antara] %@", message)
                     throw ArtworkRepresentation.ArtworkRepresentationError.noRepresentationAvailable
                 }
             )
@@ -786,7 +786,7 @@ private final class ModernNowPlaying: MediaSessionRepresentable {
         let message = "Now Playing \(event) session=\(id) content=\(contentID ?? "none") "
             + "rate=\(rate) preparing=\(preparing) appState=\(UIApplication.shared.applicationState.rawValue)"
         PlaybackDebugLog.shared.record(message)
-        NSLog("[BitChord] %@", message)
+        NSLog("[Antara] %@", message)
     }
 
     func prepare(id: String, title: String, artist: String, duration: Double,
@@ -968,7 +968,7 @@ private final class ModernNowPlayingSession: NowPlayingSessionDriver {
                 let message = "Now Playing status session=\(self.session.id) eligible=\(eligible) "
                     + "applicationPrimary=\(applicationPrimary) systemPrimary=\(self.isSystemPrimary)"
                 PlaybackDebugLog.shared.record(message)
-                NSLog("[BitChord] %@", message)
+                NSLog("[Antara] %@", message)
                 // A superseded uncancellable request can steal application
                 // primary from the new session. Recover on that status edge;
                 // system prominence changes alone never trigger takeover.

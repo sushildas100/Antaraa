@@ -283,7 +283,7 @@ final class KeychainCredentialStore {
         case errSecSuccess:
             guard let data = response.result as? Data,
                   let decoded = try? JSONDecoder().decode([String: String].self, from: data) else {
-                NSLog("[BitChord] Keychain credential bundle could not be decoded")
+                NSLog("[Antara] Keychain credential bundle could not be decoded")
                 loadState = .unavailable
                 return
             }
@@ -294,7 +294,7 @@ final class KeychainCredentialStore {
         case errSecInteractionNotAllowed:
             loadState = .locked
         default:
-            NSLog("[BitChord] Keychain credential bundle read failed: %d", response.status)
+            NSLog("[Antara] Keychain credential bundle read failed: %d", response.status)
             loadState = .unavailable
         }
     }
@@ -325,7 +325,7 @@ final class KeychainCredentialStore {
             return
         }
         guard response.status == errSecSuccess else {
-            NSLog("[BitChord] Keychain legacy credential read failed: %d", response.status)
+            NSLog("[Antara] Keychain legacy credential read failed: %d", response.status)
             loadState = .unavailable
             return
         }
@@ -377,7 +377,7 @@ final class KeychainCredentialStore {
               let data = response.result as? Data,
               let value = String(data: data, encoding: .utf8) else {
             if response.status != errSecItemNotFound {
-                NSLog("[BitChord] Keychain legacy item %@ could not be read: %d", account, response.status)
+                NSLog("[Antara] Keychain legacy item %@ could not be read: %d", account, response.status)
             }
             return nil
         }
@@ -415,7 +415,7 @@ final class KeychainCredentialStore {
             return true
         }
         if update != errSecItemNotFound {
-            NSLog("[BitChord] Keychain credential bundle update failed: %d", update)
+            NSLog("[Antara] Keychain credential bundle update failed: %d", update)
             return false
         }
         var item = bundleQuery()
@@ -433,10 +433,10 @@ final class KeychainCredentialStore {
                 cleanupLegacyLocked()
                 return true
             }
-            NSLog("[BitChord] Keychain credential bundle update failed: %d", retried)
+            NSLog("[Antara] Keychain credential bundle update failed: %d", retried)
             return false
         }
-        NSLog("[BitChord] Keychain credential bundle add failed: %d", added)
+        NSLog("[Antara] Keychain credential bundle add failed: %d", added)
         return false
     }
 
@@ -446,7 +446,7 @@ final class KeychainCredentialStore {
             cleanupLegacyLocked()
             return true
         }
-        NSLog("[BitChord] Keychain credential bundle delete failed: %d", status)
+        NSLog("[Antara] Keychain credential bundle delete failed: %d", status)
         return false
     }
 

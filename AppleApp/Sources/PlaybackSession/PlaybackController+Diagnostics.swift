@@ -757,7 +757,7 @@ extension PlaybackController {
         let result: [String: Any] = ["checks": checks, "passed": checks.values.allSatisfy { $0 }, "codec": nerd?.codec ?? "", "error": lastError ?? ""]
         let report = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0].appendingPathComponent("dolby-queue-verification.json")
         if let data = try? JSONSerialization.data(withJSONObject: result, options: [.prettyPrinted, .sortedKeys]) { try? data.write(to: report, options: .atomic) }
-        NSLog("[BitChord] Dolby queue verification complete: %@", String(describing: checks))
+        NSLog("[Antara] Dolby queue verification complete: %@", String(describing: checks))
     }
 }
 #endif

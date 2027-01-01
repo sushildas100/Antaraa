@@ -262,7 +262,7 @@ enum LyricsAudioAligner {
                     return .failed
                 } catch {
                     hadRecognitionError = true
-                    NSLog("[BitChord] local lyric recognition chunk at %.1fs failed: %@",
+                    NSLog("[Antara] local lyric recognition chunk at %.1fs failed: %@",
                           startSeconds, String(describing: error))
                 }
             }

@@ -364,7 +364,7 @@ struct BitChordApp: App {
 
     var body: some Scene {
         #if os(macOS)
-        Window("BitChord", id: MacMainWindow.sceneID) {
+        Window("Antara", id: MacMainWindow.sceneID) {
             mainRoot
         }
         .defaultSize(width: 1280, height: 820)
