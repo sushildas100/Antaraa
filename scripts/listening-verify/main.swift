@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// The genre lookup needs Last.fm and a cache folder; Replay only asks whether
 /// it is on. Stubbed so this check is the store and nothing else.
@@ -67,12 +67,12 @@ ListeningStore.persistenceDisabled = true
 /// leaves behind, which the next case would read.
 func withStore(_ body: (ListeningStore) -> Void) {
     let folder = FileManager.default.temporaryDirectory
-        .appendingPathComponent("bitchord-listening-\(UUID().uuidString)", isDirectory: true)
+        .appendingPathComponent("antara-listening-\(UUID().uuidString)", isDirectory: true)
     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     ListeningStore.folderOverride = folder
     // The store keeps a copy of its totals there, and a folder with no months
     // in it is filled from that copy.
-    RuntimeDefaults.store.removePersistentDomain(forName: "app.bitchord.listening-check")
+    RuntimeDefaults.store.removePersistentDomain(forName: "com.sushil.antara.listening-check")
     defer { try? FileManager.default.removeItem(at: folder) }
     body(ListeningStore())
 }

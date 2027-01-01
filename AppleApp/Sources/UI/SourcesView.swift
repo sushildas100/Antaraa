@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Where the app is allowed to get audio from.
 ///
@@ -135,7 +135,7 @@ struct SourcesView: View {
             Button("Remove", role: .destructive) { removeAddon(config.id) }
             Button("Cancel", role: .cancel) {}
         } message: { config in
-            Text("BitChord will stop looking for music on \(config.displayName).")
+            Text("Antara will stop looking for music on \(config.displayName).")
         }
         .confirmationDialog(
             "Enable JioSaavn?",

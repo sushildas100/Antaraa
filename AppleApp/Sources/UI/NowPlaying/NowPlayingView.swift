@@ -2,7 +2,7 @@
 import IOKit.pwr_mgt
 #endif
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 import AVKit
 import CoreImage
@@ -504,7 +504,7 @@ final class KeepAwakeAssertion {
         IOPMAssertionCreateWithName(
             kIOPMAssertionTypeNoDisplaySleep as CFString,
             IOPMAssertionLevel(kIOPMAssertionLevelOn),
-            "BitChord Now Playing" as CFString,
+            "Antara Now Playing" as CFString,
             &assertionID
         )
     }

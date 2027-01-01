@@ -378,7 +378,7 @@ mod tests {
         engine.set_apple_spatial_audio(true);
         engine.start(None, None).unwrap();
         assert_eq!(engine.output_health().output_rebuilds, 0, "the output was opened twice");
-        engine.load_track(song("bitchord-spatial-a.wav", 30)).unwrap();
+        engine.load_track(song("antara-spatial-a.wav", 30)).unwrap();
         engine.play().unwrap();
         let started = Instant::now();
         while engine.heard_position_seconds() <= 0.0 {
@@ -407,7 +407,7 @@ mod tests {
         assert!((12.2..12.95).contains(&engine.heard_position_seconds()), "seek at {}", engine.heard_position_seconds());
         runs_true(&engine, "after a seek");
 
-        engine.load_track(song("bitchord-spatial-b.wav", 20)).unwrap();
+        engine.load_track(song("antara-spatial-b.wav", 20)).unwrap();
         engine.play().unwrap();
         std::thread::sleep(Duration::from_millis(900));
         assert!((0.2..0.95).contains(&engine.heard_position_seconds()), "skip at {}", engine.heard_position_seconds());

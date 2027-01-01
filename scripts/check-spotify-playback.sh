@@ -25,7 +25,7 @@ xcrun swiftc -swift-version 5 -module-cache-path "$work/modules" -parse-as-libra
 "$work/policy-check"
 
 echo "=== Tier 2: matcher behavior (fake bridge) ==="
-sed 's/^import BitChordShared$//' \
+sed 's/^import AntaraShared$//' \
   "$repo/AppleApp/Sources/PlaybackSession/SpotifyPlaybackMatcher.swift" \
   > "$work/SpotifyPlaybackMatcher.swift"
 # The matcher file also contains SpotifyLibraryTrackLoader which needs
@@ -39,10 +39,10 @@ xcrun swiftc -swift-version 5 -module-cache-path "$work/modules" -parse-as-libra
 "$work/matcher-check"
 
 echo "=== Tier 3: session behavioral tests (REAL session + fakes) ==="
-# Strip BitChordShared/Observation imports and @Observable from the real
+# Strip AntaraShared/Observation imports and @Observable from the real
 # session so it compiles without those frameworks. @MainActor is kept — the
 # test driver is @MainActor too. PlatformSettings is stubbed in SessionTests.
-sed -e 's/^import BitChordShared$//' \
+sed -e 's/^import AntaraShared$//' \
     -e 's/^import Observation$//' \
     -e 's/^@Observable$//' \
     "$repo/AppleApp/Sources/PlaybackSession/SpotifyPlaybackSession.swift" \

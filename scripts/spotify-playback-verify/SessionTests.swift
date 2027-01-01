@@ -1,7 +1,7 @@
 import Foundation
 
 // Behavioral tests for the REAL SpotifyPlaybackSession, driven with fakes.
-// Compiled by check-spotify-playback.sh with the session's BitChordShared /
+// Compiled by check-spotify-playback.sh with the session's AntaraShared /
 // Observation imports and @Observable stripped (sed).
 
 // MARK: - Tests

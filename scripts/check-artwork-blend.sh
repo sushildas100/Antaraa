@@ -9,7 +9,7 @@ set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
-xcrun swiftc -module-cache-path /tmp/bitchord-swift-module-cache \
+xcrun swiftc -module-cache-path /tmp/antara-swift-module-cache \
   -o "$scratch/artwork-blend-verify" \
   "$repo/AppleApp/Sources/UI/NowPlaying/ArtworkBlendMachine.swift" \
   "$repo/scripts/artwork-blend-verify/main.swift"

@@ -1,10 +1,10 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 extension Notification.Name {
     /// Posted when a track is removed from the account's listening history,
     /// carrying the removed videoId in userInfo["videoId"].
-    static let historyItemRemoved = Notification.Name("bitchord.historyItemRemoved")
+    static let historyItemRemoved = Notification.Name("antara.historyItemRemoved")
 }
 
 /// Swift wrappers over `LibraryActionsBridge` (likes, playlists, library save).

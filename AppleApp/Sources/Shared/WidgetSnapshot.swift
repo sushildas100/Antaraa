@@ -3,7 +3,7 @@ import Foundation
 /// What the widget and Control Center draw: written by the app, read by the
 /// extension. One file, so a cover can never be shown with another song's name.
 struct WidgetSnapshot: Codable, Equatable, Sendable {
-    static let kind = "BitChordMediaWidget"
+    static let kind = "AntaraMediaWidget"
 
     var title: String
     var artist: String
@@ -26,7 +26,7 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
         // The extension's own idea of home is its sandbox.
         guard let home = getpwuid(getuid())?.pointee.pw_dir else { return nil }
         return URL(fileURLWithPath: String(cString: home), isDirectory: true)
-            .appendingPathComponent("Library/Application Support/BitChord/Widget", isDirectory: true)
+            .appendingPathComponent("Library/Application Support/Antara/Widget", isDirectory: true)
         #else
         return shared
         #endif
@@ -58,7 +58,7 @@ struct WidgetSnapshot: Codable, Equatable, Sendable {
 /// groups their certificate came with. Both leave the profile that says so in
 /// the app and in its extension, so the two arrive at the same one.
 enum AppGroupName {
-    static let ours = "group.app.bitchord.BitChord"
+    static let ours = "group.com.sushil.antara"
 
     /// Ours, then one made from it, then any other, always in the same order.
     static func candidates(granted: [String]) -> [String] {

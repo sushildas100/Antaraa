@@ -1,7 +1,7 @@
 #if os(macOS)
 import AppKit
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Carries the full player out of the pill and back into it.
 ///

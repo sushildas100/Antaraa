@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import UIKit
 #else
@@ -150,7 +150,7 @@ struct LyricShareVideoCard: View {
 
             // Footer: app name and artist, same as the static card.
             HStack {
-                Text("BitChord")
+                Text("Antara")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(.white.opacity(0.55))
                 Spacer(minLength: 8)

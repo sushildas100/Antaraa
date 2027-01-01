@@ -513,7 +513,7 @@ pub(super) fn render_available(state: &mut MixerState, ring: &mut Producer<f32>)
                     nerd.queued_target_ms = state.queue_target_ms;
                     nerd.sing_level = state.sing.level();
                     if nerd.build_revision.is_empty() {
-                        nerd.build_revision = env!("BITCHORD_CORE_REVISION").into();
+                        nerd.build_revision = env!("ANTARA_CORE_REVISION").into();
                     }
                 }
             }
@@ -661,7 +661,7 @@ pub(super) fn render_bitperfect_available(state: &mut MixerState, ring: &mut Pro
                 nerd.loudness_gain_db = None;
                 nerd.loudness_origin = "Bypassed for qualified integer output".into();
                 nerd.queued_target_ms = state.queue_target_ms;
-                nerd.build_revision = env!("BITCHORD_CORE_REVISION").into();
+                nerd.build_revision = env!("ANTARA_CORE_REVISION").into();
                 if let Some(v) = state.current.as_ref() {
                     nerd.decoder_implementation = v.decoder.implementation().into();
                     nerd.decoded_layout = v.decoder.layout();

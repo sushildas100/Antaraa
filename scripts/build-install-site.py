@@ -17,8 +17,8 @@ import zipfile
 from pathlib import Path
 from urllib.parse import quote
 
-repo = "bagumamartin/BitChord"
-base = "https://bagumamartin.github.io/BitChord/"
+repo = "sushildas100/Antaraa"
+base = "https://sushildas100.github.io/Antaraa/"
 icon = base + "icon.png"
 
 
@@ -50,15 +50,15 @@ def verified(release, tag_prefix):
     version, build = manifest["version"], str(manifest["build"])
     require(release["tag_name"] == tag_prefix + version and manifest["schema"] == 1, "Release mismatch")
     artifact, = (a for a in manifest["artifacts"] if a["platform"] == "ios")
-    ipa = asset(release, f"BitChord-{version}-build{build}-ios-unsigned.ipa")
+    ipa = asset(release, f"Antara-{version}-build{build}-ios-unsigned.ipa")
     require(artifact["name"] == ipa["name"], "Unexpected IPA")
     data = download(ipa)
     require(hashlib.sha256(data).hexdigest() == artifact["sha256"], "IPA checksum mismatch")
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        info = plistlib.loads(archive.read("Payload/BitChord.app/Info.plist"))
+        info = plistlib.loads(archive.read("Payload/Antara.app/Info.plist"))
         require(not any(p.endswith("embedded.mobileprovision") for p in archive.namelist()), "Embedded profile")
     require((info["CFBundleIdentifier"], info["CFBundleShortVersionString"], info["CFBundleVersion"])
-            == ("app.bitchord.BitChord", version, build), "IPA identity mismatch")
+            == ("com.sushil.antara", version, build), "IPA identity mismatch")
     return dict(release=release, version=version, build=build, ipa=ipa, info=info)
 
 
@@ -77,7 +77,7 @@ def write(out, home, name, identifier, offer, channel, about):
     entry = dict(version=version, buildVersion=build, date=release["published_at"],
                  localizedDescription=notes, downloadURL=ipa["browser_download_url"],
                  size=ipa["size"], minOSVersion=info["MinimumOSVersion"])
-    app = dict(name="BitChord", bundleIdentifier=info["CFBundleIdentifier"], developerName="BitChord",
+    app = dict(name="Antara", bundleIdentifier=info["CFBundleIdentifier"], developerName="Antara",
                localizedDescription="Play YouTube Music and your local library on iPhone and iPad.",
                iconURL=icon, versions=[entry],
                # AltStore and SideStore refuse an IPA asking for anything not named
@@ -112,9 +112,9 @@ except Exception as error:  # a bad nightly must not hold back the stable page
     print(f"::warning::The Nightly page offers the stable release instead: {error!r}")
 
 out = Path(sys.argv[1])
-write(out, base, "BitChord", "app.bitchord.source", stable, "stable",
+write(out, base, "Antara", "com.sushil.antara.source", stable, "stable",
       "The current release, for everyday use.")
-write(out / "nightly", base + "nightly/", "BitChord Nightly", "app.bitchord.source.nightly", nightly, "nightly",
+write(out / "nightly", base + "nightly/", "Antara Nightly", "com.sushil.antara.source.nightly", nightly, "nightly",
       "Early access: new features first, with less testing."
       if nightly is not stable else "There is no newer nightly right now, so this is the current release.")
 shutil.copy("artwork/readme/icon.png", out)

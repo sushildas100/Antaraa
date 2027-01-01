@@ -2,7 +2,7 @@
 # Exercise the app's actual network path, including the redirect-refusing delegate.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-fw="$PWD/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+fw="$PWD/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
 out="$PWD/build/release-check"
 mkdir -p "$out"
 for platform in macos ios; do
@@ -17,7 +17,7 @@ guard let release = checker.latest, let file = release.download, let artifact = 
 }
 print(release.identity.label, file.name, artifact.sha256)
 SWIFT
-xcrun swiftc -F "$fw" -framework BitChordShared -Xlinker -rpath -Xlinker "$fw" \
+xcrun swiftc -F "$fw" -framework AntaraShared -Xlinker -rpath -Xlinker "$fw" \
     AppleApp/Sources/PlaybackSession/ProxyTransport.swift AppleApp/Sources/UI/ReleaseIdentity.swift \
     "$out/Checker.swift" "$out/main.swift" -o "$out/check"
 "$out/check"

@@ -48,7 +48,7 @@ extension PlaybackController {
         toast.show(
             mixWithOtherAudio
                 ? String(localized: "Playing alongside other apps. iOS may hide the Lock Screen controls.")
-                : String(localized: "Other apps pause when BitChord plays."),
+                : String(localized: "Other apps pause when Antara plays."),
             kind: .info
         )
     }

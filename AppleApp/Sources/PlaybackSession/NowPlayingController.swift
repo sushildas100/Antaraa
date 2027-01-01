@@ -7,7 +7,7 @@ import AppKit
 import UIKit
 #endif
 import MediaPlayer
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import NowPlaying
 import AVFoundation
@@ -554,7 +554,7 @@ final class NowPlayingController {
 @Observable
 @MainActor
 private final class ModernNowPlaying: MediaSessionRepresentable {
-    let id = "bitchord-player-\(UUID().uuidString)"
+    let id = "antara-player-\(UUID().uuidString)"
     weak var delegate: NowPlayingController?
     var title = ""
     var artist = ""

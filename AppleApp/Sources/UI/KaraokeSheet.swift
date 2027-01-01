@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Karaoke: real source separation into four stems, each with its own
 /// slider, or the vocals alone where the device cannot run the stem model,
@@ -7,7 +7,7 @@ import BitChordShared
 ///
 /// Native system controls only — a switch, sliders, a progress view — in a
 /// List, so the sheet looks like every other settings surface. When the
-/// current output route bypasses BitChord's DSP entirely (bit-perfect
+/// current output route bypasses Antara's DSP entirely (bit-perfect
 /// exclusive output or Apple's Dolby renderer), neither Karaoke nor Sing
 /// affects what is heard — same pattern as SpeedPitchSheet.
 struct KaraokeSheet: View {
@@ -18,7 +18,7 @@ struct KaraokeSheet: View {
     private var vocalsOnly: Bool { KaraokeDevice.shared.engine == .vocals }
     private var model: AutomixModelStore.ModelID { KaraokeDevice.shared.engine.model }
 
-    /// When the current output route bypasses BitChord's DSP entirely,
+    /// When the current output route bypasses Antara's DSP entirely,
     /// nothing in this sheet changes what is heard.
     private var bypassReason: String? {
         controller.settingsAudioReadout.processingBypass

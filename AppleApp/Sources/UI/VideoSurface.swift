@@ -2,7 +2,7 @@ import AVFoundation
 import AVKit
 import Observation
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// One small place the picture can appear — the pill's thumbnail and the mini
 /// player's. The picture fills the slot exactly as the cover does, cropped at

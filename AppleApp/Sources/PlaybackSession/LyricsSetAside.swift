@@ -1,4 +1,4 @@
-import BitChordShared
+import AntaraShared
 import Foundation
 
 /// Lyrics that turned out to be another song's.

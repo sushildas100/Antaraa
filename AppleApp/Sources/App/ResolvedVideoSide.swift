@@ -175,7 +175,7 @@ struct ResolvedVideoSide: Sendable {
 final class VideoThroughput: @unchecked Sendable {
     static let shared = VideoThroughput()
     private static let key = "video_line_bits"
-    private static let store = UserDefaults(suiteName: "app.bitchord.BitChord.runtime") ?? .standard
+    private static let store = UserDefaults(suiteName: "com.sushil.antara.runtime") ?? .standard
     private let lock = NSLock()
     private var bits = 0.0
     /// Whether what is measured is also what the next launch starts from.

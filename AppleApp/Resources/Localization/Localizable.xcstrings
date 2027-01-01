@@ -11551,7 +11551,7 @@
     "9:16": {
       "localizations": {}
     },
-    "A BitChord update is available": {
+    "An Antara update is available": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -11929,7 +11929,7 @@
         }
       }
     },
-    "A folder of snapshots — BitChord in iCloud Drive or Google Drive, say — lists every device's backups. Pick one to preview it; nothing on this device changes until a restore is confirmed.": {
+    "A folder of snapshots — Antara in iCloud Drive or Google Drive, say — lists every device's backups. Pick one to preview it; nothing on this device changes until a restore is confirmed.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -23657,7 +23657,7 @@
         }
       }
     },
-    "Allow BitChord in your browser": {
+    "Allow Antara in your browser": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -23787,7 +23787,7 @@
         }
       }
     },
-    "Allow BitChord to add photos in Settings to save this card.": {
+    "Allow Antara to add photos in Settings to save this card.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -23917,7 +23917,7 @@
         }
       }
     },
-    "Allow BitChord to add photos in Settings to save this video.": {
+    "Allow Antara to add photos in Settings to save this video.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -26781,7 +26781,7 @@
         }
       }
     },
-    "Anyone with BitChord can open this link. The party server travels with it, so they do not need to have set one up.": {
+    "Anyone with Antara can open this link. The party server travels with it, so they do not need to have set one up.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -28275,7 +28275,7 @@
         }
       }
     },
-    "Apple’s Headphone Accommodations, Adaptive Audio and Conversation Awareness are managed in system Accessibility, AirPods settings and Control Center. BitChord keeps your manual EQ choices.": {
+    "Apple’s Headphone Accommodations, Adaptive Audio and Conversation Awareness are managed in system Accessibility, AirPods settings and Control Center. Antara keeps your manual EQ choices.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -30275,7 +30275,7 @@
         }
       }
     },
-    "At most once a day, when BitChord becomes active or goes to the background. The folder can be in iCloud Drive, Google Drive, or anywhere Files can reach. Passwords are never included.": {
+    "At most once a day, when Antara becomes active or goes to the background. The folder can be in iCloud Drive, Google Drive, or anywhere Files can reach. Passwords are never included.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -34688,7 +34688,7 @@
         }
       }
     },
-    "BITCHORD": {
+    "ANTARA": {
       "localizations": {}
     },
     "Back": {
@@ -37561,7 +37561,7 @@
         }
       }
     },
-    "Before a restore replaces this device's data, a rollback snapshot of the current data is kept in BitChord's own storage. Rolling back puts it back and discards the rollback snapshot.": {
+    "Before a restore replaces this device's data, a rollback snapshot of the current data is kept in Antara's own storage. Rolling back puts it back and discards the rollback snapshot.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -38689,7 +38689,7 @@
         }
       }
     },
-    "BitChord": {
+    "Antara": {
       "localizations": {
         "fa": {
           "stringUnit": {
@@ -38705,7 +38705,7 @@
         }
       }
     },
-    "BitChord %@": {
+    "Antara %@": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -38715,7 +38715,7 @@
         }
       }
     },
-    "BitChord %@ is available. Update using the same method you used to install BitChord. The release page has the change notes.": {
+    "Antara %@ is available. Update using the same method you used to install Antara. The release page has the change notes.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -38725,7 +38725,7 @@
         }
       }
     },
-    "BitChord %@ is available. Use the same signing team and bundle ID to keep your data.": {
+    "Antara %@ is available. Use the same signing team and bundle ID to keep your data.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -38855,7 +38855,7 @@
         }
       }
     },
-    "BitChord %@ is out": {
+    "Antara %@ is out": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -38865,7 +38865,7 @@
         }
       }
     },
-    "BitChord %@ · %@": {
+    "Antara %@ · %@": {
       "shouldTranslate": false,
       "localizations": {
         "en": {
@@ -38876,7 +38876,7 @@
         }
       }
     },
-    "BitChord Button": {
+    "Antara Button": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39006,7 +39006,7 @@
         }
       }
     },
-    "BitChord Transport": {
+    "Antara Transport": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39136,7 +39136,7 @@
         }
       }
     },
-    "BitChord analyzes your tracks on-device to match beats, time crossfades, and prevent vocal clashes between songs.": {
+    "Antara analyzes your tracks on-device to match beats, time crossfades, and prevent vocal clashes between songs.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39266,7 +39266,7 @@
         }
       }
     },
-    "BitChord audio priority": {
+    "Antara audio priority": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39396,7 +39396,7 @@
         }
       }
     },
-    "BitChord can skip a source when it is disabled, unreachable, missing a matching recording, or unable to improve the selected track's audio quality.": {
+    "Antara can skip a source when it is disabled, unreachable, missing a matching recording, or unable to improve the selected track's audio quality.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -39406,7 +39406,7 @@
         }
       }
     },
-    "BitChord connects to an HTTPS proxy without encryption.": {
+    "Antara connects to an HTTPS proxy without encryption.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39536,7 +39536,7 @@
         }
       }
     },
-    "BitChord could not keep access to that folder. Choose another one.": {
+    "Antara could not keep access to that folder. Choose another one.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39666,7 +39666,7 @@
         }
       }
     },
-    "BitChord could not read YouTube’s player, so it could not open a stream. Check the connection and try again.": {
+    "Antara could not read YouTube’s player, so it could not open a stream. Check the connection and try again.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39796,7 +39796,7 @@
         }
       }
     },
-    "BitChord couldn't find a song for “%@”.": {
+    "Antara couldn't find a song for “%@”.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -39926,7 +39926,7 @@
         }
       }
     },
-    "BitChord installs from its releases page, so this opens it in your browser.": {
+    "Antara installs from its releases page, so this opens it in your browser.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -39936,7 +39936,7 @@
         }
       }
     },
-    "BitChord is derived from the Android project by Kushagra Singh. The Apple-platform port and original additions are Copyright © 2026 Martin BAGUMA.": {
+    "Antara is derived from the Android project by Kushagra Singh. The Apple-platform port and original additions are Copyright © 2026 Martin BAGUMA.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -40066,7 +40066,7 @@
         }
       }
     },
-    "BitChord watches the folder you choose for music files. Filtering keeps everything that is not a song out of the list.": {
+    "Antara watches the folder you choose for music files. Filtering keeps everything that is not a song out of the list.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -40076,7 +40076,7 @@
         }
       }
     },
-    "BitChord will still prefer its copy when the match is the same recording. It will not when it is not.": {
+    "Antara will still prefer its copy when the match is the same recording. It will not when it is not.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -40086,7 +40086,7 @@
         }
       }
     },
-    "BitChord will stop looking for music on %@.": {
+    "Antara will stop looking for music on %@.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -50069,7 +50069,7 @@
         }
       }
     },
-    "Choose an AirPlay speaker as the output in Sound settings, and BitChord plays there.": {
+    "Choose an AirPlay speaker as the output in Sound settings, and Antara plays there.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -50946,7 +50946,7 @@
         }
       }
     },
-    "Choose your profile using the avatar, then tap Use This Profile to finish signing in to BitChord.": {
+    "Choose your profile using the avatar, then tap Use This Profile to finish signing in to Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -57300,7 +57300,7 @@
         }
       }
     },
-    "Connect Spotify to browse your library, Liked Songs and playlists. The sp_dc cookie from an open Spotify web session is all BitChord needs — it stays in the Keychain and is never sent anywhere but Spotify.": {
+    "Connect Spotify to browse your library, Liked Songs and playlists. The sp_dc cookie from an open Spotify web session is all Antara needs — it stays in the Keychain and is never sent anywhere but Spotify.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -58050,7 +58050,7 @@
         }
       }
     },
-    "Connect to a server directly, mount a share in Finder on a Mac, or connect in the Files app, then add its folder here. BitChord reads it like any local folder — tags, covers, gapless playback and seek included.": {
+    "Connect to a server directly, mount a share in Finder on a Mac, or connect in the Files app, then add its folder here. Antara reads it like any local folder — tags, covers, gapless playback and seek included.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -58304,7 +58304,7 @@
         }
       }
     },
-    "Connect your YouTube Music profile to BitChord.": {
+    "Connect your YouTube Music profile to Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -73786,7 +73786,7 @@
         }
       }
     },
-    "Devices need to be on the same Wi‑Fi network, and BitChord needs Local Network access in Settings.": {
+    "Devices need to be on the same Wi‑Fi network, and Antara needs Local Network access in Settings.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -74936,7 +74936,7 @@
     "Discord has no API for apps to set presence, so this signs in as your account and speaks its protocol. Your token stays on this device and is only sent to Discord, but it is your whole account. Automating one is against Discord's terms of service. Bans for presence alone are not commonly reported; it is still your call.": {
       "localizations": {}
     },
-    "Discord has no official way for apps to do this, so BitChord signs in as you. That is against Discord’s terms and at your own risk. Your sign-in stays on this device.": {
+    "Discord has no official way for apps to do this, so Antara signs in as you. That is against Discord’s terms and at your own risk. Your sign-in stays on this device.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -78309,7 +78309,7 @@
         }
       }
     },
-    "Download the IPA, then sign and install it with the same signing app and identity used for your current BitChord. Keeping the same app identity preserves its local data.": {
+    "Download the IPA, then sign and install it with the same signing app and identity used for your current Antara. Keeping the same app identity preserves its local data.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -78815,7 +78815,7 @@
         }
       }
     },
-    "Downloaded once and kept in BitChord's storage. Removing a model takes effect immediately: Automix falls back to tempo analysis without the beat model, and stops watching for vocal clashes without the vocal one.": {
+    "Downloaded once and kept in Antara's storage. Removing a model takes effect immediately: Automix falls back to tempo analysis without the beat model, and stops watching for vocal clashes without the vocal one.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -87027,7 +87027,7 @@
         }
       }
     },
-    "Exported downloads live in the shared Music folder. Private ones stay inside BitChord's own storage.": {
+    "Exported downloads live in the shared Music folder. Private ones stay inside Antara's own storage.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -90261,7 +90261,7 @@
         }
       }
     },
-    "Find a song and add it to the end of BitChord's queue.": {
+    "Find a song and add it to the end of Antara's queue.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -91631,7 +91631,7 @@
         }
       }
     },
-    "Finishing sign-in to BitChord.": {
+    "Finishing sign-in to Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -93016,7 +93016,7 @@
     "Follows system unless you pick one": {
       "localizations": {}
     },
-    "For a first installation or manual recovery, download the DMG, open it and move BitChord into Applications, replacing the existing app.": {
+    "For a first installation or manual recovery, download the DMG, open it and move Antara into Applications, replacing the existing app.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -100613,7 +100613,7 @@
     "History couldn't load": {
       "localizations": {}
     },
-    "Holding a high refresh rate keeps the display working harder the whole time BitChord is open, and the battery drains faster for it. Turn it on anyway?": {
+    "Holding a high refresh rate keeps the display working harder the whole time Antara is open, and the battery drains faster for it. Turn it on anyway?": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -101494,7 +101494,7 @@
         }
       }
     },
-    "If a source does not have a track or cannot be reached, BitChord tries the next one. Sources above YouTube can replace its recording when they return a better version.": {
+    "If a source does not have a track or cannot be reached, Antara tries the next one. Sources above YouTube can replace its recording when they return a better version.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -103121,7 +103121,7 @@
         }
       }
     },
-    "Imported to BitChord": {
+    "Imported to Antara": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -108097,7 +108097,7 @@
         }
       }
     },
-    "Keep BitChord open when windows close": {
+    "Keep Antara open when windows close": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -114352,7 +114352,7 @@
         }
       }
     },
-    "Like or unlike what is playing in BitChord.": {
+    "Like or unlike what is playing in Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -116975,7 +116975,7 @@
         }
       }
     },
-    "Listen with me on BitChord — party code %@": {
+    "Listen with me on Antara — party code %@": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -116985,7 +116985,7 @@
         }
       }
     },
-    "Listen with me on BitChord, party code %@": {
+    "Listen with me on Antara, party code %@": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -123467,7 +123467,7 @@
         }
       }
     },
-    "Lyrics by %@ · BitChord synced %lld of %lld lines": {
+    "Lyrics by %@ · Antara synced %lld of %lld lines": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -123597,7 +123597,7 @@
         }
       }
     },
-    "Lyrics by %@ · Synced by BitChord": {
+    "Lyrics by %@ · Synced by Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -123851,7 +123851,7 @@
         }
       }
     },
-    "Lyrics by %@ · fully synced locally by BitChord": {
+    "Lyrics by %@ · fully synced locally by Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -124105,7 +124105,7 @@
         }
       }
     },
-    "Lyrics by %@ · partially synced locally by BitChord": {
+    "Lyrics by %@ · partially synced locally by Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -133439,7 +133439,7 @@
         }
       }
     },
-    "Mount a share in Finder on a Mac, or connect to a server in the Files app, then add its folder here. BitChord reads it like any local folder — tags, covers, gapless playback and seek included.": {
+    "Mount a share in Finder on a Mac, or connect to a server in the Files app, then add its folder here. Antara reads it like any local folder — tags, covers, gapless playback and seek included.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -139289,7 +139289,7 @@
         }
       }
     },
-    "No BitChord snapshots in this folder.": {
+    "No Antara snapshots in this folder.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -151491,7 +151491,7 @@
         }
       }
     },
-    "Nothing is playing in BitChord.": {
+    "Nothing is playing in Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -156230,7 +156230,7 @@
         }
       }
     },
-    "Open BitChord": {
+    "Open Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -156360,7 +156360,7 @@
         }
       }
     },
-    "Open BitChord's search with a query.": {
+    "Open Antara's search with a query.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -163707,7 +163707,7 @@
         }
       }
     },
-    "Paste the addon's URL — its root, its manifest.json, or a share blob. BitChord reads what it can search and stream, then asks it for tracks.": {
+    "Paste the addon's URL — its root, its manifest.json, or a share blob. Antara reads what it can search and stream, then asks it for tracks.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -163961,7 +163961,7 @@
         }
       }
     },
-    "Paste the sp_dc cookie from an open Spotify web session. BitChord uses it only to look up looping motion art. Leave blank to skip.": {
+    "Paste the sp_dc cookie from an open Spotify web session. Antara uses it only to look up looping motion art. Leave blank to skip.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -165836,7 +165836,7 @@
     "Phrase Length": {
       "localizations": {}
     },
-    "Pick a folder — BitChord reads its tags, artwork and plays it with gapless and crossfade.": {
+    "Pick a folder — Antara reads its tags, artwork and plays it with gapless and crossfade.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -169946,7 +169946,7 @@
         }
       }
     },
-    "Play or pause what BitChord is playing.": {
+    "Play or pause what Antara is playing.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -171573,7 +171573,7 @@
         }
       }
     },
-    "Playing %@ in BitChord": {
+    "Playing %@ in Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -173197,7 +173197,7 @@
         }
       }
     },
-    "Playlist saved to BitChord. Reimporting this file will update the same playlist.": {
+    "Playlist saved to Antara. Reimporting this file will update the same playlist.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -173953,7 +173953,7 @@
         }
       }
     },
-    "Plays every mode equally loud so you can compare them fairly. Turns off when you quit BitChord.": {
+    "Plays every mode equally loud so you can compare them fairly. Turns off when you quit Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -174588,7 +174588,7 @@
     "Podcasts you follow show up here.": {
       "localizations": {}
     },
-    "Point BitChord at a WebDAV share in Sources and it will appear here.": {
+    "Point Antara at a WebDAV share in Sources and it will appear here.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -184079,7 +184079,7 @@
         }
       }
     },
-    "Remove %@ from BitChord's sources?": {
+    "Remove %@ from Antara's sources?": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -192189,7 +192189,7 @@
         }
       }
     },
-    "Resumes playback when Bluetooth headphones or a speaker connect, unless you paused it yourself. While BitChord is open or in the background.": {
+    "Resumes playback when Bluetooth headphones or a speaker connect, unless you paused it yourself. While Antara is open or in the background.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -196552,7 +196552,7 @@
         }
       }
     },
-    "Same as BitChord": {
+    "Same as Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -197922,7 +197922,7 @@
         }
       }
     },
-    "Save a track from Now Playing — BitChord tags it and keeps it here.": {
+    "Save a track from Now Playing — Antara tags it and keeps it here.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -202584,7 +202584,7 @@
         }
       }
     },
-    "Search BitChord for a song and start playing it.": {
+    "Search Antara for a song and start playing it.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -204732,7 +204732,7 @@
         }
       }
     },
-    "Searching BitChord for %@": {
+    "Searching Antara for %@": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -206108,7 +206108,7 @@
     "Self-Hosted Libraries": {
       "localizations": {}
     },
-    "Sends BitChord’s traffic through an HTTP or SOCKS5 proxy.": {
+    "Sends Antara’s traffic through an HTTP or SOCKS5 proxy.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -206238,7 +206238,7 @@
         }
       }
     },
-    "Sends BitChord’s traffic through an HTTP proxy.": {
+    "Sends Antara’s traffic through an HTTP proxy.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -213717,7 +213717,7 @@
         }
       }
     },
-    "Sign in at open.spotify.com, then copy the cookie named sp_dc from your browser. BitChord uses it only to find looping artwork.": {
+    "Sign in at open.spotify.com, then copy the cookie named sp_dc from your browser. Antara uses it only to find looping artwork.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -214219,7 +214219,7 @@
         }
       }
     },
-    "Sign in to BitChord to like songs.": {
+    "Sign in to Antara to like songs.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -214349,7 +214349,7 @@
         }
       }
     },
-    "Sign in to Discord. BitChord reads the token Discord stores locally — never your password.": {
+    "Sign in to Discord. Antara reads the token Discord stores locally — never your password.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -217597,7 +217597,7 @@
         }
       }
     },
-    "Skip to the most replayed part of what is playing in BitChord.": {
+    "Skip to the most replayed part of what is playing in Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -236126,7 +236126,7 @@
         }
       }
     },
-    "That file is not a BitChord backup.": {
+    "That file is not an Antara backup.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -237248,7 +237248,7 @@
         }
       }
     },
-    "That snapshot was written by a newer version of BitChord.": {
+    "That snapshot was written by a newer version of Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -240729,7 +240729,7 @@
         }
       }
     },
-    "The backup folder refused the write. Check that the folder is still shared with BitChord.": {
+    "The backup folder refused the write. Check that the folder is still shared with Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -243463,7 +243463,7 @@
         }
       }
     },
-    "The module index — the JSON document listing plugins. Each plugin ships a JavaScript file that BitChord runs to search and stream.": {
+    "The module index — the JSON document listing plugins. Each plugin ships a JavaScript file that Antara runs to search and stream.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -245081,7 +245081,7 @@
         }
       }
     },
-    "The scanned folder's tracks are removed from BitChord. The files on disk are not deleted.": {
+    "The scanned folder's tracks are removed from Antara. The files on disk are not deleted.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -245583,7 +245583,7 @@
         }
       }
     },
-    "The server answered, but not with something BitChord can use": {
+    "The server answered, but not with something Antara can use": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -248695,7 +248695,7 @@
         }
       }
     },
-    "This address isn’t a BitChord source": {
+    "This address isn’t an Antara source": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -249817,7 +249817,7 @@
         }
       }
     },
-    "This file contains %lld tracks. BitChord can import up to 500 tracks at a time; split the file and import each part.": {
+    "This file contains %lld tracks. Antara can import up to 500 tracks at a time; split the file and import each part.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -249947,7 +249947,7 @@
         }
       }
     },
-    "This file has no BitChord envelope; only settings can be restored from it.": {
+    "This file has no Antara envelope; only settings can be restored from it.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -251819,7 +251819,7 @@
         }
       }
     },
-    "This release is older than the BitChord you have.": {
+    "This release is older than the Antara you have.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -258309,7 +258309,7 @@
         }
       }
     },
-    "Turn off to give BitChord audio priority. Other apps may pause.": {
+    "Turn off to give Antara audio priority. Other apps may pause.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -265017,7 +265017,7 @@
         }
       }
     },
-    "Use %@’s BitChord session from %@?": {
+    "Use %@’s Antara session from %@?": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -265147,7 +265147,7 @@
         }
       }
     },
-    "Use BitChord’s Mac updater to download, verify and replace the app. It uses the project’s signed update feed.": {
+    "Use Antara’s Mac updater to download, verify and replace the app. It uses the project’s signed update feed.": {
       "localizations": {
         "en": {
           "stringUnit": {
@@ -266893,7 +266893,7 @@
     "Uses downloaded tracks and eligible cached audio. Turning this on immediately switches the current track to a saved copy when available; otherwise playback stops and offers Retry. The queue position is kept. This is separate from Wi-Fi-only downloads.": {
       "localizations": {}
     },
-    "Uses more battery while BitChord is open.": {
+    "Uses more battery while Antara is open.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -272392,7 +272392,7 @@
         }
       }
     },
-    "Welcome to BitChord": {
+    "Welcome to Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -272770,7 +272770,7 @@
         }
       }
     },
-    "What should BitChord look for?": {
+    "What should Antara look for?": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -272900,7 +272900,7 @@
         }
       }
     },
-    "What should BitChord search for?": {
+    "What should Antara search for?": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -273278,7 +273278,7 @@
         }
       }
     },
-    "When BitChord Is Hidden": {
+    "When Antara Is Hidden": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -288053,7 +288053,7 @@
     "•": {
       "localizations": {}
     },
-    "After this date iOS won’t open BitChord until you renew it. Renew over this copy to keep your library and downloads.": {
+    "After this date iOS won’t open Antara until you renew it. Renew over this copy to keep your library and downloads.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -288431,7 +288431,7 @@
         }
       }
     },
-    "BitChord %@ Is Available": {
+    "Antara %@ Is Available": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -288561,7 +288561,7 @@
         }
       }
     },
-    "BitChord stops opening on %@. Renew over this copy to keep your library and downloads.": {
+    "Antara stops opening on %@. Renew over this copy to keep your library and downloads.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -288691,7 +288691,7 @@
         }
       }
     },
-    "Did You Renew BitChord?": {
+    "Did You Renew Antara?": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -288821,7 +288821,7 @@
         }
       }
     },
-    "Free Apple accounts sign apps for 7 days. BitChord can remind you before this copy stops opening.": {
+    "Free Apple accounts sign apps for 7 days. Antara can remind you before this copy stops opening.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -288951,7 +288951,7 @@
         }
       }
     },
-    "Get a Reminder to Renew BitChord?": {
+    "Get a Reminder to Renew Antara?": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -289577,7 +289577,7 @@
         }
       }
     },
-    "Renew BitChord": {
+    "Renew Antara": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -290575,7 +290575,7 @@
         }
       }
     },
-    "%@ doesn’t tell BitChord when it refreshes, so your next reminder starts from your answer.": {
+    "%@ doesn’t tell Antara when it refreshes, so your next reminder starts from your answer.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -293186,7 +293186,7 @@
         }
       }
     },
-    "Other apps keep their sound while BitChord plays. iOS may then hide BitChord's controls on the Lock Screen and in Control Center.": {
+    "Other apps keep their sound while Antara plays. iOS may then hide Antara's controls on the Lock Screen and in Control Center.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -293812,7 +293812,7 @@
         }
       }
     },
-    "Other apps pause when BitChord plays.": {
+    "Other apps pause when Antara plays.": {
       "localizations": {
         "de": {
           "stringUnit": {

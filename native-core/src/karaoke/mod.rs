@@ -545,7 +545,7 @@ mod tests {
 
     /// Eight seconds of 48 kHz stereo, so the window also has to be resampled.
     fn wav(name: &str) -> std::path::PathBuf {
-        let path = std::env::temp_dir().join(format!("bitchord-karaoke-{}-{name}.wav", std::process::id()));
+        let path = std::env::temp_dir().join(format!("antara-karaoke-{}-{name}.wav", std::process::id()));
         let (rate, frames) = (48_000u32, 48_000u32 * 20);
         let mut b = Vec::new();
         b.extend_from_slice(b"RIFF");
@@ -613,11 +613,11 @@ mod tests {
     }
 
     /// The whole path the app takes, from a file to stems, with the real model:
-    /// `BITCHORD_STEMS_MODEL=… cargo test --release -- --ignored whole_path`.
+    /// `ANTARA_STEMS_MODEL=… cargo test --release -- --ignored whole_path`.
     #[test]
     #[ignore]
     fn whole_path_from_a_file_with_the_real_model() {
-        let model = std::env::var("BITCHORD_STEMS_MODEL").expect("BITCHORD_STEMS_MODEL");
+        let model = std::env::var("ANTARA_STEMS_MODEL").expect("ANTARA_STEMS_MODEL");
         let path = wav("whole");
         let source = path.display().to_string();
         let hub = hub();

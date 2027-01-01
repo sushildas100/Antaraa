@@ -1,7 +1,7 @@
 import AVFoundation
 import Foundation
 import UniformTypeIdentifiers
-import BitChordShared
+import AntaraShared
 
 /// Feeds the picture player a googlevideo rendition in bounded byte ranges.
 ///
@@ -17,9 +17,9 @@ import BitChordShared
 /// lazily from `VideoIndexCache` when AVFoundation asks for it. The first
 /// frame is therefore small and quick, and the player climbs by itself.
 final class ChunkedVideoLoader: NSObject, AVAssetResourceLoaderDelegate, @unchecked Sendable {
-    static let scheme = "bitchord-chunked"
+    static let scheme = "antara-chunked"
     /// The playlists `VideoSegmentIndex` builds, served from here.
-    static let hlsScheme = "bitchord-hls"
+    static let hlsScheme = "antara-hls"
     static let playlistURL = URL(string: "\(hlsScheme)://picture/playlist.m3u8")!
     static let masterPlaylistURL = URL(string: "\(hlsScheme)://picture/master.m3u8")!
     static func variantURL(height: Int) -> URL {
@@ -28,7 +28,7 @@ final class ChunkedVideoLoader: NSObject, AVAssetResourceLoaderDelegate, @unchec
     private static let chunkBytes: Int64 = 1 << 20
     private static let parallel: Int64 = 4
 
-    let queue = DispatchQueue(label: "app.bitchord.video-loader")
+    let queue = DispatchQueue(label: "com.sushil.antara.video-loader")
     private let source: URL
     private let headers: [String: String]
     private let renditions: [VideoRendition]

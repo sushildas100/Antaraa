@@ -39,10 +39,10 @@ if [[ -n "${VIDEO_TIMING_BASELINE_REF:-}" ]]; then
   git -C "$repo" show "$VIDEO_TIMING_BASELINE_REF:AppleApp/Sources/PlaybackSession/VideoSideController.swift" > "$work/VideoSideController.swift"
   controller="$work/VideoSideController.swift"
 fi
-shared="$repo/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+shared="$repo/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
 sources="$repo/AppleApp/Sources"
 xcrun swiftc -O -disable-sandbox -parse-as-library -module-cache-path "$work/modules" -o "$work/timing" \
-  -F "$shared" -framework BitChordShared -Xlinker -rpath -Xlinker "$shared/BitChordShared.framework/Versions/A" \
+  -F "$shared" -framework AntaraShared -Xlinker -rpath -Xlinker "$shared/AntaraShared.framework/Versions/A" \
   "$sources/PlaybackSession/ProxyTransport.swift" "$sources/App/GuardedHTTP.swift" "$work/Map.swift" \
   "$sources/PlaybackSession/VideoSegmentIndex.swift" "$sources/PlaybackSession/VideoIndexCache.swift" \
   "$sources/PlaybackSession/VideoRangeDelivery.swift" "$sources/PlaybackSession/VideoSyncPolicy.swift" \

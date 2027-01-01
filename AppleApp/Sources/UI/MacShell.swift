@@ -1,15 +1,15 @@
 #if os(macOS)
 import SwiftUI
 import AppKit
-import BitChordShared
+import AntaraShared
 
 /// Stable identifiers for the window toolbar's own controls, so toolbar
 /// customisation and SwiftUI's own diffing keep track of them.
 enum MacToolbarItemID {
-    static let searchField = "bitchord.searchField"
-    static let searchSource = "bitchord.searchSource"
-    static let account = "bitchord.account"
-    static let downloads = "bitchord.downloads"
+    static let searchField = "antara.searchField"
+    static let searchSource = "antara.searchSource"
+    static let account = "antara.account"
+    static let downloads = "antara.downloads"
 }
 
 /// Which panel is open beside the library.
@@ -94,7 +94,7 @@ struct MacPillInset: ViewModifier {
 /// to show its leading column. The playback pill remains directly below them.
 private struct MacCompactNavigationBar: View {
     @Environment(AppModel.self) private var appModel
-    @SceneStorage("bitchord.selectedTab") private var selectedTab = AppModel.Tab.home.rawValue
+    @SceneStorage("antara.selectedTab") private var selectedTab = AppModel.Tab.home.rawValue
 
     private let tabs: [(AppModel.Tab, String, String)] = [
         (.home, "Home", "house"),

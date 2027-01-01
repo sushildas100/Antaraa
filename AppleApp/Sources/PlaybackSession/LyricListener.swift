@@ -605,7 +605,7 @@ enum LyricModelFile {
     private static var modelsDirectory: URL {
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return root.appendingPathComponent("BitChord/Models", isDirectory: true)
+        return root.appendingPathComponent("Antara/Models", isDirectory: true)
     }
 
     static var url: URL {

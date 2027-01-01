@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Settings ▸ Accounts: who is listening, and the services told about it.
 /// Each service has a page of its own; this one says which are connected.
@@ -150,7 +150,7 @@ struct DiscordSettingsPage: View {
                                 Text("Watching").tag("watching")
                                 Text("Competing").tag("competing")
                             }
-                            SettingsField("Name", text: $activityName, prompt: "BitChord")
+                            SettingsField("Name", text: $activityName, prompt: "Antara")
                         } footer: {
                             Text("\("{song_name}, {artist_name}, {album_name}") are replaced with the song’s own.")
                         }
@@ -158,7 +158,7 @@ struct DiscordSettingsPage: View {
                             Toggle("Show Button", isOn: $button1Visible.animation())
                             if button1Visible { SettingsField("Label", text: $button1Text) }
                         }
-                        Section("BitChord Button") {
+                        Section("Antara Button") {
                             Toggle("Show Button", isOn: $button2Visible.animation())
                             if button2Visible { SettingsField("Label", text: $button2Text) }
                         }
@@ -171,7 +171,7 @@ struct DiscordSettingsPage: View {
                 Section {
                     Button("Connect to Discord…") { loginPresented = true }
                 } footer: {
-                    Text("Discord has no official way for apps to do this, so BitChord signs in as you. That is against Discord’s terms and at your own risk. Your sign-in stays on this device.")
+                    Text("Discord has no official way for apps to do this, so Antara signs in as you. That is against Discord’s terms and at your own risk. Your sign-in stays on this device.")
                 }
             }
         }
@@ -252,7 +252,7 @@ struct LastFmSettingsPage: View {
                     if waiting {
                         HStack(spacing: 10) {
                             ProgressView().controlSize(.small)
-                            Text("Allow BitChord in your browser").foregroundStyle(.secondary)
+                            Text("Allow Antara in your browser").foregroundStyle(.secondary)
                         }
                     } else {
                         Button("Connect to Last.fm…") {

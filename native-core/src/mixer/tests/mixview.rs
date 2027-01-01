@@ -49,7 +49,7 @@ fn mean(values: &[f32]) -> f64 {
 }
 
 fn temp_dir(tag: &str) -> std::path::PathBuf {
-    let dir = std::env::temp_dir().join(format!("bitchord-mixview-{tag}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("antara-mixview-{tag}-{}", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     dir
 }

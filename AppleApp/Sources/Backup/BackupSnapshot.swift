@@ -166,14 +166,14 @@ enum BackupError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unreadable: String(localized: "That file is not a BitChord backup.")
+        case .unreadable: String(localized: "That file is not an Antara backup.")
         case .foreignApp: String(localized: "That backup is from another app.")
         }
     }
 }
 
 enum BackupSnapshotCodec {
-    static let appTag = "bitchord"
+    static let appTag = "antara"
     static let kindTag = "device-snapshot"
     /// Bump when the shape stops being readable by an older build. A file from
     /// a newer schema is refused rather than partially read; an older one is
@@ -181,7 +181,7 @@ enum BackupSnapshotCodec {
     static let schemaVersion = 2
 
     /// Parses and validates a file. Throws only when the file is not a
-    /// BitChord backup at all; a newer-schema or half-readable file comes back
+    /// Antara backup at all; a newer-schema or half-readable file comes back
     /// as a `ParsedBackup` whose preview carries the refusal, so the listing
     /// can still show it and the sheet can say why it cannot be restored.
     static func parse(data: Data, fileSize: Int? = nil) throws -> ParsedBackup {
@@ -198,7 +198,7 @@ enum BackupSnapshotCodec {
         let version = obj["version"] as? Int ?? 1
         if version > schemaVersion {
             var preview = basePreview(obj: obj, version: version, fileSize: fileSize)
-            preview.refusal = String(localized: "That snapshot was written by a newer version of BitChord.")
+            preview.refusal = String(localized: "That snapshot was written by a newer version of Antara.")
             return ParsedBackup(
                 kind: .snapshot, rawText: rawText, prefs: [:],
                 listeningData: nil, months: [], imported: [:], preview: preview
@@ -281,7 +281,7 @@ enum BackupSnapshotCodec {
             }
         }
         if bare {
-            preview.warnings.append(String(localized: "This file has no BitChord envelope; only settings can be restored from it."))
+            preview.warnings.append(String(localized: "This file has no Antara envelope; only settings can be restored from it."))
         }
         return ParsedBackup(
             kind: .legacy, rawText: rawText, prefs: prefs,

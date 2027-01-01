@@ -21,7 +21,7 @@ final class CastHTTPServer: @unchecked Sendable {
 
     private static let piece: Int64 = 512 * 1024
 
-    private let queue = DispatchQueue(label: "app.bitchord.cast.http")
+    private let queue = DispatchQueue(label: "com.sushil.antara.cast.http")
     private let session: @Sendable (URL) -> URLSession?
     private let lock = NSLock()
     private var listener: NWListener?

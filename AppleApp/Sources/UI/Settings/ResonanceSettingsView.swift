@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Resonance (self-hosted scrobbling) settings.
 struct ResonanceSettingsView: View {

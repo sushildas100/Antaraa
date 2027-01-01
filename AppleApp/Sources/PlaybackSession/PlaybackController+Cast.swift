@@ -1,4 +1,4 @@
-import BitChordShared
+import AntaraShared
 import Foundation
 
 // The player's half of playing on another device: the engine steps aside, and

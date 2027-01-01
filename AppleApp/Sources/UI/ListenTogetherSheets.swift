@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import CoreImage
 import CoreImage.CIFilterBuiltins
 #if os(iOS)
@@ -471,7 +471,7 @@ struct InviteSheet: View {
                         ShareLink(
                             item: link,
                             subject: Text("Listen Together"),
-                            message: Text("Listen with me on BitChord, party code \(party.code)")
+                            message: Text("Listen with me on Antara, party code \(party.code)")
                         ) {
                             Label("Share invite", systemImage: "square.and.arrow.up")
                                 .frame(maxWidth: .infinity, minHeight: 30)
@@ -495,7 +495,7 @@ struct InviteSheet: View {
                     // The link opens the app directly. It also carries the party
                     // server, so the people it reaches do not have to have configured
                     // a server of their own to find the party — which is the whole
-                    // reason it is a `bitchord://` link rather than just the code.
+                    // reason it is a `antara://` link rather than just the code.
                     Text(PartyCopy.inviteFooter)
                 }
             }

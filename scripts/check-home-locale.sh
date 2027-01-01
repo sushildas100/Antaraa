@@ -23,8 +23,8 @@ done
 
 echo "== HomeLayout.naturalSections: local rows spread between feed shelves =="
 {
-  # Extract the pure-logic parts of HomeLayout.swift (no SwiftUI, no BitChordShared).
-  sed '/import BitChordShared/d; /^@MainActor/,$d' AppleApp/Sources/UI/Library/HomeLayout.swift
+  # Extract the pure-logic parts of HomeLayout.swift (no SwiftUI, no AntaraShared).
+  sed '/import AntaraShared/d; /^@MainActor/,$d' AppleApp/Sources/UI/Library/HomeLayout.swift
   cat <<'SWIFT'
 
 // Minimal stand-ins for the types HomeLayout references.

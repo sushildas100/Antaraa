@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 import os
 #if os(iOS)
 import UIKit
@@ -424,7 +424,7 @@ extension PlaybackController {
         }
         let burstBgBox = SkipBurstTaskBox()
         if inBackground {
-            burstBgBox.set(UIApplication.shared.beginBackgroundTask(withName: "BitChord.SkipBurst") {
+            burstBgBox.set(UIApplication.shared.beginBackgroundTask(withName: "Antara.SkipBurst") {
                 burstBgBox.end()
             })
         }

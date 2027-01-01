@@ -1,6 +1,6 @@
 import Foundation
 import Observation
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import BackgroundTasks
 #endif
@@ -22,7 +22,7 @@ final class DownloadSync {
     #if os(iOS)
     /// Declared in `BGTaskSchedulerPermittedIdentifiers` (project.yml); the
     /// two must match or the system never delivers the task.
-    static let backgroundTaskIdentifier = "app.bitchord.download-sync"
+    static let backgroundTaskIdentifier = "com.sushil.antara.download-sync"
     #endif
 
     /// A playlist with more new songs than `DownloadSyncPolicy.askAbove`

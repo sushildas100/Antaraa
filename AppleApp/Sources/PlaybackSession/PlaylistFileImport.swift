@@ -48,7 +48,7 @@ enum PlaylistFileImport {
             case .noTrackRows:
                 return String(localized: "The file did not contain any recognizable track rows.")
             case .tooManyTracks(let count):
-                return String(localized: "This file contains \(count) tracks. BitChord can import up to 500 tracks at a time; split the file and import each part.")
+                return String(localized: "This file contains \(count) tracks. Antara can import up to 500 tracks at a time; split the file and import each part.")
             }
         }
     }

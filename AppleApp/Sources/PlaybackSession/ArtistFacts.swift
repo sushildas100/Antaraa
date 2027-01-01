@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Last.fm genre tags for Home's mood and Top Picks rows — port of upstream `ArtistFacts`.
 /// Sends only the artist name; nothing else. Off when Settings “Work out genres”

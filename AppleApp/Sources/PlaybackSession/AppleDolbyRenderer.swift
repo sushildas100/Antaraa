@@ -207,7 +207,7 @@ final class AppleDolbyRenderer {
     }
     var nerd: NerdStatsRec? {
         guard let info else { return nil }
-        // Apple's renderer owns the full decode→output path. BitChord's
+        // Apple's renderer owns the full decode→output path. Antara's
         // native engine — including its bit-perfect exclusive output — is
         // completely bypassed, so the stats must say so plainly rather than
         // implying the native DAC status applies.

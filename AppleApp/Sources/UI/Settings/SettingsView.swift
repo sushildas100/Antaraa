@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit
@@ -601,7 +601,7 @@ struct SettingsView: View {
 
     // MARK: - Deep links
 
-    /// Opens the page a `bitchord://settings/…` link asked for.
+    /// Opens the page a `antara://settings/…` link asked for.
     private func consumeDeepLink() {
         guard !requestedSettingsPage.isEmpty,
               let section = SettingsSectionName.canonical(requestedSettingsPage)

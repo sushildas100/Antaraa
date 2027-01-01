@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// A Spotify playlist or Liked Songs opened as a playable page.
 ///

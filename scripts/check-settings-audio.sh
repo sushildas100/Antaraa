@@ -29,7 +29,7 @@ if ! grep -Fq 'SettingsPicker("YouTube Music Codec", selection: $ytmCodecPrefere
   exit 1
 fi
 echo "  ok  YouTube Music codec choices persist and reach stream resolution"
-scratch="$(mktemp -d "${TMPDIR:-/tmp}/bitchord-settings-audio.XXXXXX")"
+scratch="$(mktemp -d "${TMPDIR:-/tmp}/antara-settings-audio.XXXXXX")"
 trap 'rm -rf "$scratch"' EXIT
 xcrun swiftc -module-cache-path "$scratch/modules" -parse-as-library \
   AppleApp/Sources/UI/Settings/AudioSettingsReadout.swift \

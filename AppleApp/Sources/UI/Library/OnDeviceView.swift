@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 
 /// The On Device destination: the scanned-folder library as its own sidebar
@@ -66,7 +66,7 @@ struct OnDeviceView: View {
             }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("The scanned folder's tracks are removed from BitChord. The files on disk are not deleted.")
+            Text("The scanned folder's tracks are removed from Antara. The files on disk are not deleted.")
         }
     }
 

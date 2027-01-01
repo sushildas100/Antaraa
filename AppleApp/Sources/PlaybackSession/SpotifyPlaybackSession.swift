@@ -1,6 +1,6 @@
 import Foundation
 import Observation
-import BitChordShared
+import AntaraShared
 
 /// One Spotify playlist's playback session: its tracks, their match states,
 /// and the filling of the playback queue.

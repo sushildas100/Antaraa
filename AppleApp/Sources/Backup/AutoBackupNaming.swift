@@ -24,11 +24,11 @@ enum AutoBackupNaming {
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.calendar = Calendar(identifier: .gregorian)
         formatter.dateFormat = "yyyy-MM-dd-HHmmss"
-        return "bitchord-auto-\(deviceId)-\(formatter.string(from: date)).json"
+        return "antara-auto-\(deviceId)-\(formatter.string(from: date)).json"
     }
 
     /// Whether a filename looks like an automatic backup this app wrote.
     static func isAutoBackupFilename(_ name: String) -> Bool {
-        name.hasPrefix("bitchord-auto-") && name.hasSuffix(".json")
+        name.hasPrefix("antara-auto-") && name.hasSuffix(".json")
     }
 }

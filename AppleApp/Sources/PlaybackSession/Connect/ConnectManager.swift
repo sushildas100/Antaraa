@@ -1,11 +1,11 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 import Observation
 #if os(iOS)
 import UIKit
 #endif
 
-/// BitChord Connect's coordinator: discovery, pairing, the live session, and
+/// Antara Connect's coordinator: discovery, pairing, the live session, and
 /// the binding to `PlaybackController` that lets a connected device drive this
 /// one and hand playback back and forth.
 ///
@@ -1036,7 +1036,7 @@ private let connectPairingKeychainPrefix = "connect.pairing."
 
 extension ConnectManager: RemoteSpeaker {
     var speakerName: String { connectedDevice?.name ?? "" }
-    /// The peer is a BitChord of its own, and reports what it plays.
+    /// The peer is an Antara of its own, and reports what it plays.
     var reportsHere: Bool { false }
     var position: Double? { isControllingRemote ? remote.position(now: now) : nil }
 

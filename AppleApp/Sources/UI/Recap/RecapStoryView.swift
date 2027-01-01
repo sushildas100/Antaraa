@@ -651,7 +651,7 @@ struct RecapShareSheet: View {
               let rep = NSBitmapImageRep(data: tiff),
               let data = rep.representation(using: .png, properties: [:]) else { return }
         #endif
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("bitchord-recap.png")
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("antara-recap.png")
         try? data.write(to: url)
         fileURL = url
     }

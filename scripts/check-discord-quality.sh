@@ -5,7 +5,7 @@
 set -euo pipefail
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 bin="$(mktemp -d)/discord-quality-verify"
-xcrun swiftc -module-cache-path /tmp/bitchord-swift-module-cache -o "$bin" \
+xcrun swiftc -module-cache-path /tmp/antara-swift-module-cache -o "$bin" \
   "$repo/AppleApp/Sources/PlaybackSession/DiscordAudioQuality.swift" \
   "$repo/scripts/discord-quality-verify/main.swift"
 "$bin"

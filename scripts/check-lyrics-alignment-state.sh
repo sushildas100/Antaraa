@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
-test_dir="$(mktemp -d "${TMPDIR:-/tmp}/bitchord-lyrics-state-tests.XXXXXX")"
+test_dir="$(mktemp -d "${TMPDIR:-/tmp}/antara-lyrics-state-tests.XXXXXX")"
 binary="$test_dir/tests"
 trap 'rm -rf "$test_dir"' EXIT
 

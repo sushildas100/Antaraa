@@ -3,8 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p build
 {
-  sed '/import BitChordShared/d; /^private struct FeedPage/,$d' AppleApp/Sources/App/InnertubeHome.swift
-  sed '/import BitChordShared/d; /^@MainActor/,$d' AppleApp/Sources/UI/Library/HomeLayout.swift
+  sed '/import AntaraShared/d; /^private struct FeedPage/,$d' AppleApp/Sources/App/InnertubeHome.swift
+  sed '/import AntaraShared/d; /^@MainActor/,$d' AppleApp/Sources/UI/Library/HomeLayout.swift
   echo 'struct Loader { enum Source { case home, explore }; let source = Source.home'
   sed -n '/    private func mergeProgressive/,/    private func supplementMixesIfNeeded/{ /    private func supplementMixesIfNeeded/!p; }' AppleApp/Sources/UI/FeedViews.swift
   sed -n '/^private extension Array where Element == FeedShelf/,/^}/p' AppleApp/Sources/UI/FeedViews.swift >build/home-overlap.swift

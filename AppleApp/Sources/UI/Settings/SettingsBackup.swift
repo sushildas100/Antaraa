@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// The legacy backup codec and the preferences object every backup path
 /// shares.
@@ -19,7 +19,7 @@ import BitChordShared
 /// preferences object. New snapshots are written and read by
 /// `BackupSnapshotCodec`; this enum is what they and the v1 files share.
 @MainActor
-enum BitChordBackup {
+enum AntaraBackup {
 
     /// The preferences object a snapshot carries: `exportPrefsJson()`'s flat
     /// string map with `replay_genres` taken from the store the switch reads.

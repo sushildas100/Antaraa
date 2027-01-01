@@ -3,7 +3,7 @@ import CoreGraphics
 import CryptoKit
 import Foundation
 import ImageIO
-import BitChordShared
+import AntaraShared
 
 /// Disk LRU of completed stream files — Apple stand-in for upstream `AudioCache`
 /// + `DynamicLruCacheEvictor`. Keyed by video id, ceiling from Settings
@@ -1172,7 +1172,7 @@ enum DiskCache {
     }
     static func cachesSubfolder(_ name: String) -> URL {
         let dir = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("BitChord/\(name)", isDirectory: true)
+            .appendingPathComponent("Antara/\(name)", isDirectory: true)
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         if name == "audio" || name == "canvas" { allowLockedPlayback(dir) }
         return dir

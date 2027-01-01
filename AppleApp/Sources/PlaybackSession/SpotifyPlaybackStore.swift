@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Holds every Spotify playback session, keyed by playlist id, so a session
 /// outlives the page that opened it. Clears when the Spotify token changes

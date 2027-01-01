@@ -1,4 +1,4 @@
-import BitChordShared
+import AntaraShared
 import Foundation
 
 /// The next song's lyric, found and timed while this one plays.

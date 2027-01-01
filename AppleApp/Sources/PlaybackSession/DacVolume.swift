@@ -121,7 +121,7 @@ private final class CoreAudioListenerRegistration {
 /// for all channels, and every channel element when it does not.
 final class CoreAudioDacVolumeHardware: DacVolumeHardware {
     let deviceId: AudioDeviceID
-    private let queue = DispatchQueue(label: "app.bitchord.BitChord.dac-volume")
+    private let queue = DispatchQueue(label: "com.sushil.antara.dac-volume")
     private var registration: CoreAudioListenerRegistration?
 
     /// Found once: a device's controls do not change while it is open, and the

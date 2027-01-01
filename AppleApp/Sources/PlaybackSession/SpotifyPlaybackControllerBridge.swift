@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 // Conformance of PlaybackController to the session's Controlling protocol,
 // plus the appendToContext bridge that converts policy QueueEntry values to

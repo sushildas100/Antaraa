@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// One shelf of the signed-out Home/Explore feeds, decoded from the shared
 /// module's serialized `HomeFeed` (the bridge crosses FFI as JSON, same
@@ -253,7 +253,7 @@ final class InnertubeFeed: Sendable {
 
     init() {
         // Push the listener's language and region into the shared module before
-        // any request can go out. BitChordApp.init also calls this; doing it
+        // any request can go out. AntaraApp.init also calls this; doing it
         // here too means the first feed request is never sent with the wrong
         // locale even if the app delegate path was skipped.
         InnertubeLocaleSync.syncFromSettings()
@@ -541,7 +541,7 @@ private final class ProgressiveFeedAdapter: HomeBridgeProgressiveCallback {
 /// `Innertube`, so browse, search and next requests carry the listener's real
 /// `hl` and `gl` instead of the hard-coded en/US.
 ///
-/// Call `syncFromSettings()` once from `BitChordApp.init()`, and again from
+/// Call `syncFromSettings()` once from `AntaraApp.init()`, and again from
 /// the app-language settings observer (see below). The language is the app's
 /// own setting when one is picked, else the system locale; the region always
 /// comes from the device locale, since the app language says nothing about

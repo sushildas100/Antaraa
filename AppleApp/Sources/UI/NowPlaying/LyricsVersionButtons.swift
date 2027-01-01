@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Romanize and translate, at the two foot corners of the lyrics.
 ///

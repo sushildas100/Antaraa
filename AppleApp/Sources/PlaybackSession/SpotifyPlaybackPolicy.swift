@@ -4,7 +4,7 @@ import Foundation
 /// tracks strictly in list order, the match-state machine, cache keys, the
 /// generation checks that keep a stale match from landing on a queue that has
 /// moved on, and the protocols that let the check script drive the real
-/// session with fakes. Kept free of BitChordShared, SwiftUI and
+/// session with fakes. Kept free of AntaraShared, SwiftUI and
 /// PlaybackController so it compiles and runs in isolation.
 enum SpotifyPlaybackPolicy {
 

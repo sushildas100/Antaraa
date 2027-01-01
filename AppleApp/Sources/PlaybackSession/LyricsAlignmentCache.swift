@@ -1,6 +1,6 @@
 import CryptoKit
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Lyrics timed on this device, kept between launches: a song is worth
 /// listening through once. The key covers the source file's length, the chosen
@@ -131,7 +131,7 @@ enum LyricsAlignmentCache {
     nonisolated private static var folder: URL {
         let root = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return root.appendingPathComponent("BitChord/LyricTimes", isDirectory: true)
+        return root.appendingPathComponent("Antara/LyricTimes", isDirectory: true)
     }
 
     private static func file(_ key: String) -> URL { folder.appendingPathComponent(key + ".json") }

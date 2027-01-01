@@ -1,6 +1,6 @@
 import Foundation
 import Security
-import BitChordShared
+import AntaraShared
 
 /// Encrypted-at-rest storage for the YouTube Music session cookie.
 ///

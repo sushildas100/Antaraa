@@ -15,7 +15,7 @@ import os
 enum PerformanceSignposts {
     #if DEBUG
     private static let log = OSLog(
-        subsystem: Bundle.main.bundleIdentifier ?? "com.bitchord.app",
+        subsystem: Bundle.main.bundleIdentifier ?? "com.sushil.antara",
         category: "Performance"
     )
 

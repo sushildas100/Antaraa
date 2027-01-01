@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// The release track this install listens to.
 ///
@@ -16,7 +16,7 @@ enum UpdateChannel: String, CaseIterable, Identifiable {
 
     /// The stamp decides the default only; the setting outlives updates.
     static var `default`: UpdateChannel {
-        let stamp = Bundle.main.object(forInfoDictionaryKey: "BitChordUpdateChannel") as? String
+        let stamp = Bundle.main.object(forInfoDictionaryKey: "AntaraUpdateChannel") as? String
         return UpdateChannel(rawValue: stamp ?? "") ?? .stable
     }
 
@@ -35,7 +35,7 @@ enum UpdateChannel: String, CaseIterable, Identifiable {
     /// own, so neither kind of Mac is offered the other's. All feeds are signed
     /// with the same EdDSA key.
     var macFeedURL: String? {
-        let folder = "https://raw.githubusercontent.com/bagumamartin/BitChord/main/"
+        let folder = "https://raw.githubusercontent.com/sushildas100/Antaraa/main/"
         #if arch(x86_64)
         return folder + (self == .nightly ? "appcast-nightly-intel.xml" : "appcast-intel.xml")
         #else
@@ -45,7 +45,7 @@ enum UpdateChannel: String, CaseIterable, Identifiable {
 
     /// The page that installs this channel on an iPhone or iPad.
     var installPage: String {
-        "https://bagumamartin.github.io/BitChord/" + (self == .nightly ? "nightly/" : "")
+        "https://sushildas100.github.io/Antaraa/" + (self == .nightly ? "nightly/" : "")
     }
 
     /// What a signing app subscribes to. It never offers the other channel's

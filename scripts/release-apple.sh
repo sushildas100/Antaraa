@@ -50,13 +50,13 @@ if ! git diff --quiet HEAD -- || [[ -n "$(git ls-files --others --exclude-standa
   fail 'the working tree has uncommitted changes; a release is built from a clean commit'
 fi
 revision="$(git rev-parse --short=12 HEAD)"
-printf 'Building BitChord %s (build %s) at %s\n' "$version" "$spec_build" "$revision"
+printf 'Building Antara %s (build %s) at %s\n' "$version" "$spec_build" "$revision"
 
 if [[ "$skip_prereqs" -eq 0 && "$part" != finish ]]; then
   if [[ "$part" == intel ]]; then
     # The project lists the generated Swift bindings, so they come first.
-    BITCHORD_MAC_INTEL=1 scripts/build-native-core.sh
-    BITCHORD_MAC_INTEL=1 CONFIG=release scripts/build-shared-framework.sh
+    ANTARA_MAC_INTEL=1 scripts/build-native-core.sh
+    ANTARA_MAC_INTEL=1 CONFIG=release scripts/build-shared-framework.sh
   else
     # Device slices only: a release never runs in the Simulator.
     NATIVE_TARGETS="aarch64-apple-darwin aarch64-apple-ios" scripts/build-native-core.sh
@@ -64,34 +64,34 @@ if [[ "$skip_prereqs" -eq 0 && "$part" != finish ]]; then
   fi
   (cd AppleApp && xcodegen generate --spec project.yml)
 fi
-[[ "$part" == finish || -d AppleApp/BitChord.xcodeproj ]] || fail 'AppleApp/BitChord.xcodeproj is missing; run without --skip-prereqs'
+[[ "$part" == finish || -d AppleApp/Antara.xcodeproj ]] || fail 'AppleApp/Antara.xcodeproj is missing; run without --skip-prereqs'
 
 mkdir -p "$output_dir"
 output_dir="$(cd "$output_dir" && pwd)"
 work="$repo_root/build/release-work"
 rm -rf "$work"
 mkdir -p "$work"
-archive="$work/BitChord-mac.xcarchive"
+archive="$work/Antara-mac.xcarchive"
 export_dir="$work/mac-export"
 
 if [[ "$part" == all || "$part" == apple ]]; then
-BITCHORD_BUILD_REVISION="$revision" BITCHORD_UPDATE_CHANNEL="$channel" scripts/package-ios-ipa.sh "$version" --output-dir "$output_dir" --overwrite
+ANTARA_BUILD_REVISION="$revision" ANTARA_UPDATE_CHANNEL="$channel" scripts/package-ios-ipa.sh "$version" --output-dir "$output_dir" --overwrite
 
 xcodebuild \
-  -project AppleApp/BitChord.xcodeproj \
-  -scheme BitChord \
+  -project AppleApp/Antara.xcodeproj \
+  -scheme Antara \
   -configuration Release \
   -destination 'generic/platform=macOS' \
   -archivePath "$archive" \
   -derivedDataPath "$work/DerivedData-mac" \
   archive \
-  BITCHORD_BUILD_REVISION="$revision" \
-  BITCHORD_UPDATE_CHANNEL="$channel" \
+  ANTARA_BUILD_REVISION="$revision" \
+  ANTARA_UPDATE_CHANNEL="$channel" \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   CODE_SIGN_IDENTITY=
 mkdir -p "$export_dir"
-ditto "$archive/Products/Applications/BitChord.app" "$export_dir/BitChord.app"
+ditto "$archive/Products/Applications/Antara.app" "$export_dir/Antara.app"
 ditto "$archive/dSYMs" "$export_dir/dSYMs"
 scripts/package-mac-dmg.sh "$version" "$export_dir" --output-dir "$output_dir" --overwrite
 rm -rf "$archive" "$export_dir" "$work/DerivedData-mac"
@@ -102,9 +102,9 @@ if [[ "$part" == all || "$part" == intel ]]; then
 intel_args=()
 [[ "$skip_prereqs" -eq 0 && "$part" == all ]] || intel_args=(--skip-prereqs)
 scripts/build-mac-intel.sh "$archive" "$work/DerivedData-mac-intel" ${intel_args[@]+"${intel_args[@]}"} \
-  BITCHORD_BUILD_REVISION="$revision" BITCHORD_UPDATE_CHANNEL="$channel"
+  ANTARA_BUILD_REVISION="$revision" ANTARA_UPDATE_CHANNEL="$channel"
 mkdir -p "$export_dir"
-ditto "$archive/Products/Applications/BitChord.app" "$export_dir/BitChord.app"
+ditto "$archive/Products/Applications/Antara.app" "$export_dir/Antara.app"
 ditto "$archive/dSYMs" "$export_dir/dSYMs"
 scripts/package-mac-dmg.sh "$version" "$export_dir" --output-dir "$output_dir" --overwrite
 
@@ -116,9 +116,9 @@ if [[ "$part" == apple || "$part" == intel ]]; then
   exit 0
 fi
 
-ipa="$output_dir/BitChord-$version-build$spec_build-ios-unsigned.ipa"
-dmg="$output_dir/BitChord-$version-build$spec_build-mac-arm64.dmg"
-intel_dmg="$output_dir/BitChord-$version-build$spec_build-mac-intel.dmg"
+ipa="$output_dir/Antara-$version-build$spec_build-ios-unsigned.ipa"
+dmg="$output_dir/Antara-$version-build$spec_build-mac-arm64.dmg"
+intel_dmg="$output_dir/Antara-$version-build$spec_build-mac-intel.dmg"
 [[ -f "$ipa" ]] || fail "expected IPA not found: $ipa"
 [[ -f "$dmg" ]] || fail "expected DMG not found: $dmg"
 [[ -f "$intel_dmg" ]] || fail "expected Intel DMG not found: $intel_dmg"

@@ -15,7 +15,7 @@ here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/.." && pwd)"
 
 bin="$(mktemp -d)/bluetooth-resume-verify"
-xcrun swiftc -O -module-cache-path /tmp/bitchord-swift-module-cache -o "$bin" \
+xcrun swiftc -O -module-cache-path /tmp/antara-swift-module-cache -o "$bin" \
   "$repo/AppleApp/Sources/PlaybackSession/BluetoothResumePolicy.swift" \
   "$here/bluetooth-resume-verify/main.swift" || exit 2
 

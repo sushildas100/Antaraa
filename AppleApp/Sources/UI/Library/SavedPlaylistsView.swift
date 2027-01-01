@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 
 /// A saved-collections grid straight from one signed-in library shelf
@@ -272,7 +272,7 @@ struct SavedPlaylistsView: View {
         }
         .sheet(item: $importDraft) { draft in
             PlaylistImportReviewView(draft: draft) { importError in
-                importMessage = importError ?? String(localized: "Playlist saved to BitChord. Reimporting this file will update the same playlist.")
+                importMessage = importError ?? String(localized: "Playlist saved to Antara. Reimporting this file will update the same playlist.")
                 showImportMessage = true
             }
         }

@@ -124,7 +124,7 @@ impl Device {
 
 #[test]
 fn a_click_sounds_when_the_heard_clock_says() {
-    let dir = std::env::temp_dir().join("bitchord-heard-clock");
+    let dir = std::env::temp_dir().join("antara-heard-clock");
     std::fs::create_dir_all(&dir).unwrap();
     let (a, b) = (dir.join("a.wav"), dir.join("b.wav"));
     click_wav(&a, 4.0, false);

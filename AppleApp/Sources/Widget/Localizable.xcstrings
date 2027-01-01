@@ -1,7 +1,7 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "BitChord Transport": {
+    "Antara Transport": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -1371,7 +1371,7 @@
         }
       }
     },
-    "Play or pause what BitChord is playing.": {
+    "Play or pause what Antara is playing.": {
       "localizations": {
         "de": {
           "stringUnit": {
@@ -1625,7 +1625,7 @@
         }
       }
     },
-    "Skip to the next song in BitChord.": {
+    "Skip to the next song in Antara.": {
       "localizations": {
         "de": {
           "stringUnit": {

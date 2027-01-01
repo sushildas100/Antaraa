@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import UIKit
 #elseif os(macOS)
@@ -11,7 +11,7 @@ import AppKit
 /// single declaration. Five canonical tabs, upstream icons, search role pinned
 /// trailing. `@SceneStorage` keeps the last tab across launches.
 struct RootView: View {
-    @SceneStorage("bitchord.selectedTab") private var selection: Int = AppModel.Tab.home.rawValue
+    @SceneStorage("antara.selectedTab") private var selection: Int = AppModel.Tab.home.rawValue
     @Environment(PlaybackController.self) private var controller
     @Environment(AppModel.self) private var appModel
     @Environment(AuthController.self) private var auth
@@ -194,7 +194,7 @@ struct RootView: View {
             RenamePlaylistAlert()
         }
         #if os(iOS)
-        .alert("A BitChord update is available", isPresented: Binding(
+        .alert("An Antara update is available", isPresented: Binding(
             get: { updateChecker.available != nil },
             set: { if !$0 { updateChecker.dismiss() } }
         ), presenting: updateChecker.available) { release in
@@ -208,7 +208,7 @@ struct RootView: View {
             Button("View Update") { updateDetails = release }
             Button("Later", role: .cancel) {}
         } message: { release in
-            Text("BitChord \(release.identity.label) is available. Use the same signing team and bundle ID to keep your data.")
+            Text("Antara \(release.identity.label) is available. Use the same signing team and bundle ID to keep your data.")
         }
         .sheet(item: $updateDetails) { release in UpdateSheet(release: release) }
         .modifier(RenewalPrompts(ready: onboardingDone && !onboardingPresented && whatsNew.entries.isEmpty))
@@ -537,7 +537,7 @@ struct RootView: View {
             .padding(.horizontal, 8)
             .padding(.vertical, 8)
         }
-        .navigationTitle("BitChord")
+        .navigationTitle("Antara")
     }
 
     @ViewBuilder
@@ -700,7 +700,7 @@ struct RootView: View {
                             .historyStack(pageHistories.navigator(RootPage.tab(.library)))
                             .modifier(iPadPlaybackChrome())
                     } label: { Text("Library") }
-                    .customizationID("bitchord.library.overview")
+                    .customizationID("antara.library.overview")
                     .defaultVisibility(.hidden, for: .sidebar)
                     .customizationBehavior(.disabled, for: .sidebar)
                     .tabPlacement(.sidebarOnly)
@@ -747,11 +747,11 @@ struct RootView: View {
                                 }
                             }
                         }
-                        .customizationID("bitchord.sidebar.playlist.\(playlist.playlistId)")
+                        .customizationID("antara.sidebar.playlist.\(playlist.playlistId)")
                         .tabPlacement(.sidebarOnly)
                     }
                 }
-                .customizationID("bitchord.sidebar.playlists")
+                .customizationID("antara.sidebar.playlists")
                 .defaultVisibility(.hidden, for: .tabBar)
             } else {
                 Tab("Home", systemImage: "house.fill", value: RootPage.tab(.home)) {

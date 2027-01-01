@@ -3,7 +3,7 @@
 #include <math.h>
 #include <stdatomic.h>
 
-@interface BitChordSpatialOutput : NSObject {
+@interface AntaraSpatialOutput : NSObject {
 @public
     atomic_bool _needsReprime;
 }
@@ -18,13 +18,13 @@
 @property int64_t nextFrame;
 @end
 
-@implementation BitChordSpatialOutput
+@implementation AntaraSpatialOutput
 - (void)observeRenderer {
     atomic_init(&_needsReprime, false);
-    __weak BitChordSpatialOutput *weakOutput = self;
+    __weak AntaraSpatialOutput *weakOutput = self;
     void (^markForReprime)(NSNotification *) = ^(NSNotification *notification) {
         (void)notification;
-        BitChordSpatialOutput *output = weakOutput;
+        AntaraSpatialOutput *output = weakOutput;
         if (output) atomic_store(&output->_needsReprime, true);
     };
     NSNotificationCenter *center = NSNotificationCenter.defaultCenter;
@@ -57,7 +57,7 @@
 
 void *bch_spatial_create(int32_t rate) {
     @autoreleasepool {
-        BitChordSpatialOutput *output = [BitChordSpatialOutput new];
+        AntaraSpatialOutput *output = [AntaraSpatialOutput new];
         AudioStreamBasicDescription pcm = {
             .mSampleRate = rate,
             .mFormatID = kAudioFormatLinearPCM,
@@ -88,7 +88,7 @@ void *bch_spatial_create(int32_t rate) {
 // still until the device has really started. -1 failed, 0 full, 1 ready.
 int bch_spatial_state(void *handle, double *lead, double *clock) {
     @autoreleasepool {
-        BitChordSpatialOutput *output = (__bridge BitChordSpatialOutput *)handle;
+        AntaraSpatialOutput *output = (__bridge AntaraSpatialOutput *)handle;
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wdeprecated-declarations"
         if (output.renderer.status == AVQueuedSampleBufferRenderingStatusFailed) return -1;
@@ -104,7 +104,7 @@ int bch_spatial_state(void *handle, double *lead, double *clock) {
 
 void bch_spatial_run(void *handle, bool running) {
     @autoreleasepool {
-        BitChordSpatialOutput *output = (__bridge BitChordSpatialOutput *)handle;
+        AntaraSpatialOutput *output = (__bridge AntaraSpatialOutput *)handle;
         if ((output.synchronizer.rate != 0) != running) output.synchronizer.rate = running ? 1 : 0;
     }
 }
@@ -112,7 +112,7 @@ void bch_spatial_run(void *handle, bool running) {
 // Applied by the renderer as it plays, so a change is not behind the queue.
 void bch_spatial_volume(void *handle, float volume) {
     @autoreleasepool {
-        ((__bridge BitChordSpatialOutput *)handle).renderer.volume = volume;
+        ((__bridge AntaraSpatialOutput *)handle).renderer.volume = volume;
     }
 }
 
@@ -120,7 +120,7 @@ void bch_spatial_volume(void *handle, float volume) {
 // and new audio stamped against a stale one would be scheduled far ahead.
 void bch_spatial_flush(void *handle) {
     @autoreleasepool {
-        BitChordSpatialOutput *output = (__bridge BitChordSpatialOutput *)handle;
+        AntaraSpatialOutput *output = (__bridge AntaraSpatialOutput *)handle;
         output.synchronizer.rate = 0;
         atomic_store(&output->_needsReprime, true);
         [output recoverRendererIfNeeded];
@@ -129,7 +129,7 @@ void bch_spatial_flush(void *handle) {
 
 bool bch_spatial_enqueue(void *handle, const float *samples, int32_t frames) {
     @autoreleasepool {
-        BitChordSpatialOutput *output = (__bridge BitChordSpatialOutput *)handle;
+        AntaraSpatialOutput *output = (__bridge AntaraSpatialOutput *)handle;
         CMTime current = output.synchronizer.currentTime;
         int64_t clockFrame = CMTimeConvertScale(current, output.sampleRate,
                                                kCMTimeRoundingMethod_RoundTowardPositiveInfinity).value;

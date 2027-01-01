@@ -22,7 +22,7 @@ enum TransportIntentHandler {
 
 /// The home-screen widget's three buttons.
 struct WidgetTransportIntent: AudioPlaybackIntent {
-    static let title: LocalizedStringResource = "BitChord Transport"
+    static let title: LocalizedStringResource = "Antara Transport"
     static let isDiscoverable = false
 
     @Parameter(title: "Command")

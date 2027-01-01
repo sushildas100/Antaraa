@@ -126,7 +126,7 @@ xcrun swiftc -swift-version 5 -target arm64-apple-macos15.0 \
   -D SMB_DIRECT_TEST \
   -I "$smbclient_build" \
   -L "$smbclient_build" -lSMBClient \
-  -module-cache-path /tmp/bitchord-swift-module-cache \
+  -module-cache-path /tmp/antara-swift-module-cache \
   -o "$work/check" \
   "$REPO/AppleApp/Sources/PlaybackSession/SMBClientConfig.swift" \
   "$REPO/AppleApp/Sources/PlaybackSession/SMBDirectLibrary.swift" \

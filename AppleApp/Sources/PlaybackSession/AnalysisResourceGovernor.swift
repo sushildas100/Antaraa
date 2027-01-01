@@ -427,7 +427,7 @@ final class AnalysisResourceGovernor: @unchecked Sendable {
     #endif
     /// Set while a re-evaluation is scheduled. Guarded by `lock`.
     private var reevaluationPending = false
-    private let evaluationQueue = DispatchQueue(label: "bitchord.analysis-governor", qos: .utility)
+    private let evaluationQueue = DispatchQueue(label: "antara.analysis-governor", qos: .utility)
     private var isStarted = false
 
     /// Playback-state inputs fed by `PlaybackController`. Guarded by `lock`.

@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Matches Spotify tracks to their YouTube Music counterparts for playback.
 ///
@@ -40,7 +40,7 @@ final class SpotifyPlaybackMatcher: SpotifyPlaybackPolicy.Matching {
 
     private init() {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("BitChord", isDirectory: true)
+            .appendingPathComponent("Antara", isDirectory: true)
         cacheURL = support.appendingPathComponent("spotify-match-cache.json")
         loadCache()
     }

@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 #if os(iOS)
 import UIKit
@@ -363,7 +363,7 @@ struct LyricShareVideoExportView: View {
         )
 
         let outputURL = FileManager.default.temporaryDirectory
-            .appendingPathComponent("bitchord-lyric-video-\(UUID().uuidString).mp4")
+            .appendingPathComponent("antara-lyric-video-\(UUID().uuidString).mp4")
 
         exportTask = Task { @MainActor in
             let result = await LyricShareVideoExporter.export(
@@ -404,7 +404,7 @@ struct LyricShareVideoExportView: View {
         Task { @MainActor in
             let authorization = await PHPhotoLibrary.requestAuthorization(for: .addOnly)
             guard authorization == .authorized else {
-                photoSaveMessage = String(localized: "Allow BitChord to add photos in Settings to save this video.")
+                photoSaveMessage = String(localized: "Allow Antara to add photos in Settings to save this video.")
                 showPhotoSaveAlert = true
                 return
             }

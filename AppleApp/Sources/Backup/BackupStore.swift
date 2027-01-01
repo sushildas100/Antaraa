@@ -41,7 +41,7 @@ enum BackupStore {
     /// merely rendering the save button does not mark one as taken.
     static func makeSnapshotText() -> String {
         let store = BackupSettingsStore.shared
-        let prefs = BackupSecrets.strip(BitChordBackup.prefsObject()).kept
+        let prefs = BackupSecrets.strip(AntaraBackup.prefsObject()).kept
         let listeningObject = ListeningStore.shared.exportJSON()
             .flatMap { try? JSONSerialization.jsonObject(with: $0) } ?? [String: Any]()
         let monthKeys = ((listeningObject as? [String: Any])?["months"] as? [[String: Any]])
@@ -89,7 +89,7 @@ enum BackupStore {
             .replacingOccurrences(of: "[^A-Za-z0-9._-]+", with: "-", options: .regularExpression)
             .trimmingCharacters(in: CharacterSet(charactersIn: "-."))
         let stub = name.isEmpty ? "device" : name
-        return "bitchord-backup-\(stub)-\(formatter.string(from: Date())).json"
+        return "antara-backup-\(stub)-\(formatter.string(from: Date())).json"
     }
 
     private static func versionName() -> String {
@@ -158,8 +158,8 @@ enum BackupStore {
         return url
     }
 
-    /// Every BitChord snapshot in a picked folder, newest first. Files that
-    /// are not BitChord backups are skipped rather than listed as broken.
+    /// Every Antara snapshot in a picked folder, newest first. Files that
+    /// are not Antara backups are skipped rather than listed as broken.
     /// Reads every file, so call it off the main thread.
     nonisolated static func listSnapshots(in folder: URL) -> [BackupSnapshotInfo] {
         let access = folder.startAccessingSecurityScopedResource()
@@ -235,7 +235,7 @@ enum BackupStore {
             if let listening = parsed.listeningData {
                 ListeningStore.shared.importJSON(listening)
             }
-            let removed = parsed.prefs.isEmpty ? [] : BitChordBackup.applyPrefs(parsed.prefs)
+            let removed = parsed.prefs.isEmpty ? [] : AntaraBackup.applyPrefs(parsed.prefs)
             let applied = parsed.prefs.count - removed.count
 
             // Only when listening was replaced: a settings-only file leaves
@@ -263,7 +263,7 @@ enum BackupStore {
                 ignoredSecretKeys: removed
             )
         case .legacy:
-            BitChordBackup.importText(parsed.rawText)
+            AntaraBackup.importText(parsed.rawText)
             if !parsed.months.isEmpty { ReplayMerge.replaceAllBaselines([:]) }
             BackupSettingsStore.shared.recordImport(
                 deviceName: parsed.preview.deviceName,
@@ -287,7 +287,7 @@ enum BackupStore {
     private static var backupDirectory: URL {
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return root.appendingPathComponent("BitChord/Backup", isDirectory: true)
+        return root.appendingPathComponent("Antara/Backup", isDirectory: true)
     }
 
     private static var rollbackURL: URL {
@@ -341,7 +341,7 @@ enum BackupStore {
         if let listening = parsed.listeningData {
             ListeningStore.shared.importJSON(listening)
         }
-        let removed = parsed.prefs.isEmpty ? [] : BitChordBackup.applyPrefs(parsed.prefs)
+        let removed = parsed.prefs.isEmpty ? [] : AntaraBackup.applyPrefs(parsed.prefs)
 
         // Restore the imported baselines from the rollback snapshot. The
         // rollback was captured before the restore, so its `imported` map is

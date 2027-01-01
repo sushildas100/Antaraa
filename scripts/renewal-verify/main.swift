@@ -45,7 +45,7 @@ check(free.end(confirmedRenewal: nil) == at(17, 14), "without a renewal the prof
 check(free.end(confirmedRenewal: at(15, 14)) == at(22, 14), "a confirmed refresh counts a week from then")
 check(free.end(confirmedRenewal: at(9, 14)) == at(17, 14), "a refresh from before this install is ignored")
 
-let ipa = URL(string: "https://github.com/bagumamartin/BitChord/releases/download/v1.2.4/BitChord-1.2.4-build1-ios-unsigned.ipa")!
+let ipa = URL(string: "https://github.com/sushildas100/Antaraa/releases/download/v1.2.4/Antara-1.2.4-build1-ios-unsigned.ipa")!
 for signer in SignerApp.allCases where signer != .other {
     let link = signer.install(ipa)
     if signer == .feather {
@@ -58,12 +58,12 @@ for signer in SignerApp.allCases where signer != .other {
     }
     check(signer.home != nil, "\(signer.rawValue) can be opened on its own")
 }
-let source = "https://bagumamartin.github.io/BitChord/nightly/source.json"
+let source = "https://sushildas100.github.io/Antaraa/nightly/source.json"
 for signer in [SignerApp.esign, .altStore, .sideStore, .feather] {
     check(signer.addSource(source)?.absoluteString.hasSuffix(source) == true, "\(signer.rawValue) is given the channel's source")
 }
 check(SignerApp.other.install(ipa) == nil && SignerApp.other.home == nil, "Other has nothing to open")
-check(SignerApp.sideStore.install(URL(string: "https://example.com/BitChord.ipa")!) == nil, "a file from elsewhere is refused")
+check(SignerApp.sideStore.install(URL(string: "https://example.com/Antara.ipa")!) == nil, "a file from elsewhere is refused")
 check(SignerApp.guess(installed: [.esign, .sideStore], shortLived: true) == .sideStore, "a week-long signature points to SideStore")
 check(SignerApp.guess(installed: [.esign, .sideStore], shortLived: false) == .esign, "a long one points to ESign")
 check(SignerApp.guess(installed: [], shortLived: true) == nil, "no signer, no guess")
@@ -71,7 +71,7 @@ check(SignerApp.guess(installed: [], shortLived: true) == nil, "no signer, no gu
 let project = (try? String(contentsOfFile: CommandLine.arguments[1], encoding: .utf8)) ?? ""
 let queries = project.split(separator: "\n").first { $0.contains("LSApplicationQueriesSchemes") } ?? ""
 check(SignerApp.allCases.compactMap(\.scheme).allSatisfy { queries.contains($0) }, "every signer's scheme is declared")
-check(project.contains("- app.bitchord.renewal") && project.contains("- fetch"), "the background check is declared")
+check(project.contains("- com.sushil.antara.renewal") && project.contains("- fetch"), "the background check is declared")
 
 if CommandLine.arguments.count > 2 {
     let real = (try? Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[2]))).flatMap(SigningProfile.init(data:))

@@ -1,5 +1,5 @@
 import AppIntents
-import BitChordShared
+import AntaraShared
 import Foundation
 
 // MARK: - The app's objects, for code that has no scene
@@ -104,13 +104,13 @@ final class AppServices {
 
 // MARK: - What an intent may say
 
-/// The ways a BitChord intent can fail, in words Siri can say.
+/// The ways an Antara intent can fail, in words Siri can say.
 ///
 /// `LocalizedError` rather than a bare error carrying a message: Shortcuts speaks
 /// the error's `localizedDescription`, and an ordinary struct reads "The operation
-/// couldn't be completed. (BitChordIntentError error 1.)" — the same trap the
+/// couldn't be completed. (AntaraIntentError error 1.)" — the same trap the
 /// session-expiry matcher hit in I10a-1.
-enum BitChordIntentError: LocalizedError {
+enum AntaraIntentError: LocalizedError {
     case emptyQuery
     case nothingPlaying
     case signedOut
@@ -121,13 +121,13 @@ enum BitChordIntentError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .emptyQuery:
-            String(localized: "What should BitChord look for?")
+            String(localized: "What should Antara look for?")
         case .nothingPlaying:
-            String(localized: "Nothing is playing in BitChord.")
+            String(localized: "Nothing is playing in Antara.")
         case .signedOut:
-            String(localized: "Sign in to BitChord to like songs.")
+            String(localized: "Sign in to Antara to like songs.")
         case .noResults(let query):
-            String(localized: "BitChord couldn't find a song for “\(query)”.")
+            String(localized: "Antara couldn't find a song for “\(query)”.")
         case .refused(let message):
             message
         case .noBestPart:
@@ -252,7 +252,7 @@ enum AppIntentActions {
     static func togglePlayback() async throws -> String {
         AppServices.shared.wire()
         let controller = AppServices.shared.controller
-        guard let current = controller.current else { throw BitChordIntentError.nothingPlaying }
+        guard let current = controller.current else { throw AntaraIntentError.nothingPlaying }
         // The state is read *before* the toggle: `togglePlayPause` starts (or
         // keeps) an asynchronous load, so what it leaves behind is not always the
         // outcome this call asked for, and reading it after named the wrong one.
@@ -287,7 +287,7 @@ enum AppIntentActions {
     }
 
     /// Open Search with the term already in the field — the same request shape a
-    /// `bitchord://search` link makes, so both roads end in the same place.
+    /// `antara://search` link makes, so both roads end in the same place.
     static func search(query: String) throws -> String {
         let term = try cleaned(query)
         let appModel = AppServices.shared.appModel
@@ -300,12 +300,12 @@ enum AppIntentActions {
     /// Like or unlike what is playing.
     static func likeCurrent() async throws -> String {
         let services = AppServices.shared
-        guard services.auth.signedIn else { throw BitChordIntentError.signedOut }
+        guard services.auth.signedIn else { throw AntaraIntentError.signedOut }
         guard let current = services.controller.current, let videoId = current.videoId else {
-            throw BitChordIntentError.nothingPlaying
+            throw AntaraIntentError.nothingPlaying
         }
         if let failure = await services.controller.toggleLikeAndWait(videoId: videoId) {
-            throw BitChordIntentError.refused(failure)
+            throw AntaraIntentError.refused(failure)
         }
         return services.controller.isLiked
             ? String(localized: "Liked \(current.title)")
@@ -329,8 +329,8 @@ enum AppIntentActions {
     /// Skip to the most replayed part of the current track.
     static func skipToBestPart() async throws -> String {
         let controller = AppServices.shared.controller
-        guard let current = controller.current else { throw BitChordIntentError.nothingPlaying }
-        guard controller.showsBestPartPill else { throw BitChordIntentError.noBestPart }
+        guard let current = controller.current else { throw AntaraIntentError.nothingPlaying }
+        guard controller.showsBestPartPill else { throw AntaraIntentError.noBestPart }
         controller.skipToBestPart()
         return String(localized: "Skipped to the best part of \(current.title)")
     }
@@ -351,7 +351,7 @@ enum AppIntentActions {
 
     private static func cleaned(_ query: String) throws -> String {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !term.isEmpty else { throw BitChordIntentError.emptyQuery }
+        guard !term.isEmpty else { throw AntaraIntentError.emptyQuery }
         return term
     }
 }
@@ -475,7 +475,7 @@ struct SkipToBestPartIntent: AppIntent {
 /// Shortcuts does not need this: every intent above is already a Shortcuts action
 /// by existing. These phrases are what make them reachable by voice and from a
 /// Spotlight search for the app.
-struct BitChordShortcuts: AppShortcutsProvider {
+struct AntaraShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: PlaySongIntent(),
@@ -537,6 +537,6 @@ enum AppShortcutRefresh {
         let now = Date()
         guard now.timeIntervalSince(lastUpdate) >= interval else { return }
         lastUpdate = now
-        BitChordShortcuts.updateAppShortcutParameters()
+        AntaraShortcuts.updateAppShortcutParameters()
     }
 }

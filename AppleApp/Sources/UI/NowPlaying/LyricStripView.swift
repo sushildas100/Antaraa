@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 // The compact now-singing strip on the Now Playing screen.
 //

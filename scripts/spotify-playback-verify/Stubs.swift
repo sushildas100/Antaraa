@@ -1,6 +1,6 @@
 import Foundation
 
-// Stubs for the BitChordShared types that SpotifyPlaybackMatcher.swift
+// Stubs for the AntaraShared types that SpotifyPlaybackMatcher.swift
 // references, so the matcher can be compiled and tested in isolation with a
 // fake bridge.
 

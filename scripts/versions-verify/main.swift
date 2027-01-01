@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 // The revert-to-original pin, through the real Swift→Kotlin seam.
 //

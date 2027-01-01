@@ -53,11 +53,11 @@ enum Keychain {
         #if DEBUG
         // The muted CLI diagnostic has its own container and credentials.
         if let identifier = Bundle.main.bundleIdentifier,
-           identifier.hasPrefix("app.bitchord.BitChord.queuevalidation") {
+           identifier.hasPrefix("com.sushil.antara.queuevalidation") {
             return identifier
         }
         #endif
-        return "app.bitchord.BitChord"
+        return "com.sushil.antara"
     }()
     private static let service = namespace + ".credentials"
     private static let synchronizableService = namespace
@@ -175,7 +175,7 @@ enum Keychain {
 final class KeychainCredentialStore {
     /// Reserved account for the consolidated local payload. Not a valid key for
     /// callers; legacy per-account items under [service] are migrated here.
-    static let reservedBundleAccount = "__bitchord.credentials.v1__"
+    static let reservedBundleAccount = "__antara.credentials.v1__"
 
     private enum LoadState {
         case notLoaded

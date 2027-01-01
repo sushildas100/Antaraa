@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 // Genres and backup, advanced options, About, and the search rows of the
 // pages that are screens of their own.
@@ -17,7 +17,7 @@ extension SettingsView {
     }
 
     func buildAdvancedRows(_ rows: inout SettingsRows) {
-        rows.group(footer: highPerf ? "Uses more battery while BitChord is open." : nil)
+        rows.group(footer: highPerf ? "Uses more battery while Antara is open." : nil)
         rows.row("High Refresh Rate", "high performance mode", "promotion", "hz", "smooth", "frame rate") {
             Toggle("High Refresh Rate", isOn: $highPerf.animation())
         }
@@ -60,22 +60,21 @@ extension SettingsView {
 
     func buildAboutRows(_ rows: inout SettingsRows) {
         rows.group()
+        rows.row("Antara", "about", "sushil", "developer", "author", "version") {
+            AntaraAboutHeader(version: update.currentIdentity.version)
+        }
+
+        rows.group()
         rows.row("Software Update", "version", "newer", "release", "build", "ipa", "dmg", "sparkle", "nightly") {
             SettingsLink("Software Update", value: update.currentIdentity.version) { UpdatesSettingsPage() }
         }
 
         rows.group()
-        rows.row("GitHub", "source code", "website") {
-            webRow("GitHub", "https://github.com/bagumamartin/BitChord")
-        }
-        rows.row("Discord Community", "chat", "help", "support") {
-            webRow("Discord Community", "https://discord.gg/pDdKfrdHY6")
-        }
         rows.row("Developer", "contact", "author") {
-            webRow("Developer", "https://github.com/bagumamartin")
+            webRow("Developer", "https://github.com/sushildas100")
         }
 
-        rows.group()
+        rows.group(footer: "Free software under the GNU GPL v3.")
         rows.row("Acknowledgements", "open source", "licenses", "third party") {
             SettingsLink("Acknowledgements") { LicenseAcknowledgementsView() }
         }

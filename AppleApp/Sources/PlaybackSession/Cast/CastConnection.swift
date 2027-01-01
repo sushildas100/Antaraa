@@ -12,7 +12,7 @@ final class CastConnection: CastSessionTransport, @unchecked Sendable {
     private let endpoint: NWEndpoint
     private let sourceId: String
     private let delivery: DispatchQueue
-    private let queue = DispatchQueue(label: "app.bitchord.cast.connection")
+    private let queue = DispatchQueue(label: "com.sushil.antara.cast.connection")
     private var connection: NWConnection?
     private var decoder = CastFrame.Decoder()
     private var heartbeat: DispatchSourceTimer?

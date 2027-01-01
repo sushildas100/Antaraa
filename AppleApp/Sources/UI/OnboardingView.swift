@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// The welcome: a wall of the covers being played now, and two short pages over
 /// it — what to call the listener, then the account. Shown once; both pages can
@@ -171,6 +171,7 @@ struct OnboardingView: View {
             .resizable()
             .scaledToFit()
             .frame(width: 46, height: 31)
+            .festive(OccasionClock.shared.today, markHeight: 31)
             .accessibilityHidden(true)
     }
 
@@ -191,14 +192,14 @@ struct OnboardingView: View {
 
     private var headline: AttributedString {
         let text: String = switch step {
-        case .name: String(localized: "Welcome to BitChord")
+        case .name: String(localized: "Welcome to Antara")
         case .account: trimmedName.isEmpty
             ? String(localized: "Connect your YouTube Music account")
             : String(localized: "Welcome, \(trimmedName)")
         }
         var line = AttributedString(text)
         // The app's name in its own colour, wherever a translation puts it.
-        if step == .name, let range = line.range(of: "BitChord") { line[range].foregroundColor = WelcomeColor.rose }
+        if step == .name, let range = line.range(of: "Antara") { line[range].foregroundColor = WelcomeColor.rose }
         return line
     }
 
@@ -411,10 +412,10 @@ struct OnboardingView: View {
     }
 }
 
-/// The welcome's own colours, from the app's accent.
+/// The welcome's own colours, from Antara's logo.
 private enum WelcomeColor {
-    static let rose = Color(red: 0.980, green: 0.176, blue: 0.341)    // #FA2D57
-    static let plum = Color(red: 0.55, green: 0.10, blue: 0.42)
+    static let rose = Color(red: 1.0, green: 0.176, blue: 0.471)      // #FF2D78
+    static let plum = Color(red: 0.482, green: 0.184, blue: 0.969)    // #7B2FF7
     /// What the covers sink into: near black, with the accent still in it.
     static let ground = Color(red: 0.055, green: 0.016, blue: 0.031)
 }

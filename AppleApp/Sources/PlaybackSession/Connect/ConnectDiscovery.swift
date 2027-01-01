@@ -12,7 +12,7 @@ import Darwin
 /// once and persisted, so a paired peer recognises this device across launches
 /// and reconnects skip pairing.
 enum ConnectIdentity {
-    static let app = "bitchord-apple"
+    static let app = "antara-apple"
 
     static var id: String {
         let key = "connect.device.id"

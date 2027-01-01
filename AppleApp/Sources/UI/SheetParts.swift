@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// The round close button of a sheet that draws its own head.
 struct SheetCloseButton: View {

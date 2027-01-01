@@ -1,7 +1,7 @@
 import Foundation
 import Network
 
-/// BitChord Connect's session layer: the WebSocket transports, the handshake
+/// Antara Connect's session layer: the WebSocket transports, the handshake
 /// in both roles (dialler and listener), and a live sealed link.
 ///
 /// The flow mirrors `link.ts` in the connect-spec scratch folder, which mirrors
@@ -488,7 +488,7 @@ final class ConnectListener: @unchecked Sendable {
     }
 
     private let configuration: Configuration
-    private let queue = DispatchQueue(label: "app.bitchord.connect.listener")
+    private let queue = DispatchQueue(label: "com.sushil.antara.connect.listener")
     private var listener: NWListener?
     private var preferredPortFailed = false
 

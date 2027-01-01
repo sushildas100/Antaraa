@@ -27,7 +27,7 @@ require AppleApp/Sources/UI/MacShell.swift "Self.toolbarIcon(image)"
 require AppleApp/Sources/UI/MacShell.swift "NSImage(cgImage: pixels, size: NSSize(width: 24, height: 24))"
 require AppleApp/tests/AvatarHostTests.swift 'testMacToolbarAvatarDrawsNoSecondPaneOnLiquidGlass'
 
-binary="$(mktemp "${TMPDIR:-/tmp}/bitchord-avatar-host-tests.XXXXXX")"
+binary="$(mktemp "${TMPDIR:-/tmp}/antara-avatar-host-tests.XXXXXX")"
 trap 'rm -f "$binary"' EXIT
 swiftc -parse-as-library \
   "$repo/AppleApp/Sources/UI/AvatarHost.swift" \

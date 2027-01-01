@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// One row of Home as the listener arranged it: a stable `key` to match the
 /// row the feed hands over, the `title` the editor calls it, and whether it is

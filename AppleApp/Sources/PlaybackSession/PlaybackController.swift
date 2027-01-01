@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 import os
 #if os(iOS)
 import UIKit
@@ -118,7 +118,7 @@ struct TransitionWindow: Equatable, Sendable {
 
 enum PlaybackLatencySignposts {
     private static let log = OSLog(
-        subsystem: Bundle.main.bundleIdentifier ?? "com.bitchord.app",
+        subsystem: Bundle.main.bundleIdentifier ?? "com.sushil.antara",
         category: "PlaybackLatency"
     )
 
@@ -1232,7 +1232,7 @@ final class PlaybackController {
     /// or Connect session is active.
     ///
     /// iOS limit: a suspended or terminated app gets no route notification, so
-    /// this only fires while BitChord is open or in the background.
+    /// this only fires while Antara is open or in the background.
     private func handleBluetoothConnected() {
         guard remoteSpeaker == nil else { return }
         // Debounce: one connection resumes at most once, even when the system

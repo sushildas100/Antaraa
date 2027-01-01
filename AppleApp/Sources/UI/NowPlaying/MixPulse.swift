@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// One beat clock for everything that pulses with an Automix blend — the
 /// seek bar's fill and the "Mixing" label — so the two can never drift out of

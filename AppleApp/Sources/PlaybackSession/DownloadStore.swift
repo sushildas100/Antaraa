@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 import CryptoKit
-import BitChordShared
+import AntaraShared
 
 private struct DownloadLyrics: Sendable {
     let plain: String?
@@ -127,7 +127,7 @@ final class DownloadStore {
         if let legacyDirectoryOverride { return legacyDirectoryOverride }
         let base = FileManager.default.urls(for: .musicDirectory, in: .userDomainMask).first
             ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        return base.appendingPathComponent("BitChord", isDirectory: true)
+        return base.appendingPathComponent("Antara", isDirectory: true)
     }
 
     init(directory: URL? = nil, startWorker: Bool = true, legacyDirectory: URL? = nil, backend: (any DownloadBackend)? = nil) {
@@ -135,7 +135,7 @@ final class DownloadStore {
         self.workersEnabled = startWorker
         self.legacyDirectoryOverride = legacyDirectory
         self.directory = directory ?? FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("BitChord/Downloads", isDirectory: true)
+            .appendingPathComponent("Antara/Downloads", isDirectory: true)
         if startWorker {
             restoring = true; writable = false
             let root = self.directory
@@ -1213,7 +1213,7 @@ final class DownloadStore {
 
     /// One queue for every export: two playlists that share a song never race
     /// for the same file, and a long playlist copies one song at a time.
-    nonisolated private static let exportQueue = DispatchQueue(label: "app.bitchord.download-export", qos: .utility)
+    nonisolated private static let exportQueue = DispatchQueue(label: "com.sushil.antara.download-export", qos: .utility)
 
     private var exportsDownloads: Bool {
         PlatformSettings.shared.getBoolean(key: "export_downloads", default: false)

@@ -1,10 +1,10 @@
 # xcodegen spec — app target + WidgetKit extension target, shared App Group
 # entitlement (spec §0, §9). Generate with: xcodegen generate
-# Deployment targets sit at the UI spec's floor (bitchord-apple-ui-spec.md §9):
+# Deployment targets sit at the UI spec's floor (antara-apple-ui-spec.md §9):
 # iOS 18 / macOS 15 unlock Tab, TabSection, .tabViewStyle(.sidebarAdaptable),
 # Tab(role: .search) and MeshGradient. iOS 26 / macOS 26-only chrome
 # (.tabViewBottomAccessory, Liquid Glass) is availability-gated at call sites.
-name: BitChord
+name: Antara
 attributes:
   LastUpgradeCheck: "1520"
 options:
@@ -22,10 +22,10 @@ settings:
     SWIFT_VERSION: "5"
     MARKETING_VERSION: "1.3.3"
     CURRENT_PROJECT_VERSION: "30"
-    BITCHORD_BUILD_REVISION: "unknown"
+    ANTARA_BUILD_REVISION: "unknown"
     # Stable unless a release script overrides it; the app reads this stamp to
     # decide which update channel a build belongs to by default.
-    BITCHORD_UPDATE_CHANNEL: "stable"
+    ANTARA_UPDATE_CHANNEL: "stable"
     # Typed asset symbols (Image(.bchHome)) — Xcode 15+ asset codegen.
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "YES"
     # String Catalog localization (upstream ships 19 locales; translations
@@ -37,7 +37,7 @@ settings:
     # The spec (§0) ports arm64 targets only: iosArm64, iosSimulatorArm64,
     # macosArm64. Generic iOS Simulator destinations otherwise attempt a
     # universal arm64+x86_64 build, which cannot link against the arm64-only
-    # BitChordShared / NativeCoreFFI slices.
+    # AntaraShared / NativeCoreFFI slices.
     EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
     EXCLUDED_ARCHS[sdk=macosx*]: x86_64
 packages:
@@ -48,12 +48,12 @@ packages:
     url: https://github.com/kishikawakatsumi/SMBClient
     exactVersion: 0.3.1
 targets:
-  BitChord:
+  Antara:
     type: application
     supportedDestinations: [iOS, macOS]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.bitchord.BitChord
+        PRODUCT_BUNDLE_IDENTIFIER: com.sushil.antara
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
         # The Mac executable lives in Contents/MacOS while embedded frameworks
@@ -83,9 +83,9 @@ targets:
         type: folder
         buildPhase: resources
     dependencies:
-      - target: BitChordWidget
+      - target: AntaraWidget
         embed: true
-      - framework: Frameworks/BitChordShared.xcframework
+      - framework: Frameworks/AntaraShared.xcframework
         embed: true
       - framework: Frameworks/NativeCoreFFI.xcframework
         embed: true
@@ -109,7 +109,7 @@ targets:
         product: SMBClient
         destinationFilters: [iOS]
     info:
-      path: BitChord-Info.plist
+      path: Antara-Info.plist
       properties:
         # The Mac's allocator keeps freed memory back for later: 270 MB of it
         # while a song played. This has it return what is not in use. iOS
@@ -119,24 +119,24 @@ targets:
         CFBundleDisplayName: Antara
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        BitChordRevision: "$(BITCHORD_BUILD_REVISION)"
-        BitChordUpdateChannel: "$(BITCHORD_UPDATE_CHANNEL)"
+        AntaraRevision: "$(ANTARA_BUILD_REVISION)"
+        AntaraUpdateChannel: "$(ANTARA_UPDATE_CHANNEL)"
         LSApplicationCategoryType: public.app-category.music
         SUFeedURL: https://raw.githubusercontent.com/sushildas100/Antaraa/main/appcast.xml
-        SUPublicEDKey: ZoHTuKtTzesqdu6L5WyVZRkdP3v9gHJExOoM9nBEvjU=
+        SUPublicEDKey: 35ruK6jRMUlhrK2pOhUv7+zOjb/lilBKxd0ngHIwMyc=
         SUEnableAutomaticChecks: true
         SUAutomaticallyUpdate: false
         SUVerifyUpdateBeforeExtraction: true
         SURequireSignedFeed: true
         CFBundleURLTypes:
-          - CFBundleURLName: app.bitchord.BitChord
-            CFBundleURLSchemes: [bitchord]
+          - CFBundleURLName: com.sushil.antara
+            CFBundleURLSchemes: [antara]
         # Handoff of playback: the activity type the payload is carried in. The
         # system only launches this app for an activity it has been told about,
         # so the type is declared here as well as written in
         # `PlaybackHandoffPayload.activityType`.
         NSUserActivityTypes:
-          - app.bitchord.playback
+          - com.sushil.antara.playback
         NSBonjourServices:
           - _bitchord._tcp
           - _googlecast._tcp
@@ -146,13 +146,13 @@ targets:
           - audio
           # DownloadSync's twice-a-day playlist check (BGProcessingTask); the
           # matching identifier is declared just below and registered from
-          # BitChordApp's init.
+          # AntaraApp's init.
           - processing
           # AppRenewal's twice-a-day look for a new release.
           - fetch
         BGTaskSchedulerPermittedIdentifiers:
-          - app.bitchord.download-sync
-          - app.bitchord.renewal
+          - com.sushil.antara.download-sync
+          - com.sushil.antara.renewal
         # So a sideloaded copy can tell which signing app is on the device.
         LSApplicationQueriesSchemes: [esignreborn, esign, altstore, sidestore, feather]
         UISupportedInterfaceOrientations:
@@ -170,7 +170,7 @@ targets:
         NSPhotoLibraryAddUsageDescription: Antara saves the lyric share cards you choose to add to Photos.
         NSSpeechRecognitionUsageDescription: Antara uses on-device speech recognition to align fetched lyrics with the playing audio. Audio is not sent to a server for alignment.
     entitlements:
-      path: BitChord.entitlements
+      path: Antara.entitlements
       properties:
         # Dev-build note: sandbox disabled so the NSOpenPanel runs in-process
         # (remote-hosted sandboxed panels cannot be driven by automated UI
@@ -181,17 +181,17 @@ targets:
         com.apple.security.network.client: true
         com.apple.security.files.user-selected.read-write: true
         com.apple.security.application-groups:
-          - group.app.bitchord.BitChord
+          - group.com.sushil.antara
         # iCloud key-value store: syncs the per-song lyrics provider choice (O1).
         com.apple.developer.ubiquity-kvstore-identifier: $(TeamIdentifierPrefix)$(CFBundleIdentifier)
-  BitChordWidget:
+  AntaraWidget:
     type: app-extension
     supportedDestinations: [iOS, macOS]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.bitchord.BitChord.widget
+        PRODUCT_BUNDLE_IDENTIFIER: com.sushil.antara.widget
         # No App Group on the Mac: see WidgetSnapshot.folder.
-        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": BitChordWidget-Mac.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": AntaraWidget-Mac.entitlements
     sources:
       - Sources/Widget
       # The transport intents: drawn here, performed by the app.
@@ -199,17 +199,17 @@ targets:
       # What the widget shows, written by the app.
       - Sources/Shared/WidgetSnapshot.swift
     info:
-      path: BitChordWidget-Info.plist
+      path: AntaraWidget-Info.plist
       properties:
         CFBundleDisplayName: Antara Widget
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
-        BitChordRevision: "$(BITCHORD_BUILD_REVISION)"
+        AntaraRevision: "$(ANTARA_BUILD_REVISION)"
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     entitlements:
-      path: BitChordWidget.entitlements
+      path: AntaraWidget.entitlements
       properties:
         com.apple.security.app-sandbox: true
         com.apple.security.application-groups:
-          - group.app.bitchord.BitChord
+          - group.com.sushil.antara

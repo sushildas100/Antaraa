@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// The visual mix while the music video is switched on: video to video, video
 /// to cover or cover to video, over both the sleeve and the video card.

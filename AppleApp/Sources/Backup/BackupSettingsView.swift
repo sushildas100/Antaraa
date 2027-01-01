@@ -140,7 +140,7 @@ struct BackupSettingsView: View {
             } header: {
                 Text("Automatic Backup")
             } footer: {
-                Text("At most once a day, when BitChord becomes active or goes to the background. The folder can be in iCloud Drive, Google Drive, or anywhere Files can reach. Passwords are never included.")
+                Text("At most once a day, when Antara becomes active or goes to the background. The folder can be in iCloud Drive, Google Drive, or anywhere Files can reach. Passwords are never included.")
             }
 
             Section {
@@ -328,7 +328,7 @@ struct BackupSettingsView: View {
 
     private func useFolder(_ url: URL) {
         guard BackupStore.rememberFolder(url) else {
-            errorNote = String(localized: "BitChord could not keep access to that folder. Choose another one.")
+            errorNote = String(localized: "Antara could not keep access to that folder. Choose another one.")
             return pickEnded()
         }
         folderPickedForToggle = false

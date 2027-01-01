@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// One name in a credit line. Port of upstream `ArtistCredit`.
 ///

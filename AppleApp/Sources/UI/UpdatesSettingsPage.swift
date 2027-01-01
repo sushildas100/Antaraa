@@ -18,13 +18,13 @@ struct UpdatesSettingsPage: View {
             Section {
                 VStack(alignment: .leading, spacing: 2) {
                     if let newer {
-                        Text("BitChord \(newer.identity.version)").font(.headline)
+                        Text("Antara \(newer.identity.version)").font(.headline)
                         if let date = newer.publishedAt {
                             Text(date, format: .dateTime.day().month(.wide).year())
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     } else {
-                        Text("BitChord \(checker.currentIdentity.version)").font(.headline)
+                        Text("Antara \(checker.currentIdentity.version)").font(.headline)
                         Text(checker.status).font(.footnote).foregroundStyle(.secondary)
                     }
                 }

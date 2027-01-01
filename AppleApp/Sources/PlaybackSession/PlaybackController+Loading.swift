@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 import os
 #if os(iOS)
 import UIKit
@@ -99,7 +99,7 @@ extension PlaybackController {
         }
         let bgTaskBox = BackgroundTaskBox()
         let endBgTask: @Sendable () -> Void = { bgTaskBox.end() }
-        bgTaskBox.set(UIApplication.shared.beginBackgroundTask(withName: "BitChord.TrackLoad") {
+        bgTaskBox.set(UIApplication.shared.beginBackgroundTask(withName: "Antara.TrackLoad") {
             bgTaskBox.end()
         })
         #endif

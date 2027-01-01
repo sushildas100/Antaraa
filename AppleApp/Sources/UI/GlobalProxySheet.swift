@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// App-wide HTTP or SOCKS5 proxy configuration.
 ///
@@ -66,7 +66,7 @@ struct GlobalProxySheet: View {
                 Section {
                     Toggle("Use a Proxy", isOn: $enabled.animation())
                 } footer: {
-                    if !enabled { Text("Sends BitChord’s traffic through an HTTP or SOCKS5 proxy.") }
+                    if !enabled { Text("Sends Antara’s traffic through an HTTP or SOCKS5 proxy.") }
                 }
 
                 if enabled {
@@ -83,7 +83,7 @@ struct GlobalProxySheet: View {
                             #endif
                     } footer: {
                         if proxyProtocol == .https {
-                            Text("BitChord connects to an HTTPS proxy without encryption.")
+                            Text("Antara connects to an HTTPS proxy without encryption.")
                         }
                     }
                     Section {

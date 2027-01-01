@@ -15,7 +15,7 @@ struct AutomixAccelerator: Sendable {
 }
 
 private let automixModelLog = OSLog(
-    subsystem: Bundle.main.bundleIdentifier ?? "com.bitchord.app",
+    subsystem: Bundle.main.bundleIdentifier ?? "com.sushil.antara",
     category: "Automix"
 )
 
@@ -36,7 +36,7 @@ private let automixModelLog = OSLog(
 /// hash is recomputed on this device, so neither a moved tag nor a truncated
 /// transfer can put a bad graph in the analyzer.
 ///
-/// Deliberately free of `BitChordShared` and SwiftUI:
+/// Deliberately free of `AntaraShared` and SwiftUI:
 /// `scripts/check-models.sh` compiles this file alone with the real network and
 /// real hashing, and a file that can only be exercised from inside the app is a
 /// file whose download logic is only ever tested by hand. Policy that belongs to
@@ -105,7 +105,7 @@ final class AutomixModelStore {
             byteCount: 21_683_648,
             sha256: "e3a8e727849cb05228dfbe59994c6e947e4f818df5fec29d77fd57e66ccf237a",
             // The owner's release asset; the tag is the pin, not a branch.
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-rten-v1/beat_this.rten")!
+            url: URL(string: "https://github.com/sushildas100/Antaraa/releases/download/models-v1/beat_this.rten")!
         )
 
         // Core ML compilation of the same Beat This! final0 checkpoint (CPJKU,
@@ -123,7 +123,7 @@ final class AutomixModelStore {
             byteCount: 18_826_124,
             sha256: "cd00f20bd602f4d1532f0b683fe418f278affead3494f954032039d902b5b88f",
             // The owner's release asset; the tag is the pin, not a branch.
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-beat-this-final0-coreml-v2/beat_this_final0_coreml.aar")!
+            url: URL(string: "https://github.com/sushildas100/Antaraa/releases/download/models-v1/beat_this_final0_coreml.aar")!
         )
 
         /// The compiled bundle this archive yields. Kept next to the archive so
@@ -145,7 +145,7 @@ final class AutomixModelStore {
             byteCount: 23_212_224,
             sha256: "4a61caa41aa8427be876333d928c57df1c9e4105b5a67beace8d2d866e00b504",
             // The owner's release asset; the tag is the pin, not a branch.
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-rten-v1/vocals_umxhq_int8.rten")!
+            url: URL(string: "https://github.com/sushildas100/Antaraa/releases/download/models-v1/vocals_umxhq_int8.rten")!
         )
 
         // SCNet (MIT, github.com/starrytong/SCNet) as exported by
@@ -159,7 +159,7 @@ final class AutomixModelStore {
             detail: String(localized: "Splits a song into vocals, drums, bass and other."),
             byteCount: 26_844_182,
             sha256: "2b7ea1b451dc18a4c51d25ffbd4e4b3d4570bd9a1798425ba421f05b29abede5",
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-scnet-stems-v1/model_stems_scnet_q8.onnx")!
+            url: URL(string: "https://github.com/sushildas100/Antaraa/releases/download/models-v1/model_stems_scnet_q8.onnx")!
         )
 
         // Meta's Omnilingual ASR CTC 300M v2 (Apache-2.0), converted to
@@ -174,7 +174,7 @@ final class AutomixModelStore {
             detail: String(localized: "Works in most languages."),
             byteCount: 202_740_448,
             sha256: "42bfe528adfabb0917154352f3c0a23fb7e0dbc2cd2c4194f283f926b29daa38",
-            url: URL(string: "https://github.com/bagumamartin/BitChord/releases/download/model-lyric-timing-v2/lyric_timing_q4_0.gguf")!
+            url: URL(string: "https://github.com/sushildas100/Antaraa/releases/download/models-v1/lyric_timing_q4_0.gguf")!
         )
         static let lyricsCompiledName = "LyricTiming.mlmodelc"
     }
@@ -297,7 +297,7 @@ final class AutomixModelStore {
     static var defaultDirectory: URL {
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return root.appendingPathComponent("BitChord/Models", isDirectory: true)
+        return root.appendingPathComponent("Antara/Models", isDirectory: true)
     }
 
     /// One session per transfer, because a `URLSessionDataTask` takes its delegate
@@ -1317,7 +1317,7 @@ final class AutomixModelStore {
     /// invalidate the compiled model, and the verified bytes are the repair.
     nonisolated static func compileCoreMLArchive(from archive: URL, to destination: URL) -> Bool {
         let work = FileManager.default.temporaryDirectory
-            .appendingPathComponent("bitchord-coreml-\(UUID().uuidString)", isDirectory: true)
+            .appendingPathComponent("antara-coreml-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: work) }
         do {
             try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
