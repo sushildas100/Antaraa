@@ -1,7 +1,7 @@
 import Foundation
 
-/// The apps people sign BitChord with, and the links each one answers to.
-/// The raw value is what `bitchord.signer` has always stored.
+/// The apps people sign Antara with, and the links each one answers to.
+/// The raw value is what `antara.signer` has always stored.
 enum SignerApp: String, CaseIterable, Identifiable {
     case esignReborn = "ESign Reborn"
     case esign = "ESign"
@@ -10,7 +10,7 @@ enum SignerApp: String, CaseIterable, Identifiable {
     case feather = "Feather"
     case other = "Other"
 
-    static let key = "bitchord.signer"
+    static let key = "antara.signer"
 
     var id: String { rawValue }
 

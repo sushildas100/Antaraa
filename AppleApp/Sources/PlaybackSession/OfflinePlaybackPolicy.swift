@@ -1,4 +1,4 @@
-import BitChordShared
+import AntaraShared
 
 /// Device-only playback preference. Download network policy remains separate.
 enum OfflinePlaybackPolicy {

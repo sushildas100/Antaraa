@@ -1,4 +1,4 @@
-# Builds and publishes one BitChord nightly: the same unsigned IPA and ad-hoc
+# Builds and publishes one Antara nightly: the same unsigned IPA and ad-hoc
 # signed Mac DMGs as a stable release, but stamped for the Nightly channel,
 # published as a GitHub prerelease and offered only through the nightly
 # appcast. A prerelease never answers the repository's "latest", so stable
@@ -117,7 +117,7 @@ jobs:
       - name: Keep the files as a workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BitChord-nightly-${{ env.VERSION }}
+          name: Antara-nightly-${{ env.VERSION }}
           path: build/release/
           retention-days: 14
 
@@ -131,9 +131,9 @@ jobs:
             --prerelease \
             --title "Antara $VERSION (Nightly)" \
             --notes-file "$RUNNER_TEMP/release-body.md" \
-            BitChord-$VERSION-build*-ios-unsigned.ipa \
-            BitChord-$VERSION-build*-mac-arm64.dmg \
-            BitChord-$VERSION-build*-mac-intel.dmg \
+            Antara-$VERSION-build*-ios-unsigned.ipa \
+            Antara-$VERSION-build*-mac-arm64.dmg \
+            Antara-$VERSION-build*-mac-intel.dmg \
             release.json SHA256.txt INSTALL.md
 
       - name: Sign the nightly appcast and commit it to main
@@ -143,7 +143,7 @@ jobs:
         run: |
           spm="$RUNNER_TEMP/spm"
           (cd AppleApp && xcodegen generate --spec project.yml)
-          xcodebuild -resolvePackageDependencies -project AppleApp/BitChord.xcodeproj -clonedSourcePackagesDirPath "$spm" >/dev/null
+          xcodebuild -resolvePackageDependencies -project AppleApp/Antara.xcodeproj -clonedSourcePackagesDirPath "$spm" >/dev/null
           export SPARKLE_GENERATE_APPCAST="$(find "$spm" -path '*/artifacts/sparkle/Sparkle/bin/generate_appcast' -type f -print -quit)"
           key="$RUNNER_TEMP/sparkle-ed-key"
           ( umask 077; printf '%s' "$SPARKLE_ED_PRIVATE_KEY" > "$key" )
@@ -154,8 +154,8 @@ jobs:
           # Sign while the tree is still the tagged checkout: the signing
           # script travels with the tag, and main may not have this branch's
           # version of it yet.
-          scripts/generate-mac-appcast.sh "$TAG" build/release/BitChord-$VERSION-build*-mac-arm64.dmg "$RUNNER_TEMP/nightly-notes.md" appcast-nightly.xml
-          scripts/generate-mac-appcast.sh "$TAG" build/release/BitChord-$VERSION-build*-mac-intel.dmg "$RUNNER_TEMP/nightly-notes.md" appcast-nightly-intel.xml
+          scripts/generate-mac-appcast.sh "$TAG" build/release/Antara-$VERSION-build*-mac-arm64.dmg "$RUNNER_TEMP/nightly-notes.md" appcast-nightly.xml
+          scripts/generate-mac-appcast.sh "$TAG" build/release/Antara-$VERSION-build*-mac-intel.dmg "$RUNNER_TEMP/nightly-notes.md" appcast-nightly-intel.xml
           cp appcast-nightly.xml appcast-nightly-intel.xml "$RUNNER_TEMP/"
           rm -f "$key"
           # The signed copy is safe in RUNNER_TEMP; restore the working tree

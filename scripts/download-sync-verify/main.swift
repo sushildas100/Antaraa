@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 // UI-independent collaborators, stubbed the way scripts/downloads-verify does,
 // so the production DownloadStore.swift, DownloadSync.swift and
@@ -132,7 +132,7 @@ final class FixtureBackend: DownloadBackend, @unchecked Sendable {
 
         func makeStore(_ name: String) throws -> (DownloadStore, URL) {
             let root = FileManager.default.temporaryDirectory
-                .appendingPathComponent("bitchord-sync-test-\(name)-\(UUID())")
+                .appendingPathComponent("antara-sync-test-\(name)-\(UUID())")
             try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
             return (DownloadStore(directory: root, startWorker: true, backend: FixtureBackend()), root)
         }

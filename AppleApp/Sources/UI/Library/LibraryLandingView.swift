@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 
 /// The iPhone's unified Library landing page:

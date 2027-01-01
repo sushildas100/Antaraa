@@ -13,28 +13,28 @@ dmg="$1"; report="${2:-build/intel-launch}"
 mkdir -p "$report"
 work="$(mktemp -d)"
 cleanup() {
-  pkill -f "$work/BitChord.app/Contents/MacOS/BitChord" 2>/dev/null || true
+  pkill -f "$work/Antara.app/Contents/MacOS/Antara" 2>/dev/null || true
   hdiutil detach "$work/mount" -quiet 2>/dev/null || true
   rm -rf "$work"
 }
 trap cleanup EXIT
 mkdir "$work/mount"
 hdiutil attach "$dmg" -readonly -nobrowse -mountpoint "$work/mount" >/dev/null
-ditto "$work/mount/BitChord.app" "$work/BitChord.app"
-xattr -dr com.apple.quarantine "$work/BitChord.app" 2>/dev/null || true
-codesign --verify --deep --strict "$work/BitChord.app"
+ditto "$work/mount/Antara.app" "$work/Antara.app"
+xattr -dr com.apple.quarantine "$work/Antara.app" 2>/dev/null || true
+codesign --verify --deep --strict "$work/Antara.app"
 
 touch "$work/started"
-open -n --stdout "$PWD/$report/stdout.txt" --stderr "$PWD/$report/stderr.txt" "$work/BitChord.app"
+open -n --stdout "$PWD/$report/stdout.txt" --stderr "$PWD/$report/stderr.txt" "$work/Antara.app"
 for second in $(seq 1 45); do
   sleep 1
-  if pgrep -f "$work/BitChord.app/Contents/MacOS/BitChord" >/dev/null; then seen=1
+  if pgrep -f "$work/Antara.app/Contents/MacOS/Antara" >/dev/null; then seen=1
   elif [[ -n "${seen:-}" || "$second" -gt 20 ]]; then
     sleep 10 # the crash report is written after the process has gone
-    find ~/Library/Logs/DiagnosticReports -name 'BitChord*' -newer "$work/started" -exec cp {} "$report/" \; 2>/dev/null || true
+    find ~/Library/Logs/DiagnosticReports -name 'Antara*' -newer "$work/started" -exec cp {} "$report/" \; 2>/dev/null || true
     tail -20 "$report/stderr.txt" >&2 || true
-    fail "BitChord was not running after $second s; see $report"
+    fail "Antara was not running after $second s; see $report"
   fi
 done
 screencapture -x "$report/screen.png" 2>/dev/null || true
-echo "PASS BitChord stayed open for 45 s on macOS $(sw_vers -productVersion), $(sysctl -n machdep.cpu.brand_string)"
+echo "PASS Antara stayed open for 45 s on macOS $(sw_vers -productVersion), $(sysctl -n machdep.cpu.brand_string)"

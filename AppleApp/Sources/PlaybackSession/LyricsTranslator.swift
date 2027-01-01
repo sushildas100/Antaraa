@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Translation and romanisation of the lyric on screen.
 ///

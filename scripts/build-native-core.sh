@@ -26,8 +26,8 @@ export IPHONESIMULATOR_DEPLOYMENT_TARGET=18.0
 # slice (it is ~1/3 of the build time and disk).
 read -r -a TARGETS <<< "${NATIVE_TARGETS:-aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim}"
 FRAMEWORKS="$ROOT/AppleApp/Frameworks"
-# BITCHORD_MAC_INTEL=1 builds the Intel Mac framework instead, into its own folder.
-if [ "${BITCHORD_MAC_INTEL:-0}" = 1 ]; then
+# ANTARA_MAC_INTEL=1 builds the Intel Mac framework instead, into its own folder.
+if [ "${ANTARA_MAC_INTEL:-0}" = 1 ]; then
   TARGETS=(x86_64-apple-darwin)
   FRAMEWORKS="$ROOT/AppleApp/Frameworks-intel"
 fi
@@ -104,7 +104,7 @@ for t in "${TARGETS[@]}"; do
   /usr/libexec/PlistBuddy \
     -c "Add :CFBundleDevelopmentRegion string en" \
     -c "Add :CFBundleExecutable string NativeCoreFFI" \
-    -c "Add :CFBundleIdentifier string app.bitchord.BitChord.native-core-ffi" \
+    -c "Add :CFBundleIdentifier string com.sushil.antara.native-core-ffi" \
     -c "Add :CFBundleInfoDictionaryVersion string 6.0" \
     -c "Add :CFBundleName string NativeCoreFFI" \
     -c "Add :CFBundlePackageType string FMWK" \

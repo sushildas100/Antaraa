@@ -8,9 +8,9 @@
 
 #if defined(__APPLE__) && defined(GGML_USE_METAL)
 #    include "ggml-metal.h"
-#    define BITCHORD_HAS_METAL 1
+#    define ANTARA_HAS_METAL 1
 #else
-#    define BITCHORD_HAS_METAL 0
+#    define ANTARA_HAS_METAL 0
 #endif
 
 #include <algorithm>
@@ -25,7 +25,7 @@
 #include <unistd.h>
 #include <vector>
 
-struct bitchord_lyrics_model {
+struct antara_lyrics_model {
     void *                mapped    = nullptr;
     size_t                fsize     = 0;
     gguf_context *        gguf_ctx  = nullptr;
@@ -47,7 +47,7 @@ static ggml_tensor * layer_norm(ggml_context * ctx, ggml_tensor * x, ggml_tensor
     return ggml_add(ctx, ggml_mul(ctx, n, w), b);
 }
 
-int bitchord_lyrics_output_frames(int n_samples) {
+int antara_lyrics_output_frames(int n_samples) {
     static const int kernels[7] = { 10, 3, 3, 3, 3, 2, 2 };
     static const int strides[7] = { 5, 2, 2, 2, 2, 2, 2 };
     int len = n_samples;
@@ -60,7 +60,7 @@ int bitchord_lyrics_output_frames(int n_samples) {
     return len;
 }
 
-bitchord_lyrics_model_t * bitchord_lyrics_load(const char * path, bool use_gpu, int n_threads) {
+antara_lyrics_model_t * antara_lyrics_load(const char * path, bool use_gpu, int n_threads) {
     if (!path || path[0] == '\0') {
         return nullptr;
     }
@@ -102,7 +102,7 @@ bitchord_lyrics_model_t * bitchord_lyrics_load(const char * path, bool use_gpu, 
         return nullptr;
     }
 
-    auto * m = new bitchord_lyrics_model();
+    auto * m = new antara_lyrics_model();
     m->mapped    = mapped;
     m->fsize     = fsize;
     m->gguf_ctx  = gguf_ctx;
@@ -129,7 +129,7 @@ bitchord_lyrics_model_t * bitchord_lyrics_load(const char * path, bool use_gpu, 
     }
 
     ggml_backend_dev_t dev = nullptr;
-#if BITCHORD_HAS_METAL
+#if ANTARA_HAS_METAL
     if (use_gpu) {
         ggml_backend_reg_t reg = ggml_backend_metal_reg();
         if (reg && ggml_backend_reg_dev_count(reg) > 0) {
@@ -150,7 +150,7 @@ bitchord_lyrics_model_t * bitchord_lyrics_load(const char * path, bool use_gpu, 
 
     m->cpu = ggml_backend_cpu_init();
     if (!m->cpu) {
-        bitchord_lyrics_free(m);
+        antara_lyrics_free(m);
         return nullptr;
     }
     ggml_backend_cpu_set_n_threads(m->cpu, m->n_threads);
@@ -168,7 +168,7 @@ bitchord_lyrics_model_t * bitchord_lyrics_load(const char * path, bool use_gpu, 
     // Wrap the page-aligned mmap region directly (zero-copy on CPU & Metal UMA).
     m->wbuf = ggml_backend_dev_buffer_from_host_ptr(dev, mapped, fsize, max_tensor);
     if (!m->wbuf) {
-        bitchord_lyrics_free(m);
+        antara_lyrics_free(m);
         return nullptr;
     }
     ggml_backend_buffer_set_usage(m->wbuf, GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
@@ -176,17 +176,17 @@ bitchord_lyrics_model_t * bitchord_lyrics_load(const char * path, bool use_gpu, 
     for (ggml_tensor * t = ggml_get_first_tensor(ctx_meta); t; t = ggml_get_next_tensor(ctx_meta, t)) {
         const int64_t idx = gguf_find_tensor(gguf_ctx, t->name);
         if (idx < 0) {
-            bitchord_lyrics_free(m);
+            antara_lyrics_free(m);
             return nullptr;
         }
         const size_t toff = gguf_get_tensor_offset(gguf_ctx, idx);
         if (data_off + toff + ggml_nbytes(t) > fsize) {
-            bitchord_lyrics_free(m);
+            antara_lyrics_free(m);
             return nullptr;
         }
         void * addr = static_cast<char *>(mapped) + data_off + toff;
         if (ggml_backend_tensor_alloc(m->wbuf, t, addr) != GGML_STATUS_SUCCESS) {
-            bitchord_lyrics_free(m);
+            antara_lyrics_free(m);
             return nullptr;
         }
     }
@@ -194,7 +194,7 @@ bitchord_lyrics_model_t * bitchord_lyrics_load(const char * path, bool use_gpu, 
     return m;
 }
 
-void bitchord_lyrics_free(bitchord_lyrics_model_t * m) {
+void antara_lyrics_free(antara_lyrics_model_t * m) {
     if (!m) return;
     if (m->wbuf) {
         ggml_backend_buffer_free(m->wbuf);
@@ -220,12 +220,12 @@ void bitchord_lyrics_free(bitchord_lyrics_model_t * m) {
     delete m;
 }
 
-const char * bitchord_lyrics_letters_json(const bitchord_lyrics_model_t * m) {
+const char * antara_lyrics_letters_json(const antara_lyrics_model_t * m) {
     if (!m || m->letters_json.empty()) return nullptr;
     return m->letters_json.c_str();
 }
 
-int bitchord_lyrics_infer(bitchord_lyrics_model_t * m,
+int antara_lyrics_infer(antara_lyrics_model_t * m,
                           const float *             audio,
                           int                       n_samples,
                           const int32_t *           active_ids,
@@ -234,7 +234,7 @@ int bitchord_lyrics_infer(bitchord_lyrics_model_t * m,
     if (!m || !audio || n_samples < 400 || !active_ids || n_active <= 0 || !out_logits) {
         return -1;
     }
-    const int T = bitchord_lyrics_output_frames(n_samples);
+    const int T = antara_lyrics_output_frames(n_samples);
     if (T <= 0) {
         return -1;
     }

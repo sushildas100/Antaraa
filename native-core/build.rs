@@ -156,7 +156,7 @@ fn main() {
     if use_metal {
         lcc.define("GGML_USE_METAL", None);
     }
-    lcc.compile("bitchord_lyrics_ggml");
+    lcc.compile("antara_lyrics_ggml");
     if use_metal {
         for framework in ["Metal", "MetalKit", "Foundation"] {
             println!("cargo:rustc-link-lib=framework={framework}");
@@ -166,7 +166,7 @@ fn main() {
         cc::Build::new()
             .file("src/decode/apple_aac.c")
             .flag("-fvisibility=hidden")
-            .compile("bitchord_apple_aac");
+            .compile("antara_apple_aac");
         println!("cargo:rustc-link-lib=framework=AudioToolbox");
         println!("cargo:rustc-link-lib=framework=Accelerate");
     }
@@ -176,7 +176,7 @@ fn main() {
             .file("src/apple_spatial_output.m")
             .flag("-fobjc-arc")
             .flag("-fvisibility=hidden")
-            .compile("bitchord_apple_spatial_output");
+            .compile("antara_apple_spatial_output");
         for framework in ["AVFoundation", "CoreMedia", "Foundation"] {
             println!("cargo:rustc-link-lib=framework={framework}");
         }
@@ -215,7 +215,7 @@ fn main() {
     let digest_bytes = hash.finalize();
     let digest: String = digest_bytes.iter().map(|b| format!("{b:02x}")).collect();
     println!(
-        "cargo:rustc-env=BITCHORD_CORE_REVISION={revision}+{}",
+        "cargo:rustc-env=ANTARA_CORE_REVISION={revision}+{}",
         &digest[..12]
     );
 }

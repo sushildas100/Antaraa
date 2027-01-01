@@ -27,7 +27,7 @@ private func check(_ label: String, _ ok: Bool, _ detail: String = "") {
     }
 }
 
-private let service = "test.bitchord.live.\(UUID().uuidString)"
+private let service = "test.antara.live.\(UUID().uuidString)"
 private let reserved = KeychainCredentialStore.reservedBundleAccount
 
 private func add(_ account: String, _ value: String) -> OSStatus {

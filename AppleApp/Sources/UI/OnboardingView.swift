@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// The welcome: a wall of the covers being played now, and two short pages over
 /// it — what to call the listener, then the account. Shown once; both pages can

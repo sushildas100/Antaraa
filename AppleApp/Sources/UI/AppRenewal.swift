@@ -41,13 +41,13 @@ import UserNotifications
     }
 
     private enum Keys {
-        static let reminders = "bitchord.renewalReminders"
-        static let updates = "bitchord.updateNotices"
-        static let offered = "bitchord.renewalOffered"
-        static let confirmed = "bitchord.renewalConfirmedAt"
-        static let askedOn = "bitchord.renewalAskedOn"
-        static let awaitingReturn = "bitchord.renewalAwaitingReturn"
-        static let noticedUpdate = "bitchord.updateNoticed"
+        static let reminders = "antara.renewalReminders"
+        static let updates = "antara.updateNotices"
+        static let offered = "antara.renewalOffered"
+        static let confirmed = "antara.renewalConfirmedAt"
+        static let askedOn = "antara.renewalAskedOn"
+        static let awaitingReturn = "antara.renewalAwaitingReturn"
+        static let noticedUpdate = "antara.updateNoticed"
     }
 
     // MARK: - Reading the signature
@@ -119,10 +119,10 @@ import UserNotifications
 
     // MARK: - Notifications
 
-    private static let reminderIDs = (0..<3).map { "bitchord.renewal.\($0)" }
-    private static let updateID = "bitchord.update"
-    private static let category = "bitchord.renewal"
-    private static let categoryInPlace = "bitchord.renewal.inplace"
+    private static let reminderIDs = (0..<3).map { "antara.renewal.\($0)" }
+    private static let updateID = "antara.update"
+    private static let category = "antara.renewal"
+    private static let categoryInPlace = "antara.renewal.inplace"
     static let renewAction = "renew"
     static let renewedAction = "renewed"
 
@@ -171,7 +171,7 @@ import UserNotifications
 
     // MARK: - Background check
 
-    static let backgroundTaskIdentifier = "app.bitchord.renewal"
+    static let backgroundTaskIdentifier = "com.sushil.antara.renewal"
 
     /// From the app's init, like `DownloadSync`: a handler registered after
     /// launch never receives its task.

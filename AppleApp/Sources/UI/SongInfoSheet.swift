@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// One row of a song's credits: the role ("Written by") and the names it
 /// credits. Port of upstream `SongCredit`.

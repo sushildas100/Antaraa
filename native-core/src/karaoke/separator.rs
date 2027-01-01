@@ -341,7 +341,7 @@ mod model_tests {
 
     fn model_path() -> Option<String> {
         let candidates = [
-            std::env::var("BITCHORD_STEMS_MODEL").ok(),
+            std::env::var("ANTARA_STEMS_MODEL").ok(),
             Some(concat!(
                 env!("CARGO_MANIFEST_DIR"),
                 "/fixtures/models/model_stems_scnet_q8.onnx"
@@ -354,15 +354,15 @@ mod model_tests {
     }
 
     /// The vocal model on part of a song, sung or not:
-    /// `BITCHORD_VOCAL_MODEL=… BITCHORD_SONG=file BITCHORD_AT=seconds`.
+    /// `ANTARA_VOCAL_MODEL=… ANTARA_SONG=file ANTARA_AT=seconds`.
     #[test]
     #[ignore]
     fn vocal_model_finds_the_voice() {
-        let model = std::env::var("BITCHORD_VOCAL_MODEL").expect("BITCHORD_VOCAL_MODEL");
-        let song = std::env::var("BITCHORD_SONG").expect("BITCHORD_SONG");
+        let model = std::env::var("ANTARA_VOCAL_MODEL").expect("ANTARA_VOCAL_MODEL");
+        let song = std::env::var("ANTARA_SONG").expect("ANTARA_SONG");
         let mut separator = StemSeparator::load(&model).expect("vocal model loads");
         assert!(separator.vocals_only);
-        for at in std::env::var("BITCHORD_AT").unwrap_or("0".into()).split(',') {
+        for at in std::env::var("ANTARA_AT").unwrap_or("0".into()).split(',') {
             let kind = crate::decode::SourceKind::parse(&song);
             let mut decoder = crate::decode::SymphoniaDecoder::open_available(&kind, &Default::default()).unwrap();
             decoder.seek_seconds(at.parse().unwrap()).unwrap();
@@ -396,7 +396,7 @@ mod model_tests {
     #[ignore]
     fn real_model_separates_a_synthetic_mix() {
         let Some(path) = model_path() else {
-            eprintln!("skip: no stems model found (set BITCHORD_STEMS_MODEL)");
+            eprintln!("skip: no stems model found (set ANTARA_STEMS_MODEL)");
             return;
         };
         let mut separator = StemSeparator::load(&path).expect("stems model loads");

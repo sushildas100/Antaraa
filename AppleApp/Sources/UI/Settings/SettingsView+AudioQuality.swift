@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 // Audio: what is streamed, how it sounds, and how it leaves the device.
 extension SettingsView {

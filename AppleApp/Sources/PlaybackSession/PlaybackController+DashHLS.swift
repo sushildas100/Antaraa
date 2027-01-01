@@ -1,6 +1,6 @@
 import Foundation
 import AVFoundation
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import UIKit
 #else

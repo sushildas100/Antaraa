@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Songs to round out a playlist YouTube offered nothing for — the listener's
 /// own playlists whose page carried no suggestion shelf. Port of upstream

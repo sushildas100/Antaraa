@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 // The search paths, against YouTube Music.
 //

@@ -1,5 +1,5 @@
 """Converts Meta's Omnilingual ASR CTC 300M v2 safetensors checkpoint to a
-zero-copy mmap-compatible GGUF for BitChord's ggml wav2vec2 lyrics aligner.
+zero-copy mmap-compatible GGUF for Antara's ggml wav2vec2 lyrics aligner.
 
 Usage:
     uv run --python 3.12 --with safetensors --with numpy --with gguf \

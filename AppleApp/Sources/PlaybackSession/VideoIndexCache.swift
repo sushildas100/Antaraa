@@ -1,6 +1,6 @@
 import Foundation
 import CryptoKit
-import BitChordShared
+import AntaraShared
 
 /// A small cache of MP4 segment indexes, not video frames or entire movies.
 /// Shares startup probes between next-track preparation and the resource loader.

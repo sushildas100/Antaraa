@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# BitChord Connect's crypto and wire format, proven against the shared vector.
+# Antara Connect's crypto and wire format, proven against the shared vector.
 #
 # A build proves the Swift compiles; it does not prove a phone on the other end
 # of the network can pair with it. The pairing code, the session keys and every
@@ -17,7 +17,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ROOT="$PWD"
 HERE="$(cd "$(dirname "$0")" && pwd)"
-CHECK_DIR="${TMPDIR:-/tmp}/bitchord-connect-check"
+CHECK_DIR="${TMPDIR:-/tmp}/antara-connect-check"
 
 rm -rf "$CHECK_DIR"
 mkdir -p "$CHECK_DIR"
@@ -39,7 +39,7 @@ status=0
 # so the durable declaration lives in project.yml's info.properties; the
 # generated plist on disk is checked as well when it exists.
 PROJECT="$ROOT/AppleApp/project.yml"
-PLIST="$ROOT/AppleApp/BitChord-Info.plist"
+PLIST="$ROOT/AppleApp/Antara-Info.plist"
 
 declared() {
   grep -q -- "$1" "$PROJECT" 2>/dev/null && return 0
@@ -50,14 +50,14 @@ declared() {
 if declared "_bitchord._tcp" && declared "NSBonjourServices"; then
   echo "  ok   the Bonjour service type is declared for the build"
 else
-  echo "  FAIL the Bonjour service type is not declared in project.yml or BitChord-Info.plist"
+  echo "  FAIL the Bonjour service type is not declared in project.yml or Antara-Info.plist"
   status=1
 fi
 
 if declared "NSLocalNetworkUsageDescription"; then
   echo "  ok   the local network usage description is declared"
 else
-  echo "  FAIL NSLocalNetworkUsageDescription is missing from project.yml and BitChord-Info.plist"
+  echo "  FAIL NSLocalNetworkUsageDescription is missing from project.yml and Antara-Info.plist"
   status=1
 fi
 

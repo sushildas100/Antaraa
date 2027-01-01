@@ -4,7 +4,7 @@
 protocol RemoteSpeaker: AnyObject {
     var speakerName: String { get }
     /// Whether what it plays is reported from here: to history, scrobblers and
-    /// Replay. Another BitChord reports its own.
+    /// Replay. Another Antara reports its own.
     var reportsHere: Bool { get }
     /// Where it is in the track, in seconds.
     var position: Double? { get }

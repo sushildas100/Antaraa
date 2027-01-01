@@ -2,7 +2,7 @@ import AVFoundation
 import AVKit
 import Observation
 import QuartzCore
-import BitChordShared
+import AntaraShared
 #if canImport(UIKit)
 import UIKit
 #elseif canImport(AppKit)
@@ -682,7 +682,7 @@ final class VideoPlayback: NSObject {
         if let window = NSApp.windows.first(where: { $0.identifier?.rawValue.contains(MacMainWindow.sceneID) == true }) {
             if window.isMiniaturized { window.deminiaturize(nil) }
             window.makeKeyAndOrderFront(nil)
-        } else if let link = URL(string: "bitchord://open-player") {
+        } else if let link = URL(string: "antara://open-player") {
             NSWorkspace.shared.open(link)
         }
         #endif

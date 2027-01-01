@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// The signed-in Spotify account's library: Liked Songs first, then every
 /// playlist, read through the web player's own GraphQL endpoint.

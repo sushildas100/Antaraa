@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Times a lyric's words against the song that is playing, whatever language
 /// it is in.

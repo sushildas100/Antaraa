@@ -16,10 +16,10 @@ AppleApp/Frameworks/
 AppleApp/Frameworks-intel/
 AppleApp/Frameworks-parked/
 AppleApp/Generated/
-AppleApp/BitChord-Info.plist
-AppleApp/BitChordWidget-Info.plist
+AppleApp/Antara-Info.plist
+AppleApp/AntaraWidget-Info.plist
 AppleApp/*.entitlements
-!AppleApp/BitChordWidget-Mac.entitlements
+!AppleApp/AntaraWidget-Mac.entitlements
 xcuserdata/
 DerivedData/
 

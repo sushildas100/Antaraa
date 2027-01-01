@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 import os
 #if os(iOS)
 import UIKit
@@ -238,7 +238,7 @@ private final class BestPartDiskCache: @unchecked Sendable {
         return entry
     }
 
-    private let writeQueue = DispatchQueue(label: "app.bitchord.BitChord.bestpart-persist", qos: .utility)
+    private let writeQueue = DispatchQueue(label: "com.sushil.antara.bestpart-persist", qos: .utility)
 
     func put(for videoId: String, result: BestPartResultDTO?) {
         lock.lock()

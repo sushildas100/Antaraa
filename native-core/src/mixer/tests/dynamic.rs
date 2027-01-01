@@ -61,7 +61,7 @@ fn dynamic_compressor_reduces_hot_mix_peak() {
     // Render a hot sine through a Dynamic voice's mix_into and verify the
     // compressor reduces the peak before the sum.
     let path = std::env::temp_dir().join(format!(
-        "bitchord-dynamic-hot-{}.wav",
+        "antara-dynamic-hot-{}.wav",
         std::process::id()
     ));
     // +6 dBFS sine (amplitude 2.0 in float, stored as 16-bit at 0.5 amplitude
@@ -93,7 +93,7 @@ fn dynamic_output_never_exceeds_limiter_ceiling() {
     // A hot source boosted by Dynamic and compressed per-deck, then passed
     // through the protector: the final output must stay under the ceiling.
     let path = std::env::temp_dir().join(format!(
-        "bitchord-dynamic-ceiling-{}.wav",
+        "antara-dynamic-ceiling-{}.wav",
         std::process::id()
     ));
     level_wav(&path, 2.0, 440.0, 0.9); // hot source
@@ -128,7 +128,7 @@ fn dynamic_compressor_bypassed_when_not_dynamic() {
     // The same hot signal through a non-Dynamic voice must be bit-identical
     // to the input (compressor early-returns).
     let path = std::env::temp_dir().join(format!(
-        "bitchord-dynamic-bypass-{}.wav",
+        "antara-dynamic-bypass-{}.wav",
         std::process::id()
     ));
     level_wav(&path, 1.0, 440.0, 0.5);
@@ -213,7 +213,7 @@ fn dynamic_is_louder_than_transparent_on_a_normal_master() {
     // Peaks at −6 dBFS sit inside the knee, so the compressor is working and
     // the makeup gain has to more than repay it.
     let path = std::env::temp_dir().join(format!(
-        "bitchord-dynamic-makeup-{}.wav",
+        "antara-dynamic-makeup-{}.wav",
         std::process::id()
     ));
     level_wav(&path, 2.0, 440.0, 0.5);

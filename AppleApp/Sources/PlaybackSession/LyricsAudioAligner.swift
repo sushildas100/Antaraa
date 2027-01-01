@@ -2,7 +2,7 @@ import AVFoundation
 import Foundation
 import NaturalLanguage
 import Speech
-import BitChordShared
+import AntaraShared
 
 /// Incremental, on-device alignment of fetched lyric text against the playing
 /// source. Decoding and speech recognition run away from the render/UI threads;

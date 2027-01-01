@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// App-wide HTTP or SOCKS5 proxy configuration.
 ///

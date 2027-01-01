@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Shared Find Your Mood playback: the one path a Home shelf tile, the Show
 /// All grid and the Top Picks "Mood for You" card all take to start a station,

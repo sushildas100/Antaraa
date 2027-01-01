@@ -27,7 +27,7 @@ import Foundation
         policy.select("two", resetAttempts: true) // Explicit replay owns a new budget.
         precondition(policy.claimRetry(position: 2.5, duration: 200))
         let markerBase = FileManager.default.temporaryDirectory
-            .appendingPathComponent("bitchord-recovery-\(UUID().uuidString)").path
+            .appendingPathComponent("antara-recovery-\(UUID().uuidString)").path
         precondition(!PlaybackRecoveryPolicy.renditionChanged(source: markerBase))
         FileManager.default.createFile(atPath: markerBase + ".rendition-changed", contents: Data())
         precondition(PlaybackRecoveryPolicy.renditionChanged(source: markerBase))

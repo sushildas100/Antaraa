@@ -59,7 +59,7 @@ final class DashHLSServer: NSObject, AVAssetResourceLoaderDelegate {
     }
 
     private var served: ServedPlaylist?
-    private let queue = DispatchQueue(label: "app.bitchord.dash-hls", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "com.sushil.antara.dash-hls", qos: .userInitiated)
 
     private override init() {
         super.init()

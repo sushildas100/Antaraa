@@ -998,7 +998,7 @@ fn cmd_bench(args: &[String]) -> Result<(), String> {
     // Generated signals are rendered through the mixer from real files, so
     // write them to a temp directory first (float WAV, decoded back by the
     // production decoder — the same path a local file takes in the app).
-    let temp = std::env::temp_dir().join(format!("bitchord-audio-bench-{}", std::process::id()));
+    let temp = std::env::temp_dir().join(format!("antara-audio-bench-{}", std::process::id()));
     std::fs::create_dir_all(&temp).map_err(|e| e.to_string())?;
     let signals: Vec<(&str, Vec<f32>)> = vec![
         ("sweep", gen_sweep(rate, seconds)),
@@ -1275,7 +1275,7 @@ fn cmd_soak(args: &[String]) -> Result<(), String> {
     // Skips the pacing, to check the harness itself.
     let fast = parsed.option("--fast").is_some();
 
-    let temp = std::env::temp_dir().join(format!("bitchord-audio-soak-{}", std::process::id()));
+    let temp = std::env::temp_dir().join(format!("antara-audio-soak-{}", std::process::id()));
     std::fs::create_dir_all(&temp).map_err(|e| e.to_string())?;
     let mut tracks: Vec<(String, f64, Option<f64>)> = Vec::new();
     if parsed.positionals.len() > 2 {

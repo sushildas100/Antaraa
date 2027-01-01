@@ -2,7 +2,7 @@
 import IOKit.pwr_mgt
 #endif
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 import AVKit
 import CoreImage

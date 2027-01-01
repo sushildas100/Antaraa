@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Things done to the queue as a whole, or to the songs picked from it. The
 /// pill and the Mac panel's menu both call these, so neither can drift.

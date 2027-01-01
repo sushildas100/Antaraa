@@ -917,7 +917,7 @@ struct RecapShareCard: View {
                             .foregroundStyle(.white.opacity(0.85))
                     }
                     Spacer(minLength: 0)
-                    Text("BITCHORD")
+                    Text("ANTARA")
                         .font(.system(size: 28 * k, weight: .bold))
                         .foregroundStyle(.white.opacity(0.5))
                 }

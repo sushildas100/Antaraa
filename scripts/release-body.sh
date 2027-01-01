@@ -14,7 +14,7 @@ version="${tag#nightly-}"; version="${version#v}"
 base="https://github.com/${GITHUB_REPOSITORY:-sushildas100/Antaraa}/releases/download/$tag"
 
 link() {
-  local files=("$folder"/BitChord-"$version"-build*-"$1")
+  local files=("$folder"/Antara-"$version"-build*-"$1")
   [[ ${#files[@]} -eq 1 && -f "${files[0]}" ]] || fail "expected exactly one $1 for $version in $folder"
   local name; name="$(basename "${files[0]}")"
   printf '[%s](%s/%s)' "$name" "$base" "$name"

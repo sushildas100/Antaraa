@@ -1,6 +1,6 @@
 import Foundation
 import Network
-import BitChordShared
+import AntaraShared
 
 /// A URLSession transport that routes each request through the proxy the
 /// shared `ProxyRouter` decides for its host.

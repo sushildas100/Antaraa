@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 enum VideoAudioDownloader {
     typealias Fetch = @Sendable (URLRequest) async throws -> (Data, URLResponse)

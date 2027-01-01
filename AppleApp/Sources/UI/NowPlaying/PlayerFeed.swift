@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// The cards under the player: the artist, who made the song, what plays next,
 /// the artist's videos and places to go from here.

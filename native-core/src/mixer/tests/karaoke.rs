@@ -42,7 +42,7 @@ fn write_signal_wav(path: &std::path::Path, frames: usize) {
 
 fn fixture(tag: &str, frames: usize) -> std::path::PathBuf {
     let dir = std::env::temp_dir().join(format!(
-        "bitchord-karaoke-test-{}-{}-{}",
+        "antara-karaoke-test-{}-{}-{}",
         std::process::id(),
         tag,
         frames
@@ -326,7 +326,7 @@ fn write_mono_wav(path: &std::path::Path, frames: usize) {
 
 #[test]
 fn mono_is_left_untouched() {
-    let dir = std::env::temp_dir().join(format!("bitchord-karaoke-test-{}-mono", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("antara-karaoke-test-{}-mono", std::process::id()));
     std::fs::create_dir_all(&dir).unwrap();
     let path = dir.join("mono.wav");
     write_mono_wav(&path, RATE as usize * 2);

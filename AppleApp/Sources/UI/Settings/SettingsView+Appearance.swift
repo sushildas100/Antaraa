@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 // How the app, the player and the lyrics look.
 extension SettingsView {

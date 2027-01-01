@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 
 /// Home tab — upstream's "Play" tab: signed out it leads with the sign-in
@@ -32,7 +32,7 @@ struct HomeView: View {
                 .navigationTitle(greetingTitle)
                 .toolbar {
                     #if os(iOS)
-                    // Upstream FrostedTopBar's root-page leading BitChord logo.
+                    // Upstream FrostedTopBar's root-page leading Antara logo.
                     TopBarLeadingItems()
                     if let recap = feed.recap, let entry = RecapStore.fresh(in: recap) {
                         RecapBadgeToolbarItem(entry: entry, page: recap)
@@ -47,7 +47,7 @@ struct HomeView: View {
                     if let recap = feed.recap, let entry = RecapStore.fresh(in: recap) {
                         RecapBadgeToolbarItem(entry: entry, page: recap)
                     }
-                    ToolbarItem(id: "bitchord.home.customize", placement: .primaryAction) {
+                    ToolbarItem(id: "antara.home.customize", placement: .primaryAction) {
                         CustomizeHomeButton(isPresented: $homeEditorPresented)
                     }
                     MacWindowControls()

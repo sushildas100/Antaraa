@@ -8,10 +8,10 @@ import Foundation
 /// the setting is on, the listener did not pause manually, a track is loaded,
 /// and playback is not already running. This port adds the platform guards:
 /// no audio interruption, no other app playing audio, no Listen Together party
-/// the listener is a guest in, and no BitChord Connect remote session.
+/// the listener is a guest in, and no Antara Connect remote session.
 ///
 /// iOS limit: a suspended or terminated app gets no route notification, so
-/// this only fires while BitChord is open or in the background.
+/// this only fires while Antara is open or in the background.
 enum BluetoothResumePolicy {
     /// Why playback is paused, if it is. The listener's own pause is the one
     /// that blocks a Bluetooth resume; a pause the system caused (the device

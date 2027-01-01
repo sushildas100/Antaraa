@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Catalogue metadata finds a candidate; decoded audio establishes identity.
 /// Native verification is serialized, cancellable between jobs, and uses CPU

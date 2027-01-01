@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Settings ▸ Accounts: who is listening, and the services told about it.
 /// Each service has a page of its own; this one says which are connected.

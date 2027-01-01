@@ -1,7 +1,7 @@
 import Foundation
 import CryptoKit
 
-/// BitChord Connect's cryptography, byte for byte with `crypto.ts` in the
+/// Antara Connect's cryptography, byte for byte with `crypto.ts` in the
 /// connect-spec scratch folder (and with the Kotlin half on Android). Change
 /// one and the others together, and keep the shared vector in
 /// `AppleApp/tests/Connect/main.swift` passing.

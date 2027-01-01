@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 // Genres and backup, advanced options, About, and the search rows of the
 // pages that are screens of their own.
@@ -77,7 +77,7 @@ extension SettingsView {
             webRow("Developer", "https://github.com/sushildas100")
         }
 
-        rows.group(footer: "Free software under the GNU GPL v3. Based on BitChord by Kushagra Singh and its Apple port by Martin BAGUMA.")
+        rows.group(footer: "Free software under the GNU GPL v3.")
         rows.row("Acknowledgements", "open source", "licenses", "third party") {
             SettingsLink("Acknowledgements") { LicenseAcknowledgementsView() }
         }

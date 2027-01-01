@@ -2,7 +2,7 @@ import SwiftUI
 #if os(iOS)
 import UIKit
 #endif
-import BitChordShared
+import AntaraShared
 
 /// Saved Google accounts on this device, with confirmed local removal,
 /// channel-list refresh, and add-account.

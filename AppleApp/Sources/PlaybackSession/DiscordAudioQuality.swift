@@ -1,6 +1,6 @@
 import Foundation
 
-/// The optional audio line shown on BitChord's Discord activity card.
+/// The optional audio line shown on Antara's Discord activity card.
 ///
 /// Port of upstream `data/discord/DiscordAudioQuality.kt`. Only premium
 /// formats earn a line. The values are the decoder's measured figures from

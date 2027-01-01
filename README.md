@@ -84,8 +84,8 @@ Features that depend on external services, sources, audio routes or optional mod
    - **Terminal:**
 
      ```sh
-     xattr -dr com.apple.quarantine "/Applications/BitChord.app"
-     open "/Applications/BitChord.app"
+     xattr -dr com.apple.quarantine "/Applications/Antara.app"
+     open "/Applications/Antara.app"
      ```
 
 Later versions arrive through **Settings → Version & Updates**, with no need to download the DMG again.
@@ -119,12 +119,6 @@ git clone https://github.com/sushildas100/Antaraa.git
 cd Antaraa
 ```
 
-The pinned upstream submodule is kept for source comparison and attribution; it is not a build dependency. Initialize it if you want the upstream source locally:
-
-```sh
-git submodule update --init --recursive
-```
-
 Build the shared framework and native audio framework, generate the Xcode project, and open it:
 
 ```sh
@@ -132,10 +126,10 @@ rustup target add aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim
 ./scripts/build-shared-framework.sh
 ./scripts/build-native-core.sh
 xcodegen generate --spec AppleApp/project.yml
-open AppleApp/BitChord.xcodeproj
+open AppleApp/Antara.xcodeproj
 ```
 
-In Xcode, select the `BitChord` scheme, choose a Mac, iPhone, iPad, or Apple Silicon Simulator destination, then select your Apple Developer Team under the app and widget targets' **Signing & Capabilities**. The Team is per-developer and is not stored in the shared project configuration. For device signing, register and enable the App Group entitlement for both targets with your developer account. The current entitlements are configured for development; review them, including the app sandbox setting, before preparing a distributed macOS build. The generated frameworks, Swift bindings, and Xcode project are build outputs and are ignored by Git.
+In Xcode, select the `Antara` scheme, choose a Mac, iPhone, iPad, or Apple Silicon Simulator destination, then select your Apple Developer Team under the app and widget targets' **Signing & Capabilities**. The Team is per-developer and is not stored in the shared project configuration. For device signing, register and enable the App Group entitlement for both targets with your developer account. The current entitlements are configured for development; review them, including the app sandbox setting, before preparing a distributed macOS build. The generated frameworks, Swift bindings, and Xcode project are build outputs and are ignored by Git.
 
 `build-shared-framework.sh` builds the Debug framework by default. For a Release shared framework, run:
 
@@ -147,7 +141,7 @@ The Intel Mac app is a separate build, because Kotlin 2.5 no longer compiles for
 
 ```sh
 rustup target add x86_64-apple-darwin
-./scripts/build-mac-intel.sh build/BitChord-intel.xcarchive build/DerivedData-intel
+./scripts/build-mac-intel.sh build/Antara-intel.xcarchive build/DerivedData-intel
 ```
 
 The native-core script builds Release frameworks for the configured Apple targets. Run both framework scripts again after changing code in `shared/` or `native-core/`.
@@ -204,19 +198,9 @@ Antara is an independent, unofficial third-party music player and client. It is 
 - **No warranty and limitation of liability:** For GPLv3-covered portions, the software is provided without warranty and liability is limited as stated in Sections 15 and 16 of [`LICENSE`](LICENSE), except where applicable law requires otherwise or the parties agree in writing. This summary does not replace the license; separately licensed components remain subject to their own terms.
 - **Copyleft:** GPLv3 allows redistribution, including for a fee, subject to its terms. Distributors of GPLv3-covered binaries must meet the corresponding-source and notice requirements. Components with additional terms are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
-## Credits and licenses
-
-Derived from [BitChord](https://github.com/TeamBitChord/BitChord), Copyright © Kushagra Singh and BitChord contributors, licensed under GPLv3. Apple-platform port and additions Copyright © 2026 Martin BAGUMA, also under GPLv3.
-
-The upstream source is pinned as a Git submodule at [`7fea3d11`](https://github.com/TeamBitChord/BitChord/tree/7fea3d11); its source, per-file notices, and license are available in `vendor/bitchord-upstream` when the submodule is initialized. See the upstream repository's [maintainers and contributors](https://github.com/TeamBitChord/BitChord/blob/7fea3d11/MAINTAINERS.md) for upstream attribution.
-
-YouTube stream extraction uses [InnerTubeX](https://github.com/MetrolistGroup/innertubex), the maintained resolver used by current Android upstream. Its source is vendored at revision `8d6cfd71e7342a3b6741a382d9fc6edf92a1fdde` in `vendor/innertubex`, with its GPLv3 license and notices retained. The Apple adapter adds macOS alongside its iOS targets.
-
-Some analyzer code was ported from [Orchard](https://github.com/SFG5453/Orchard), by SFG545, through BitChord's Android implementation. The relevant files identify SFG545 and Kushagra Singh and retain their AGPLv3-or-later terms. The audio clarity contour also credits the [LastWave-native](https://github.com/Clash-Projects/LastWave-native) reference in its source and notices. The upstream README credits [binimum/am-lyrics](https://github.com/binimum/am-lyrics) for the Apple-like lyrics animation; that credit is preserved here.
-
 ## License
 
-The project is licensed under the **GNU General Public License v3.0 (GPLv3)**; see [`LICENSE`](LICENSE). Some files and bundled dependencies carry additional or separate terms. Read [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), the license texts in `LICENSES/` and `AppleApp/Resources/AudioLicenses/`, and individual source headers before redistributing or modifying those components. In the app, see **Settings → About → Open-source licenses**.
+The project is licensed under the **GNU General Public License v3.0 (GPLv3)**; see [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md). Some files and bundled dependencies carry additional or separate terms. Read [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md), the license texts in `LICENSES/` and `AppleApp/Resources/AudioLicenses/`, and individual source headers before redistributing or modifying those components. In the app, see **Settings → About → Open-source licenses**.
 
 Binary releases: every GitHub release is built from its tagged commit, and that tag's source archive is the Corresponding Source (GPLv3 §6).
 

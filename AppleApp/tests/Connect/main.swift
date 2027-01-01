@@ -1,6 +1,6 @@
 import Foundation
 
-// BitChord Connect crypto vectors, from the app's own sources.
+// Antara Connect crypto vectors, from the app's own sources.
 //
 // The same vector as crypto.test.ts in the connect-spec scratch folder (and
 // the phone's ConnectCryptoTest). A difference between the two is a phone and
@@ -183,7 +183,7 @@ if case let .state(decoded)? = ConnectMessage.decode(from: stateJSON) {
 }
 
 let helloJSON = ConnectWire.encode(ConnectHello(
-    id: "abc", name: "Phone", platform: "iOS", form: "phone", app: "bitchord-apple",
+    id: "abc", name: "Phone", platform: "iOS", form: "phone", app: "antara-apple",
     nonce: clientNonce.base64EncodedString(), known: false
 ))!
 if case let .hello(decoded)? = ConnectMessage.decode(from: Data(helloJSON.utf8)) {

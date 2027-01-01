@@ -8,7 +8,7 @@ import Security
 // login-keychain item, and the fake lets the checks observe retry behavior and
 // the exact single-item payload.
 
-private let service = "test.bitchord.credentials"
+private let service = "test.antara.credentials"
 private let reserved = KeychainCredentialStore.reservedBundleAccount
 
 private var checks = 0

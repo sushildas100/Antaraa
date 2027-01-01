@@ -14,12 +14,12 @@ set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/.." && pwd)"
 
-fw="$repo/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+fw="$repo/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
 verification_dir="$(mktemp -d)"
 bin="$verification_dir/video-spike-verify"
-xcrun swiftc -O -module-cache-path /tmp/bitchord-swift-module-cache -o "$bin" \
-  -F "$fw" -framework BitChordShared -framework WebKit \
-  -Xlinker -rpath -Xlinker "$fw/BitChordShared.framework/Versions/A" \
+xcrun swiftc -O -module-cache-path /tmp/antara-swift-module-cache -o "$bin" \
+  -F "$fw" -framework AntaraShared -framework WebKit \
+  -Xlinker -rpath -Xlinker "$fw/AntaraShared.framework/Versions/A" \
   "$repo/AppleApp/Sources/App/YouTubeChallengeSolver.swift" \
   "$repo/AppleApp/Sources/PlaybackSession/ProxyTransport.swift" \
   "$repo/AppleApp/Sources/App/YouTubePlayerJs.swift" \

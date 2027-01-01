@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// The player while its page is scrolled: one glass capsule with the song and
 /// the controls most wanted. The song goes back up.

@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import ImageIO
 #if os(iOS)
 import UIKit
@@ -285,7 +285,7 @@ final class ArtworkCache: @unchecked Sendable {
     /// Serialises cold disk reads so a fast scroll does not queue hundreds of
     /// concurrent file reads for images that have already scrolled away.
     private let readQueue = DispatchQueue(
-        label: "app.bitchord.BitChord.artwork-disk",
+        label: "com.sushil.antara.artwork-disk",
         qos: .userInitiated
     )
 
@@ -841,7 +841,7 @@ struct ArtistCreditText: View {
             .tint(color)
             .environment(\.openURL, OpenURLAction { url in
                 let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems
-                guard url.scheme == "bitchord", url.host == "artist",
+                guard url.scheme == "antara", url.host == "artist",
                       let name = items?.first(where: { $0.name == "name" })?.value else {
                     return .systemAction
                 }
@@ -860,7 +860,7 @@ struct ArtistCreditText: View {
             out += AttributedString(String(credit[cursor..<range.lowerBound]))
             var piece = AttributedString(artist.name)
             var components = URLComponents()
-            components.scheme = "bitchord"
+            components.scheme = "antara"
             components.host = "artist"
             components.queryItems = [
                 URLQueryItem(name: "name", value: artist.name),

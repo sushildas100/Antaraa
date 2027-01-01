@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// The release track this install listens to.
 ///
@@ -16,7 +16,7 @@ enum UpdateChannel: String, CaseIterable, Identifiable {
 
     /// The stamp decides the default only; the setting outlives updates.
     static var `default`: UpdateChannel {
-        let stamp = Bundle.main.object(forInfoDictionaryKey: "BitChordUpdateChannel") as? String
+        let stamp = Bundle.main.object(forInfoDictionaryKey: "AntaraUpdateChannel") as? String
         return UpdateChannel(rawValue: stamp ?? "") ?? .stable
     }
 

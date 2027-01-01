@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Menu-bar and keyboard commands for macOS.
 ///

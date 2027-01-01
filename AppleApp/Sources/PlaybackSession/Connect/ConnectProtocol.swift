@@ -1,6 +1,6 @@
 import Foundation
 
-/// BitChord Connect's wire protocol, field for field with `protocol.ts` in the
+/// Antara Connect's wire protocol, field for field with `protocol.ts` in the
 /// connect-spec scratch folder (and with the Kotlin half on Android).
 ///
 /// Every message carries a `t` discriminator. Handshake messages (hello, pair,

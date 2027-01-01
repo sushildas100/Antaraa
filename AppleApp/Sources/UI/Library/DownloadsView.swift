@@ -4,7 +4,7 @@ import AppKit
 #else
 import UIKit
 #endif
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 
 /// Dedicated Downloads destination with Songs, Albums, Artists, and Local
@@ -363,7 +363,7 @@ struct DownloadsView: View {
     }
 
     /// Opens the Downloads & Storage settings group. The request key is the
-    /// same one `SettingsDeepLink.handle` writes for `bitchord://settings`
+    /// same one `SettingsDeepLink.handle` writes for `antara://settings`
     /// URLs, so SettingsView lands on the Downloads section on both platforms.
     private func openDownloadsSettings() {
         PlatformSettings.shared.putString(key: SettingsDeepLink.requestKey, value: SettingsView.SettingsSection.downloads.rawValue)

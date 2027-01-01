@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// BitChord Connect's device sheet: what is nearby, what is paired, what is
+/// Antara Connect's device sheet: what is nearby, what is paired, what is
 /// connected, and the pairing code while one is being compared.
 ///
 /// Presentation-agnostic: a sheet on iPhone and iPad, a sheet or popover on

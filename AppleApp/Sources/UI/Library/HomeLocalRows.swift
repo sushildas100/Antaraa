@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Home's locally built rows: "Jump Back In", "On Repeat" and "More like
 /// <artist>". Each is built from the listener's own Replay data and the

@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 // Every lyrics source, against the real thing.
 //
@@ -173,7 +173,7 @@ let goneUpstream: [String: String] = [
 
 /// A source whose operator refuses this app by name: on 23 December 2026 the
 /// same request gets 200 under any other User-Agent and Cloudflare's "you have
-/// been blocked" under BitChord's.
+/// been blocked" under Antara's.
 let refusesUs: Set<String> = ["BETTER_LYRICS"]
 
 /// A source whose current endpoint is unavailable, rather than a provider
@@ -228,7 +228,7 @@ for source in sources {
         + pad("\(best) lines", 11) + pad(String(format: "%.1fs", slowest), 9)
         + (wordSynced ? "word-synced" : "line-synced") + note)
     if hits == 0, refusesUs.contains(source.name) {
-        blockedSources.append("\(source.name): the operator blocks BitChord by name")
+        blockedSources.append("\(source.name): the operator blocks Antara by name")
     } else if providerBlocked {
         blockedSources.append("\(source.name): provider blocks third-party apps")
     } else if hits > 0 {

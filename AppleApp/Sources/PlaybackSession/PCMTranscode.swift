@@ -32,7 +32,7 @@ enum PCMTranscode {
 
     static func write(path: String, writer: Writer) -> URL? {
         let url = FileManager.default.temporaryDirectory
-            .appendingPathComponent("bitchord-analysis-\(UUID().uuidString).wav")
+            .appendingPathComponent("antara-analysis-\(UUID().uuidString).wav")
         guard writer(path, url) else {
             try? FileManager.default.removeItem(at: url)
             NSLog("[Antara] analysis transcode failed for %@", path)

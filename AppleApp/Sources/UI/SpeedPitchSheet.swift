@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Speed changes tempo with WSOLA. Independent pitch control stretches
 /// the audio first, then resamples it to restore the original duration.
@@ -22,7 +22,7 @@ struct SpeedPitchSheet: View {
         abs(speed - 1.0) < 0.001 && abs(pitch) < 0.001
     }
 
-    /// When the current output route bypasses BitChord's DSP entirely
+    /// When the current output route bypasses Antara's DSP entirely
     /// (bit-perfect exclusive output or Apple's Dolby renderer), speed and
     /// pitch have no effect on what is heard. Say so rather than letting the
     /// listener move sliders that do nothing.

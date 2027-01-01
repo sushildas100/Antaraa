@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// "Mixing", in the quality badge's place while an Automix blend runs,
 /// breathing on the same beat as the bar above it. Upstream `MixingLabel` in

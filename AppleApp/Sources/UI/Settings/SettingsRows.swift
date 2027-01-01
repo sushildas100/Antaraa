@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 // The pieces every Settings page is made of. Rows are the system's own
 // (`Toggle`, `Picker`, `LabeledContent`), so spacing, type and control

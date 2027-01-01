@@ -44,17 +44,17 @@ install” setting.
 
    ```sh
    scripts/generate-mac-appcast.sh v0.1.2 \
-     "/path/to/BitChord-0.1.2.dmg" \
+     "/path/to/Antara-0.1.2.dmg" \
      "/path/to/0.1.2-release-notes.md"
    ```
 
-   The script uses Sparkle's `generate_appcast` with the `BitChord` signing key in
+   The script uses Sparkle's `generate_appcast` with the `Antara` signing key in
    the login Keychain, embeds the notes, and writes the signed enclosure entry to
    `appcast.xml`. Resolve the Xcode package once if that tool is not present yet.
 4. Commit and push the updated `appcast.xml` to `main`. Confirm the raw feed is
    reachable at `https://raw.githubusercontent.com/sushildas100/Antaraa/main/appcast.xml`.
 
-The private EdDSA key stays in the login Keychain under the `BitChord` account.
+The private EdDSA key stays in the login Keychain under the `Antara` account.
 Only the corresponding `SUPublicEDKey` is in `AppleApp/project.yml`. Never commit
 the private key or leave an export unencrypted. Keep a protected backup outside
 the repository so it can be imported on a replacement Mac; without the key,

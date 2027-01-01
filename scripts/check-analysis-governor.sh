@@ -14,11 +14,11 @@ set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 
-binary="$(mktemp "${TMPDIR:-/tmp}/bitchord-analysis-governor-tests.XXXXXX")"
+binary="$(mktemp "${TMPDIR:-/tmp}/antara-analysis-governor-tests.XXXXXX")"
 trap 'rm -f "$binary"' EXIT
 
 swiftc -parse-as-library \
-  -module-cache-path /tmp/bitchord-swift-module-cache \
+  -module-cache-path /tmp/antara-swift-module-cache \
   "$repo/AppleApp/Sources/PlaybackSession/AnalysisResourceGovernor.swift" \
   "$repo/AppleApp/tests/AnalysisGovernor/AnalysisGovernorTests.swift" \
   -o "$binary"

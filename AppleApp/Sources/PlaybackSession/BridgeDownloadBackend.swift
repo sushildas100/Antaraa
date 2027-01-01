@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 struct BridgeDownloadBackend: DownloadBackend {
     func lookupLyrics(for entry: QueueEntry, videoId: String, completion: @escaping @Sendable (String?, String?) -> Void) {

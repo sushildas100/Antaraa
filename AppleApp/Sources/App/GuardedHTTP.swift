@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// Native artwork requests use the same credential boundary as the shared HTTP
 /// seam. Account cookies never enter this session's cookie storage.

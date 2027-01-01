@@ -26,14 +26,14 @@ fi
 repo_root="$(cd "$(dirname "$0")/.." && pwd)"
 # CI passes SPARKLE_GENERATE_APPCAST (the tool's path) and SPARKLE_ED_KEY_FILE
 # (the private EdDSA key exported from the keychain); locally both default to
-# Xcode's resolved package and the keychain item under account BitChord.
+# Xcode's resolved package and the keychain item under account Antara.
 generate_appcast="${SPARKLE_GENERATE_APPCAST:-}"
 if [[ -z "$generate_appcast" ]]; then
   derived_data="$HOME/Library/Developer/Xcode/DerivedData"
   generate_appcast="$(find "$derived_data" -path '*/SourcePackages/artifacts/sparkle/Sparkle/bin/generate_appcast' -type f -print -quit 2>/dev/null || true)"
 fi
 if [[ -z "$generate_appcast" || ! -x "$generate_appcast" ]]; then
-  echo "Sparkle's generate_appcast was not found. Open/resolve AppleApp/BitChord.xcodeproj once in Xcode first." >&2
+  echo "Sparkle's generate_appcast was not found. Open/resolve AppleApp/Antara.xcodeproj once in Xcode first." >&2
   exit 1
 fi
 
@@ -86,7 +86,7 @@ cp "$notes_path" "$stage/$notes_name"
 if [[ -n "${SPARKLE_ED_KEY_FILE:-}" ]]; then
   key_args=(--ed-key-file "$SPARKLE_ED_KEY_FILE")
 else
-  key_args=(--account BitChord)
+  key_args=(--account Antara)
 fi
 "$generate_appcast" \
   "${key_args[@]}" \

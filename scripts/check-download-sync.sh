@@ -31,11 +31,11 @@ root, work = map(Path, sys.argv[1:])
 PY
 
 NATIVE="$ROOT/AppleApp/Frameworks/NativeCoreFFI.xcframework/macos-arm64"
-SHARED="$ROOT/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+SHARED="$ROOT/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
 xcrun swiftc -module-cache-path "$WORK/modules" -parse-as-library -o "$WORK/verify" \
- -F "$NATIVE" -framework NativeCoreFFI -F "$SHARED" -framework BitChordShared \
+ -F "$NATIVE" -framework NativeCoreFFI -F "$SHARED" -framework AntaraShared \
  -framework CoreAudio -framework AudioToolbox \
- -Xlinker -rpath -Xlinker "$SHARED/BitChordShared.framework/Versions/A" \
+ -Xlinker -rpath -Xlinker "$SHARED/AntaraShared.framework/Versions/A" \
  "$ROOT/AppleApp/Generated/NativeCore.swift" "$WORK/QueueEntry.swift" \
  "$ROOT/AppleApp/Sources/PlaybackSession/OfflineCacheRules.swift" \
  "$ROOT/AppleApp/Sources/PlaybackSession/OfflinePlaybackPolicy.swift" \
@@ -70,7 +70,7 @@ else
   status=1
 fi
 
-if grep -q -- "- app.bitchord.download-sync" "$ROOT/AppleApp/project.yml"; then
+if grep -q -- "- com.sushil.antara.download-sync" "$ROOT/AppleApp/project.yml"; then
   echo "  ok   the background-task identifier is declared in project.yml"
 else
   echo "  FAIL the background-task identifier is not declared in AppleApp/project.yml"

@@ -20,11 +20,11 @@ policy = (playback / 'AutomixModelLoader.swift').read_text()
 (work / 'ModelPolicy.swift').write_text(policy[:policy.index('/// Serialize native')] + model[model.index('struct AutomixAccelerator:'):model.index('private let automixModelLog')])
 PY
 native="$repo/AppleApp/Frameworks/NativeCoreFFI.xcframework/macos-arm64"
-shared="$repo/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+shared="$repo/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
 xcrun swiftc -O -disable-sandbox -parse-as-library -module-cache-path "$work/modules" -o "$work/verify" \
- -F "$native" -framework NativeCoreFFI -F "$shared" -framework BitChordShared \
+ -F "$native" -framework NativeCoreFFI -F "$shared" -framework AntaraShared \
  -framework CoreAudio -framework AudioToolbox -framework JavaScriptCore \
- -Xlinker -rpath -Xlinker "$shared/BitChordShared.framework/Versions/A" \
+ -Xlinker -rpath -Xlinker "$shared/AntaraShared.framework/Versions/A" \
  "$repo/AppleApp/Generated/NativeCore.swift" "$work/ModuleJsEngine.swift" \
  "$repo/AppleApp/Sources/PlaybackSession/LocalArtwork.swift" \
  "$repo/AppleApp/Sources/PlaybackSession/OfflineArtworkStore.swift" \

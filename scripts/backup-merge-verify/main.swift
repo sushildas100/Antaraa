@@ -49,7 +49,7 @@ func near(_ a: Double, _ b: Double, _ tolerance: Double = 1) -> Bool {
 
 func withTempFolder(_ body: (URL) -> Void) {
     let folder = FileManager.default.temporaryDirectory
-        .appendingPathComponent("bitchord-backup-check-\(UUID().uuidString)", isDirectory: true)
+        .appendingPathComponent("antara-backup-check-\(UUID().uuidString)", isDirectory: true)
     try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: folder) }
     body(folder)
@@ -100,7 +100,7 @@ func statsFileJSON(
         "months": months.map { $0.month }.sorted(),
     ]
     var obj: [String: Any] = [
-        "app": "bitchord",
+        "app": "antara",
         "version": 2,
         "kind": "replay-stats",
         "device": device,
@@ -711,7 +711,7 @@ withTempFolder { folder in
 
     // Corrupt file with auto-backup name.
     try? Data("corrupt".utf8).write(
-        to: folder.appendingPathComponent("bitchord-auto-corrupt-2026-01-01-000000.json")
+        to: folder.appendingPathComponent("antara-auto-corrupt-2026-01-01-000000.json")
     )
 
     // Unrelated file.

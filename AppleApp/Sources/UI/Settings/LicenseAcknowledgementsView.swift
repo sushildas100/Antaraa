@@ -5,7 +5,7 @@ import SwiftUI
 struct LicenseAcknowledgementsView: View {
     private let acknowledgements: [Acknowledgement] = [
         .init(
-            name: "BitChord and InnerTubeX",
+            name: "Antara and InnerTubeX",
             detail: "The Apple port is derived from BitChord by Kushagra Singh. YouTube Music extraction uses the vendored InnerTubeX client and its QuackJS interpreter.",
             license: "GPL-3.0",
             file: "GPL-3.0.txt",

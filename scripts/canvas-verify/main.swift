@@ -1,7 +1,7 @@
 import AVFoundation
 import CoreGraphics
 import Foundation
-import BitChordShared
+import AntaraShared
 
 // The canvas cache's logging dependency; errors are printed with host/status only.
 final class PlaybackDebugLog: @unchecked Sendable {

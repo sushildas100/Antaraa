@@ -26,7 +26,7 @@ fn drain_all(voice: &mut Voice, device_rate: u32) -> u64 {
 #[test]
 fn pitch_ratio_change_preserves_queued_and_inflight_samples() {
     let path = std::env::temp_dir().join(format!(
-        "bitchord-pitch-ratio-{}.wav",
+        "antara-pitch-ratio-{}.wav",
         std::process::id()
     ));
     // 3 seconds of tone — long enough to have a meaningful pipeline tail.
@@ -81,7 +81,7 @@ fn pitch_ratio_change_preserves_queued_and_inflight_samples() {
 #[test]
 fn returning_to_neutral_preserves_unconsumed_pending_dev() {
     let path = std::env::temp_dir().join(format!(
-        "bitchord-pitch-neutral-{}.wav",
+        "antara-pitch-neutral-{}.wav",
         std::process::id()
     ));
     test_wav(&path, 3.0, 440.0);
@@ -127,7 +127,7 @@ fn returning_to_neutral_preserves_unconsumed_pending_dev() {
 #[test]
 fn engaging_pitch_from_neutral_starts_clean() {
     let path = std::env::temp_dir().join(format!(
-        "bitchord-pitch-engage-{}.wav",
+        "antara-pitch-engage-{}.wav",
         std::process::id()
     ));
     test_wav(&path, 2.0, 440.0);

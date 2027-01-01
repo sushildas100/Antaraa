@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 // Downloads, music already on the device, and the cache.
 extension SettingsView {

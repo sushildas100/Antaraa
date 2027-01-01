@@ -42,7 +42,7 @@ final class WidgetStatePublisher {
 
     /// Off the main thread, one at a time and in order.
     private final class Writer: @unchecked Sendable {
-        private let queue = DispatchQueue(label: "bitchord.widget", qos: .utility)
+        private let queue = DispatchQueue(label: "antara.widget", qos: .utility)
         // Touched on `queue` only.
         private var wanted: (snapshot: WidgetSnapshot, cover: Data?)?
         private lazy var shown = WidgetSnapshot.read()
@@ -90,8 +90,8 @@ final class WidgetStatePublisher {
             shown = next
             WidgetCenter.shared.reloadTimelines(ofKind: WidgetSnapshot.kind)
             #if os(iOS)
-            ControlCenter.shared.reloadControls(ofKind: "BitChordPlaybackControl")
-            ControlCenter.shared.reloadControls(ofKind: "BitChordNextControl")
+            ControlCenter.shared.reloadControls(ofKind: "AntaraPlaybackControl")
+            ControlCenter.shared.reloadControls(ofKind: "AntaraNextControl")
             #endif
         }
 

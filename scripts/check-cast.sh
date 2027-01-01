@@ -9,7 +9,7 @@ trap '[ -n "$receiver" ] && { kill "$receiver"; wait "$receiver"; } 2>/dev/null 
 
 openssl req -x509 -newkey rsa:2048 -keyout "$work/key.pem" -out "$work/cert.pem" -days 1 -nodes \
   -subj "/CN=receiver" 2>/dev/null
-xcrun swiftc -swift-version 5 -target arm64-apple-macos15.0 -module-cache-path /tmp/bitchord-swift-module-cache \
+xcrun swiftc -swift-version 5 -target arm64-apple-macos15.0 -module-cache-path /tmp/antara-swift-module-cache \
   -o "$work/check" AppleApp/Sources/PlaybackSession/Cast/Cast{Protocol,Session,Connection,HTTPServer,GrowingFile,MediaFormat}.swift \
   scripts/cast-verify/main.swift
 

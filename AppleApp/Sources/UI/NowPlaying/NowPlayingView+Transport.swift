@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 import AVKit
 import CoreImage

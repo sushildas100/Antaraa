@@ -26,7 +26,7 @@ require AppleApp/Sources/UI/RootView.swift 'focusedSearchFieldFrame'
 require AppleApp/tests/KeyboardPillPlacementTests.swift 'testBottomFieldStacksPillAboveIt'
 require AppleApp/tests/KeyboardPillPlacementTests.swift 'testCollisionWithoutRoomSuppressesPill'
 
-binary="$(mktemp "${TMPDIR:-/tmp}/bitchord-keyboard-pill-tests.XXXXXX")"
+binary="$(mktemp "${TMPDIR:-/tmp}/antara-keyboard-pill-tests.XXXXXX")"
 trap 'rm -f "$binary"' EXIT
 swiftc -parse-as-library \
   "$repo/AppleApp/Sources/UI/KeyboardPillPlacement.swift" \

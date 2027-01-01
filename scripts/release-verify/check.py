@@ -10,26 +10,26 @@ spec.loader.exec_module(module)
 
 with tempfile.TemporaryDirectory() as temporary:
     root = Path(temporary)
-    ipa, dmg = root / 'BitChord-build13.ipa', root / 'BitChord-build13.dmg'
+    ipa, dmg = root / 'Antara-build13.ipa', root / 'Antara-build13.dmg'
     ipa.write_bytes(b'ios fixture'); dmg.write_bytes(b'mac fixture')
-    plist = dict(CFBundleIdentifier='app.bitchord.BitChord', CFBundleShortVersionString='1.0.4', CFBundleVersion='13', BitChordRevision='abc1234')
+    plist = dict(CFBundleIdentifier='com.sushil.antara', CFBundleShortVersionString='1.0.4', CFBundleVersion='13', AntaraRevision='abc1234')
     output = root / 'release'
     manifest = module.prepare(ipa, dmg, plist, plist, output)
     assert manifest['build'] == 13 and len(manifest['artifacts']) == 2
     assert manifest['artifacts'][0]['sha256'] == module.digest(ipa)
-    intel_dmg = root / 'BitChord-build13-mac-intel.dmg'
+    intel_dmg = root / 'Antara-build13-mac-intel.dmg'
     intel_dmg.write_bytes(b'intel fixture')
     three = module.prepare(ipa, dmg, plist, plist, output, intel_dmg, plist)
     assert [a['platform'] for a in three['artifacts']] == ['ios', 'macos', 'macos-intel']
     assert three['artifacts'][2]['sha256'] == module.digest(intel_dmg) and intel_dmg.name in (output / 'INSTALL.md').read_text()
-    for wrong in [dict(CFBundleVersion='12'), dict(BitChordRevision='def5678')]:
+    for wrong in [dict(CFBundleVersion='12'), dict(AntaraRevision='def5678')]:
         try:
             module.prepare(ipa, dmg, plist, plist, output, intel_dmg, dict(plist, **wrong))
         except ValueError:
             continue
         raise AssertionError('Mismatched Intel package accepted')
     old = (output / 'release.json').read_bytes()
-    for change in [dict(CFBundleVersion='12'), dict(CFBundleShortVersionString='1.0.3'), dict(CFBundleIdentifier='other.app'), dict(BitChordRevision='def5678'), dict(BitChordRevision='unknown'), dict(BitChordRevision='abc1234-dirty')]:
+    for change in [dict(CFBundleVersion='12'), dict(CFBundleShortVersionString='1.0.3'), dict(CFBundleIdentifier='other.app'), dict(AntaraRevision='def5678'), dict(AntaraRevision='unknown'), dict(AntaraRevision='abc1234-dirty')]:
         try:
             module.prepare(ipa, dmg, plist, dict(plist, **change), output)
             raise AssertionError('Mismatched package accepted')

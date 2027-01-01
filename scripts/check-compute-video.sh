@@ -4,10 +4,10 @@ repo="$(cd "$(dirname "$0")/.." && pwd)"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 native="$repo/AppleApp/Frameworks/NativeCoreFFI.xcframework/macos-arm64"
-shared="$repo/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+shared="$repo/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
 xcrun swiftc -O -parse-as-library -module-cache-path "$work/modules" -o "$work/verify" \
  -F "$native" -framework NativeCoreFFI -framework CoreAudio -framework AudioToolbox \
- -F "$shared" -framework BitChordShared -Xlinker -rpath -Xlinker "$shared/BitChordShared.framework/Versions/A" \
+ -F "$shared" -framework AntaraShared -Xlinker -rpath -Xlinker "$shared/AntaraShared.framework/Versions/A" \
  "$repo/AppleApp/Sources/PlaybackSession/ProxyTransport.swift" \
  "$repo/AppleApp/Sources/App/GuardedHTTP.swift" \
  "$repo/AppleApp/Generated/NativeCore.swift" \

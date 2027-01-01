@@ -42,7 +42,7 @@ require AppleApp/Sources/PlaybackSession/PlaybackController+AutomixState.swift '
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 # Extract the production policy enum without the unrelated controller, whose
-# MediaPlayer/BitChordShared/NowPlaying imports a standalone check cannot
+# MediaPlayer/AntaraShared/NowPlaying imports a standalone check cannot
 # satisfy. Brace-matched so the extraction survives edits inside the enum.
 python3 - "$repo" "$work" <<'PY'
 import sys

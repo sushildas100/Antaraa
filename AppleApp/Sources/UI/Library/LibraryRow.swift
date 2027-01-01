@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Whether the library's pages list what they hold or show it as a grid. One
 /// choice for all of them.

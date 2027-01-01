@@ -52,7 +52,7 @@ enum ReleaseHistory {
 @MainActor @Observable final class WhatsNewCenter {
     static let shared = WhatsNewCenter()
     var entries: [ReleaseNotesEntry] = []
-    private static let lastRunKey = "bitchord.lastRunVersion"
+    private static let lastRunKey = "antara.lastRunVersion"
 
     func checkAfterLaunch() async {
         let current = UpdateChecker.shared.currentIdentity.version
@@ -111,7 +111,7 @@ struct ReleaseNotesSections: View {
 
 /// Renders the Markdown the release notes are written in: headings, bullets,
 /// paragraphs, and inline bold, italics, code and links. The leading
-/// "# BitChord x.y.z" title is dropped because the section header names the
+/// "# Antara x.y.z" title is dropped because the section header names the
 /// release, and image lines are skipped.
 struct ReleaseNotesView: View {
     let markdown: String
@@ -141,7 +141,7 @@ struct ReleaseNotesView: View {
             if let match = line.range(of: #"^#{1,6} "#, options: .regularExpression) {
                 let level = line.distance(from: line.startIndex, to: match.upperBound) - 1
                 let text = String(line[match.upperBound...])
-                if level == 1, result.isEmpty, text.lowercased().hasPrefix("bitchord") { continue }
+                if level == 1, result.isEmpty, text.lowercased().hasPrefix("antara") { continue }
                 result.append(.heading(text, level: level))
             } else if let match = line.range(of: #"^[-*+] "#, options: .regularExpression) {
                 result.append(.bullet(String(line[match.upperBound...])))

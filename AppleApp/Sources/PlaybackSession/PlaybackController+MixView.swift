@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 /// The running or next planned Automix blend, for the scrubber and mix view.
 ///

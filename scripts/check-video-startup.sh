@@ -35,8 +35,8 @@ start = source.index('    struct Map:')
 end = source.index('    private var maps:', start)
 (work / 'Map.swift').write_text('import Foundation\nactor VideoVersionAlignment {\n' + source[start:end] + '\n}\n')
 PY
-shared="$repo/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
-common=(-F "$shared" -framework BitChordShared -Xlinker -rpath -Xlinker "$shared/BitChordShared.framework/Versions/A"
+shared="$repo/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
+common=(-F "$shared" -framework AntaraShared -Xlinker -rpath -Xlinker "$shared/AntaraShared.framework/Versions/A"
   "$repo/AppleApp/Sources/PlaybackSession/ProxyTransport.swift"
   "$repo/AppleApp/Sources/App/GuardedHTTP.swift"
   "$work/Map.swift"

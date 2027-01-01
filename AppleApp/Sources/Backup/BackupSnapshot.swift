@@ -173,7 +173,7 @@ enum BackupError: LocalizedError {
 }
 
 enum BackupSnapshotCodec {
-    static let appTag = "bitchord"
+    static let appTag = "antara"
     static let kindTag = "device-snapshot"
     /// Bump when the shape stops being readable by an older build. A file from
     /// a newer schema is refused rather than partially read; an older one is
@@ -181,7 +181,7 @@ enum BackupSnapshotCodec {
     static let schemaVersion = 2
 
     /// Parses and validates a file. Throws only when the file is not a
-    /// BitChord backup at all; a newer-schema or half-readable file comes back
+    /// Antara backup at all; a newer-schema or half-readable file comes back
     /// as a `ParsedBackup` whose preview carries the refusal, so the listing
     /// can still show it and the sheet can say why it cannot be restored.
     static func parse(data: Data, fileSize: Int? = nil) throws -> ParsedBackup {

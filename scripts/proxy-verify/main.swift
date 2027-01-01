@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 enum DiskCache { static func allowLockedPlayback(_ url: URL) {} }
 enum AudioDownloadContainer { static func validate(_ path: String) throws {} }

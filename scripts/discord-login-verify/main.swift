@@ -81,7 +81,7 @@ expectShape("a short token", "abc.def.ghi", false)
 expectShape("one segment too few", "abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklmn", false)
 expectShape("one segment too many", "aaa.bbb.ccc.ddd.eee.fee.ggg.hhh.iii.jjj.kkk.lll.mmm", false)
 expectShape("whitespace inside", "MTIzNDU2Nzg5MDEyMzQ1Njc4OTA.GhIjKl.MnOpQrStUv WxYz0123456789abcdefghij", false)
-expectShape("arbitrary page text", "Sign in to Discord. BitChord reads the token Discord stores locally.", false)
+expectShape("arbitrary page text", "Sign in to Discord. Antara reads the token Discord stores locally.", false)
 expectShape("an empty alert", "", false)
 expectShape("the string null", "null", false)
 

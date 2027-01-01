@@ -3,7 +3,7 @@ import AVKit
 import CoreGraphics
 import CoreMedia
 import Metal
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import UIKit
 #else

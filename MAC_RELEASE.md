@@ -25,22 +25,22 @@ DMG after the app it is given.
 ## Build and package
 
 Create an Apple Silicon Release archive without code signing, then copy its app
-bundle into a folder named `BitChord.app` inside an export directory:
+bundle into a folder named `Antara.app` inside an export directory:
 
 ```sh
 xcodebuild \
-  -project AppleApp/BitChord.xcodeproj \
+  -project AppleApp/Antara.xcodeproj \
   -scheme Antara \
   -configuration Release \
   -destination 'platform=macOS,arch=arm64' \
-  -archivePath "$TMPDIR/BitChord-mac.xcarchive" \
+  -archivePath "$TMPDIR/Antara-mac.xcarchive" \
   archive CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=
 
-mkdir -p "$TMPDIR/BitChord-mac-export"
-ditto "$TMPDIR/BitChord-mac.xcarchive/Products/Applications/BitChord.app" \
-  "$TMPDIR/BitChord-mac-export/BitChord.app"
-ditto "$TMPDIR/BitChord-mac.xcarchive/dSYMs" "$TMPDIR/BitChord-mac-export/dSYMs"
-scripts/package-mac-dmg.sh 1.0.0 "$TMPDIR/BitChord-mac-export"
+mkdir -p "$TMPDIR/Antara-mac-export"
+ditto "$TMPDIR/Antara-mac.xcarchive/Products/Applications/Antara.app" \
+  "$TMPDIR/Antara-mac-export/Antara.app"
+ditto "$TMPDIR/Antara-mac.xcarchive/dSYMs" "$TMPDIR/Antara-mac-export/dSYMs"
+scripts/package-mac-dmg.sh 1.0.0 "$TMPDIR/Antara-mac-export"
 ```
 
 The script refuses an export whose `dSYMs` folder has no match for the app, and
@@ -79,8 +79,8 @@ After moving the app to Applications, an informed user can also clear the
 quarantine flag in Terminal:
 
 ```sh
-xattr -dr com.apple.quarantine "/Applications/BitChord.app"
-open "/Applications/BitChord.app"
+xattr -dr com.apple.quarantine "/Applications/Antara.app"
+open "/Applications/Antara.app"
 ```
 
 This removes the downloaded-file quarantine attribute; it does not add a

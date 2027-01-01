@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 struct SearchHitDTO: Codable, Identifiable, Hashable {
     let kind: String

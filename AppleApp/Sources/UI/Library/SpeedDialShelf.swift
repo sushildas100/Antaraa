@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import UIKit
 #else

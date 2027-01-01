@@ -10,9 +10,9 @@ import Foundation
 /// the totals.
 ///
 /// This port keeps the same semantics with a folder instead of a Drive
-/// account. Each device writes exactly one file — `bitchord-replay-<deviceId>.json` —
+/// account. Each device writes exactly one file — `antara-replay-<deviceId>.json` —
 /// holding its own device record, listening, and imported baselines (never
-/// prefs). The Replay reads every `bitchord-replay-*.json` in the picked
+/// prefs). The Replay reads every `antara-replay-*.json` in the picked
 /// folder through a thread-safe in-memory cache backed by a disk copy, so
 /// `summary()` never touches the folder and Replay works offline.
 ///
@@ -24,7 +24,7 @@ import Foundation
 enum ReplayMerge {
 
     /// The filename prefix every device's Replay stats file carries.
-    static let filePrefix = "bitchord-replay-"
+    static let filePrefix = "antara-replay-"
 
     /// UserDefaults key for the merge toggle.
     static let mergeEnabledKey = "backup.replayMergeEnabled"
@@ -37,7 +37,7 @@ enum ReplayMerge {
 
     /// Notification posted when the merged peer data changes, so an open
     /// Replay or settings page can refresh.
-    static let didChangeNotification = Notification.Name("app.bitchord.replayMergeDidChange")
+    static let didChangeNotification = Notification.Name("com.sushil.antara.replayMergeDidChange")
 
     // MARK: - Toggle
 
@@ -55,7 +55,7 @@ enum ReplayMerge {
     private static var baselinesURL: URL {
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return root.appendingPathComponent("BitChord/Backup/imported-baselines.json")
+        return root.appendingPathComponent("Antara/Backup/imported-baselines.json")
     }
 
     /// What this device's store was restored from: source device id → the
@@ -107,7 +107,7 @@ enum ReplayMerge {
     ///
     /// The file contains only the device record, listening months, and
     /// imported baselines — never prefs. Prefs belong in the full snapshot
-    /// (`bitchord-auto-*` / manual export); the stats file is the merge source
+    /// (`antara-auto-*` / manual export); the stats file is the merge source
     /// and carries no settings.
     ///
     /// The write uses `Data.write(options: .atomic)` at the coordinated URL:
@@ -313,7 +313,7 @@ final class ReplayMergeCache: @unchecked Sendable {
     private var diskCacheURL: URL {
         let root = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? FileManager.default.temporaryDirectory
-        return root.appendingPathComponent("BitChord/replay-peer-cache.json", isDirectory: false)
+        return root.appendingPathComponent("Antara/replay-peer-cache.json", isDirectory: false)
     }
 
     init() {

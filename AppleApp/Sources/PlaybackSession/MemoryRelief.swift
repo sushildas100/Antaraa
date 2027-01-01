@@ -9,7 +9,7 @@ import Foundation
 /// themselves and ignore it. Debounced: several bursts ending together cost
 /// one pass.
 enum MemoryRelief {
-    private static let queue = DispatchQueue(label: "bitchord.memory-relief", qos: .utility)
+    private static let queue = DispatchQueue(label: "antara.memory-relief", qos: .utility)
     nonisolated(unsafe) private static var pending: DispatchWorkItem?
     nonisolated(unsafe) private static var later: DispatchWorkItem?
     nonisolated(unsafe) private static var last = Date.distantPast

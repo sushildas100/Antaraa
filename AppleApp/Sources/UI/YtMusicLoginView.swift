@@ -1,6 +1,6 @@
 import SwiftUI
 import WebKit
-import BitChordShared
+import AntaraShared
 
 /// Google's login stays in an isolated WebKit cookie store. Reaching Music
 /// presents a native completion step; the listener still explicitly confirms

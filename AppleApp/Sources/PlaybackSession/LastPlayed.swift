@@ -7,7 +7,7 @@ import Foundation
 /// SwiftUI `@AppStorage` views and triggering full-window AttributeGraph
 /// re-evaluations during playback and skipping.
 enum RuntimeDefaults {
-    static let store: UserDefaults = UserDefaults(suiteName: "app.bitchord.BitChord.runtime") ?? .standard
+    static let store: UserDefaults = UserDefaults(suiteName: "com.sushil.antara.runtime") ?? .standard
 }
 
 /// Queue snapshot so a cold start opens on the track that was current —
@@ -29,9 +29,9 @@ enum LastPlayed {
         var contextBaseIndex: Int
     }
 
-    private static let key = "bitchord_last_played"
-    private static let backupKey = "bitchord_last_played_previous"
-    private static let positionKey = "bitchord_last_played_position"
+    private static let key = "antara_last_played"
+    private static let backupKey = "antara_last_played_previous"
+    private static let positionKey = "antara_last_played_position"
     private static let keepBehind = 10
     private static let maxTracks = 60
     /// True once this process has either validated or written a known-good

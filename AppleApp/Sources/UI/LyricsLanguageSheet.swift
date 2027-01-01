@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// Pick the language lyrics are translated into. Kept for every track.
 struct LyricsLanguageSheet: View {

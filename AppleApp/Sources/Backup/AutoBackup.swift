@@ -28,7 +28,7 @@ import UIKit
 /// main thread) so the new stats file is picked up immediately, and a change
 /// notification lets an open Replay update.
 ///
-/// The scene-phase hook lives in `BitChordApp`'s `onChange(of: scenePhase)`
+/// The scene-phase hook lives in `AntaraApp`'s `onChange(of: scenePhase)`
 /// block, which calls `AutoBackupEngine.scheduleIfDue()` on every activation
 /// and backgrounding.
 enum AutoBackupEngine {
@@ -47,7 +47,7 @@ enum AutoBackupEngine {
     // MARK: - Public API
 
     /// Starts a run if one is due and none is already running. Called from
-    /// `BitChordApp`'s `onChange(of: scenePhase)` on every activation and
+    /// `AntaraApp`'s `onChange(of: scenePhase)` on every activation and
     /// backgrounding. No-op when automatic backup is off, no folder is
     /// remembered, or the last run was less than `minimumInterval` ago.
     @MainActor
@@ -73,7 +73,7 @@ enum AutoBackupEngine {
 
     /// Notification posted when an automatic backup run finishes (success or
     /// failure), so the settings page can refresh its status lines.
-    static let didFinishNotification = Notification.Name("app.bitchord.autoBackupDidFinish")
+    static let didFinishNotification = Notification.Name("com.sushil.antara.autoBackupDidFinish")
 
     /// Whether a backup is currently running, for the settings page's
     /// progress indicator.
@@ -97,7 +97,7 @@ enum AutoBackupEngine {
         // the defer below.
         #if os(iOS)
         var backgroundTaskID: UIBackgroundTaskIdentifier = .invalid
-        backgroundTaskID = UIApplication.shared.beginBackgroundTask(withName: "BitChordAutoBackup") {
+        backgroundTaskID = UIApplication.shared.beginBackgroundTask(withName: "AntaraAutoBackup") {
             if backgroundTaskID != .invalid {
                 UIApplication.shared.endBackgroundTask(backgroundTaskID)
                 backgroundTaskID = .invalid
@@ -180,7 +180,7 @@ enum AutoBackupEngine {
             }
 
             // Prune this device's older snapshots, keeping the newest N. Only
-            // files that parse as BitChord backups carrying this device's id
+            // files that parse as Antara backups carrying this device's id
             // are touched — another device's snapshots, and files this app
             // never wrote, are left alone.
             pruneOldSnapshots(in: folder, deviceId: deviceId)
@@ -251,7 +251,7 @@ enum AutoBackupEngine {
     /// Removes this device's older automatic backups beyond the keep count.
     ///
     /// A file is pruned only when all three hold: the name matches the
-    /// auto-backup pattern, the file parses as a BitChord snapshot, and the
+    /// auto-backup pattern, the file parses as an Antara snapshot, and the
     /// device record inside carries this device's id. A hand-placed file,
     /// another device's snapshot, or a corrupt file that will not parse is
     /// never touched. iCloud placeholders that have not downloaded are

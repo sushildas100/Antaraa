@@ -1,5 +1,5 @@
 import Foundation
-import BitChordShared
+import AntaraShared
 
 // Karaoke: real stem separation with four levels, or the vocals alone on a
 // device too slow or too small for that, and its interplay with Automix.

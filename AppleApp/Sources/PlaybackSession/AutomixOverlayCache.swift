@@ -26,7 +26,7 @@ enum AutomixOverlayCache {
 
     private static var directory: URL? {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first?
-            .appendingPathComponent("BitChord", isDirectory: true)
+            .appendingPathComponent("Antara", isDirectory: true)
             .appendingPathComponent(folderName, isDirectory: true)
     }
 

@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 
 /// YouTube Music's signed-in "Mixed for you" page, presented as Radio.
 ///

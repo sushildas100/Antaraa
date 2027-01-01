@@ -912,7 +912,7 @@ impl<S: Read + Seek> DsdDecoder<S> {
     }
 
     pub fn implementation(&self) -> &str {
-        "BitChord DSD decimator"
+        "Antara DSD decimator"
     }
 
     pub fn layout(&self) -> String {
@@ -1496,7 +1496,7 @@ mod tests {
         let sample_count = 2_822_400; // one second
         let bits = test_bits(2, ((sample_count + 7) / 8) as usize, 29);
         let bytes = build_dsf(2_822_400, 2, sample_count, true, &bits);
-        let path = std::env::temp_dir().join(format!("bitchord-dsd-probe-{}.dsf", std::process::id()));
+        let path = std::env::temp_dir().join(format!("antara-dsd-probe-{}.dsf", std::process::id()));
         std::fs::write(&path, &bytes).unwrap();
         let info = probe(path.to_str().unwrap()).expect("probe must read a DSF header");
         assert_eq!(info.container, DsdContainer::Dsf);
@@ -1508,7 +1508,7 @@ mod tests {
         std::fs::remove_file(&path).ok();
 
         // A non-DSD file probes as None.
-        let wav = std::env::temp_dir().join(format!("bitchord-dsd-probe-{}.wav", std::process::id()));
+        let wav = std::env::temp_dir().join(format!("antara-dsd-probe-{}.wav", std::process::id()));
         std::fs::write(&wav, b"RIFF").unwrap();
         assert!(probe(wav.to_str().unwrap()).is_none());
         std::fs::remove_file(&wav).ok();
@@ -1525,8 +1525,8 @@ mod tests {
         let bytes = build_dsf(2_822_400, 2, sample_count, true, &bits);
         let dir = std::env::temp_dir();
         for name in [
-            format!("bitchord-dsd-e2e-{}.dsf", std::process::id()),
-            format!("bitchord-dsd-e2e-{}.m4a", std::process::id()),
+            format!("antara-dsd-e2e-{}.dsf", std::process::id()),
+            format!("antara-dsd-e2e-{}.m4a", std::process::id()),
         ] {
             let path = dir.join(&name);
             std::fs::write(&path, &bytes).unwrap();

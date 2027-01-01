@@ -1,6 +1,6 @@
 import Foundation
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import MediaAccessibility
 #if os(iOS)
 import UIKit

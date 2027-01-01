@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 #if os(iOS)
 import UIKit
 #elseif os(macOS)
@@ -11,7 +11,7 @@ import AppKit
 /// single declaration. Five canonical tabs, upstream icons, search role pinned
 /// trailing. `@SceneStorage` keeps the last tab across launches.
 struct RootView: View {
-    @SceneStorage("bitchord.selectedTab") private var selection: Int = AppModel.Tab.home.rawValue
+    @SceneStorage("antara.selectedTab") private var selection: Int = AppModel.Tab.home.rawValue
     @Environment(PlaybackController.self) private var controller
     @Environment(AppModel.self) private var appModel
     @Environment(AuthController.self) private var auth
@@ -700,7 +700,7 @@ struct RootView: View {
                             .historyStack(pageHistories.navigator(RootPage.tab(.library)))
                             .modifier(iPadPlaybackChrome())
                     } label: { Text("Library") }
-                    .customizationID("bitchord.library.overview")
+                    .customizationID("antara.library.overview")
                     .defaultVisibility(.hidden, for: .sidebar)
                     .customizationBehavior(.disabled, for: .sidebar)
                     .tabPlacement(.sidebarOnly)
@@ -747,11 +747,11 @@ struct RootView: View {
                                 }
                             }
                         }
-                        .customizationID("bitchord.sidebar.playlist.\(playlist.playlistId)")
+                        .customizationID("antara.sidebar.playlist.\(playlist.playlistId)")
                         .tabPlacement(.sidebarOnly)
                     }
                 }
-                .customizationID("bitchord.sidebar.playlists")
+                .customizationID("antara.sidebar.playlists")
                 .defaultVisibility(.hidden, for: .tabBar)
             } else {
                 Tab("Home", systemImage: "house.fill", value: RootPage.tab(.home)) {

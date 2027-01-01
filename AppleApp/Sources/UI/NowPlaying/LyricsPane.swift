@@ -1,5 +1,5 @@
 import SwiftUI
-import BitChordShared
+import AntaraShared
 import UniformTypeIdentifiers
 import AVKit
 import CoreImage
@@ -737,7 +737,7 @@ struct LyricsPane: View {
         if alignmentInProgress { return String(localized: "Lyrics by \(sourceLabel) · aligning locally…") }
         if alignmentState == .complete { return String(localized: "Lyrics by \(sourceLabel) · fully synced locally by Antara") }
         if alignmentState == .partial { return String(localized: "Lyrics by \(sourceLabel) · partially synced locally by Antara") }
-        // Claim only what the audio actually timed. "Synced by BitChord" used
+        // Claim only what the audio actually timed. "Synced by Antara" used
         // to appear when a single line matched; a part-timed lyric now says
         // how much, and a pass that matched nothing claims nothing.
         if let coverage = alignedLocally, coverage.timed > 0 {

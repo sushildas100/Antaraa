@@ -35,10 +35,10 @@ struct Slot {
 /// magic-byte buffer loading (`Model::load`) so `.prev` fallback graphs parked
 /// during an automatic model update load cleanly regardless of extension.
 ///
-/// Safety: model files in BitChord's model store are immutable once verified
+/// Safety: model files in Antara's model store are immutable once verified
 /// and replaced atomically via rename, never truncated in place.
 pub(crate) fn load_model_file(path: &str) -> Result<Model, rten::LoadError> {
-    // SAFETY: BitChord verifies model files before exposing their paths and
+    // SAFETY: Antara verifies model files before exposing their paths and
     // replaces updates atomically rather than mutating mapped files in place.
     unsafe { Model::load_mmap(path) }
         .or_else(|_| Model::load_file(path))

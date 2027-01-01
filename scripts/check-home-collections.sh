@@ -2,7 +2,7 @@
 # Live smoke check using the production Swift decoder and Kotlin browse bridge.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-fw="$PWD/AppleApp/Frameworks/BitChordShared.xcframework/macos-arm64"
+fw="$PWD/AppleApp/Frameworks/AntaraShared.xcframework/macos-arm64"
 out="$PWD/build/home-collections"
 mkdir -p "$out"
 sed -n '1,/static let shared = InnertubeFeed()/p; /    func collection(/,/^    }/p; /    private func fetch(/,/^private final class MoodCallbackAdapter/{ /MoodCallbackAdapter/!p; }' AppleApp/Sources/App/InnertubeHome.swift >"$out/Feed.swift"
@@ -17,6 +17,6 @@ for kind in ["albums", "videos"] {
     guard !targets.isEmpty, Set(cards.map(\.id)).count == cards.count else { exit(1) }
 }
 SWIFT
-xcrun swiftc -F "$fw" -framework BitChordShared -Xlinker -rpath -Xlinker "$fw" \
+xcrun swiftc -F "$fw" -framework AntaraShared -Xlinker -rpath -Xlinker "$fw" \
     "$out/Feed.swift" "$out/main.swift" -o "$out/check"
 "$out/check"
