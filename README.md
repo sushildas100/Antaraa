@@ -153,7 +153,7 @@ An earlier build installed under a different app identifier remains a separate a
 
 <br>
 
-The app does not ship with a hosted Listen Together service. Enter a compatible server in the app, or set `LISTEN_TOGETHER_SERVER` in the environment or in the root `local.properties` file. With neither configured, the listener supplies a server in the app.
+Listen Together uses the Antara server by default. To use another compatible server, enter it in the app, or set `LISTEN_TOGETHER_SERVER` in the environment or in the root `local.properties` file.
 
 </details>
 

@@ -76,23 +76,19 @@ kotlin {
 
 // ---- Build-time configuration ---------------------------------------------
 //
-// Kept out of the source tree on purpose. A build-time value is the one kind of
-// configuration that gets baked into every install and cannot be corrected by the
-// person running it, so it has to be something the *distributor* chose on purpose
-// rather than something a developer left lying around in a committed file.
-//
-// Both sources below are gitignored or outside the repository, so a fresh checkout
-// gets the empty default. See `BuildDefaults.kt` for what an empty one means.
+// Antara's own server is the default, as in the Android app. Both sources below are
+// gitignored or outside the repository and replace it for one build; a blank value
+// counts as unset. Listeners can still enter another server in the app.
 val localProps = Properties().apply {
     val f = rootProject.file("local.properties")
     if (f.exists()) f.inputStream().use { load(it) }
 }
 
-/** A party server to bake in. Empty means "the listener must supply one". */
+/** The party server to bake in. */
 val listenTogetherServer: String = (
-    localProps.getProperty("LISTEN_TOGETHER_SERVER")
-        ?: System.getenv("LISTEN_TOGETHER_SERVER")
-        ?: ""
+    localProps.getProperty("LISTEN_TOGETHER_SERVER")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("LISTEN_TOGETHER_SERVER")?.takeIf { it.isNotBlank() }
+        ?: "https://antara-listen-together.onrender.com"
     ).trim()
 
 // Escaped for a Kotlin string literal, because a server address reaches this file
@@ -110,7 +106,7 @@ val generateDefaults = tasks.register("generateDefaults") {
     // That is the worst possible failure for this file — a build-time value that
     // silently refuses to change, so a distributor who removes a server ships the
     // server anyway. A missing file is a legitimate input state, not an error: the
-    // empty default is the shipped one. `files` rather than `file(...).optional()`:
+    // default above is the shipped one. `files` rather than `file(...).optional()`:
     // Gradle validates a single-file input as existing even when it is optional, so
     // a fresh checkout failed here; a file collection may name a file that is absent.
     inputs.files(localFile)
@@ -126,14 +122,8 @@ val generateDefaults = tasks.register("generateDefaults") {
             |/** Build-time configuration. See `shared/build.gradle.kts` for where each value comes from. */
             |object BuildDefaults {
             |    /**
-            |     * The party server baked into this build, or an empty string when the
-            |     * distributor chose not to name one.
-            |     *
-            |     * Empty is the shipped default on purpose. A party server is a
-            |     * deployment somebody has to run and keep running, and naming one
-            |     * here means every install on this build is coupled to its uptime and
-            |     * its address. So the default is to ask the listener for theirs, which
-            |     * is also the only value that keeps working when they change it.
+            |     * The party server baked into this build: Antara's own, unless the
+            |     * distributor named another. A server the listener enters wins over it.
             |     */
             |    const val LISTEN_TOGETHER_SERVER: String = "$escaped"
             |}
