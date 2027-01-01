@@ -22,7 +22,7 @@ YouTube Music, your own library, DJ-style Automix and Hi-Res playback.
 
 <br>
 
-<img src="artwork/cover-exports/BitChord-Cover-1080p-1920x1080.png" alt="Antara on Mac, iPad and iPhone" width="100%">
+<img src="artwork/cover-exports/Antara-Cover-1080p-1920x1080.png" alt="Antara on Mac, iPad and iPhone" width="100%">
 
 </div>
 
