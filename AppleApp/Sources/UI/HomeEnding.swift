@@ -81,15 +81,20 @@ struct HomeEnding: View {
 
     private func words(_ line: String, unit u: CGFloat) -> some View {
         let ink = dark ? Color.white : Color(red: 0.106, green: 0.063, blue: 0.188)
-        return Text(verbatim: line)
+        let text = Text(verbatim: line)
             .font(.system(size: 98 * u, weight: .heavy))
             .tracking(-4 * u)
             .lineLimit(1)
             .fixedSize()
-            .foregroundStyle(LinearGradient(
+        // Cut out of the gradient rather than drawn in it: the letters are set
+        // close enough to touch, and see-through ink would show double there.
+        return text.hidden().overlay {
+            LinearGradient(
                 colors: [ink.opacity(dark ? 0.30 : 0.26), ink.opacity(dark ? 0.13 : 0.12)],
                 startPoint: .top, endPoint: .bottom
-            ))
+            )
+            .mask { text }
+        }
     }
 
     private func glow(
