@@ -27,6 +27,10 @@ struct HomeView: View {
     @State private var homeEditorPresented = false
     /// Counts taps on the dressed-up mark; each sets off confetti.
     @State private var confettiBurst = 0
+    #if os(iOS)
+    /// The large greeting has scrolled under the bar, which then names the page.
+    @State private var scrolled = false
+    #endif
 
     private var occasion: Occasion? { OccasionClock.shared.today }
 
@@ -42,6 +46,11 @@ struct HomeView: View {
                     TopBarLeadingItems(showsMark: occasion == nil)
                     if let recap = feed.recap, let entry = RecapStore.fresh(in: recap) {
                         RecapBadgeToolbarItem(entry: entry, page: recap)
+                    }
+                    // The mark's sound wave runs on to the buttons. A festive
+                    // day's mark stands in the page, and the wave beside it.
+                    if occasion == nil {
+                        HomeWaveToolbarItem(title: greetingTitle, scrolled: scrolled)
                     }
                     ToolbarItem(placement: .topBarTrailing) {
                         CustomizeHomeButton(isPresented: $homeEditorPresented)
@@ -198,15 +207,33 @@ struct HomeView: View {
         }
     }
 
-    /// The mark, dressed up for the day, at the head of the page.
+    /// The mark, dressed up for the day, at the head of the page, and the
+    /// sound wave running on from it. On other days the iPhone and iPad have
+    /// both in the top bar, and the Mac, whose sidebar has the mark, the wave.
     @ViewBuilder
-    private var festiveMark: some View {
+    private var pageHead: some View {
         if let occasion {
-            FestiveHomeMark(occasion: occasion) { confettiBurst += 1 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+            HStack(alignment: .bottom, spacing: 18) {
+                FestiveHomeMark(occasion: occasion) { confettiBurst += 1 }
+                SoundWave().frame(maxWidth: .infinity).frame(height: 44)
+            }
+            .padding(.horizontal, 24)
+            .padding(.top, 8)
+        } else {
+            #if os(macOS)
+            SoundWave()
+                .frame(maxWidth: .infinity)
+                .frame(height: 48)
                 .padding(.horizontal, 24)
                 .padding(.top, 8)
+            #endif
         }
+    }
+
+    /// Nothing more to load, so the scroll ends on the cassette.
+    private var atEnd: Bool {
+        (feed.continuation ?? "").isEmpty && feed.paginationError == nil
+            && !feed.loadingMore && !feed.loadingShelves
     }
 
     @ViewBuilder
@@ -214,7 +241,7 @@ struct HomeView: View {
         switch feed.phase {
         case .loading:
             ScrollView {
-                festiveMark
+                pageHead
                 HomeFeedSkeleton()
             }
         case .failed(let message):
@@ -226,7 +253,7 @@ struct HomeView: View {
             ) { Task { await feed.load() } }
         case .loaded(let shelves):
             ScrollView {
-                festiveMark
+                pageHead
                 if !feed.chips.isEmpty {
                     HomeChipBar(chips: feed.chips, state: chipState).padding(.top, 12)
                 }
@@ -268,15 +295,57 @@ struct HomeView: View {
                             .accessibilityElement(children: .contain)
                             .accessibilityHint(message)
                         }
+                        if atEnd, !shelves.isEmpty {
+                            // Edge to edge, out of the shelves' gutter.
+                            HomeEnding().padding(.horizontal, -24)
+                        }
                     }
                     .padding(.horizontal, 24)
                     .padding(.vertical, 20)
                 }
             }
+            #if os(iOS)
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentOffset.y + geometry.contentInsets.top > 30
+            } action: { _, isScrolled in
+                withAnimation(.easeInOut(duration: 0.2)) { scrolled = isScrolled }
+            }
+            #endif
             .modifier(ExternalScrollPosition(position: scrollPosition))
         }
     }
 }
+
+#if os(iOS)
+/// The sound wave between the mark and the top bar's buttons, giving way to the
+/// page's name once the large title has scrolled off.
+private struct HomeWaveToolbarItem: ToolbarContent {
+    let title: String
+    let scrolled: Bool
+
+    var body: some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            ToolbarItem(placement: .principal) { label }
+                .sharedBackgroundVisibility(.hidden)
+        } else {
+            ToolbarItem(placement: .principal) { label }
+        }
+    }
+
+    private var label: some View {
+        ZStack {
+            SoundWave().opacity(scrolled ? 0 : 1)
+            Text(title)
+                .font(.headline)
+                .lineLimit(1)
+                .opacity(scrolled ? 1 : 0)
+                .accessibilityHidden(!scrolled)
+        }
+        .frame(minWidth: 40, idealWidth: 180, maxWidth: .infinity)
+        .frame(height: 40)
+    }
+}
+#endif
 
 /// The Home loading state mirrors the loaded feed's structure — chip capsules,
 /// the sign-in banner, then every section in the editor's arranged order — so
