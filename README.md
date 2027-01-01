@@ -27,7 +27,7 @@ YouTube Music, your own library, DJ-style Automix and Hi-Res playback.
 </div>
 
 > [!IMPORTANT]
-> This is an unofficial Apple-platform port of [BitChord](https://github.com/TeamBitChord/BitChord) by [Kushagra Singh](https://github.com/kushagrasinghx). It is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
+> Antara is an independent music client. It is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion. See [License & Credits](#license--credits) for open-source attributions.
 
 ## Download
 
@@ -187,11 +187,8 @@ Bug reports, ideas and pull requests are welcome in [Issues](https://github.com/
 
 **Contributors to this port**
 
-<a href="https://github.com/bagumamartin/BitChord/graphs/contributors"><img src="https://contrib.rocks/image?repo=bagumamartin/BitChord" alt="Contributors to BitChord for Apple"></a>
 
-**And the BitChord contributors this port builds on**
 
-<a href="https://github.com/TeamBitChord/BitChord/graphs/contributors"><img src="https://contrib.rocks/image?repo=TeamBitChord/BitChord&max=60&columns=12" alt="Contributors to upstream BitChord"></a>
 
 </div>
 
