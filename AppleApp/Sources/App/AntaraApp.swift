@@ -87,7 +87,6 @@ struct AntaraApp: App {
                 // Inside the environment calls below: the toolbar's button and
                 // sheet read the controller, auth and toast models.
                 .background(SettingsDeepLinkOpener())
-                .modifier(MacWindowAccountToolbar())
                 .allowsWindowActivationEvents(true)
                 #endif
                 .environment(controller)
