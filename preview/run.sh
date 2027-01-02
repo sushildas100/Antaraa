@@ -1,13 +1,17 @@
 set -eux
 mkdir -p out build
 for f in HomeStrings AccountCard; do sed 's/^import AntaraShared$//' AppleApp/Sources/UI/$f.swift > build/$f.swift; done
-sed -i "" 's/Image("account-wall")/Image(colorScheme == .dark ? "account-wall-dark" : "account-wall-light")/' build/AccountCard.swift
 cp preview/App.swift build/
 SDK=$1
 if [ $SDK = macosx ]; then T=arm64-apple-macos15.0; APP=build/P.app; B=$APP/Contents/MacOS; R=$APP/Contents/Resources; PL=$APP/Contents/Info.plist; PF=macosx
 else T=arm64-apple-ios18.0-simulator; APP=build/P.app; B=$APP; R=$APP; PL=$APP/Info.plist; PF=iphonesimulator; fi
 mkdir -p $B $R
-cp AppleApp/Assets.xcassets/account-wall.imageset/*.png $R/
+mkdir -p build/A.xcassets
+cp AppleApp/Assets.xcassets/Contents.json build/A.xcassets/
+cp -R AppleApp/Assets.xcassets/account-wall.imageset build/A.xcassets/
+if [ $SDK = macosx ]; then MIN=15.0; else MIN=18.0; fi
+xcrun actool build/A.xcassets --compile $R --platform $PF --minimum-deployment-target $MIN $([ $SDK = macosx ] && echo "--target-device mac" || echo "--target-device iphone --target-device ipad") --errors --warnings
+ls -la $R; test -f $R/Assets.car
 cat > $PL <<X
 <?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>p.preview</string><key>CFBundleExecutable</key><string>P</string><key>CFBundleName</key><string>P</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1</string><key>CFBundleShortVersionString</key><string>1</string><key>UILaunchScreen</key><dict/><key>UIApplicationSceneManifest</key><dict><key>UIApplicationSupportsMultipleScenes</key><false/></dict><key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array><key>MinimumOSVersion</key><string>18.0</string></dict></plist>
 X
