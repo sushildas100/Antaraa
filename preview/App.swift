@@ -121,7 +121,7 @@ struct CardPage: View {
     private let arrow = Edge.bottom
     private var content: some View {
         card.frame(width: width).fixedSize(horizontal: false, vertical: true)
-            .background(AccountLine.panel(scheme)).presentationBackground(AccountLine.wall(scheme))
+            .background(AccountLine.panel(scheme), ignoresSafeAreaEdges: []).presentationBackground(AccountLine.wall(scheme))
     }
     #else
     private let arrow = Edge.top
@@ -130,7 +130,7 @@ struct CardPage: View {
             .scrollBounceBehavior(.basedOnSize)
             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if $0 > 0 { width = $0 } }
             .frame(idealWidth: 344, maxWidth: 380, idealHeight: height, maxHeight: height)
-            .background(AccountLine.panel(scheme))
+            .background(AccountLine.panel(scheme), ignoresSafeAreaEdges: [])
             .presentationCompactAdaptation(.popover)
             .presentationBackground(AccountLine.wall(scheme))
     }
