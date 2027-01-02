@@ -55,7 +55,6 @@ struct Root: View {
                     Row(title: "Top Picks for You", card: 212, height: 283, named: false); Row(title: "New releases", card: side, height: side, named: true); Row(title: "Music videos", card: side * 1.65, height: side * 0.93, named: true); Row(title: "Find Your Mood", card: side, height: side, named: true)
                 }.padding(.horizontal, 24).padding(.vertical, 20)
             }
-            .environment(\.homeStrings, true)
             .scrollPosition($position)
             .navigationTitle("Good evening, Sushil")
             .toolbar {
@@ -86,8 +85,8 @@ struct Row: View {
                         VStack(alignment: .leading, spacing: 8) {
                             RoundedRectangle(cornerRadius: 10).fill(LinearGradient(colors: [[.orange, .purple], [.teal, .blue], [.red, .orange], [.indigo, .pink]][i % 4], startPoint: .topLeading, endPoint: .bottomTrailing)).frame(width: card, height: height).shadow(color: .black.opacity(0.15), radius: 5, y: 2)
                             if named {
-                                Text(names[i % 5]).font(.callout.weight(.medium)).lineLimit(1).overHomeStrings()
-                                Text("Album").font(.footnote).foregroundStyle(.secondary).overHomeStrings()
+                                Text(names[i % 5]).font(.callout.weight(.medium)).lineLimit(1)
+                                Text("Album").font(.footnote).foregroundStyle(.secondary)
                             }
                         }.frame(width: card, alignment: .leading)
                     }
@@ -95,7 +94,6 @@ struct Row: View {
             }
             .contentMargins(.horizontal, 24, for: .scrollContent)
             .padding(.horizontal, -24)
-            .homeStrings(behind: StringRow(card: card, gap: 14, art: named ? height : nil))
         }
     }
 }

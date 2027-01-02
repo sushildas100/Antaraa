@@ -18,14 +18,14 @@ X
 xcrun --sdk $PF swiftc -swift-version 5 -parse-as-library -target $T -o $B/P build/*.swift
 codesign -s - --force $APP
 if [ $SDK = macosx ]; then
-i=0; for m in "-look light -card 1" "-look dark -card 2"; do i=$((i+1)); open -n $APP --args $m; sleep 7; screencapture -x out/mac-$i.png; pkill -x P; sleep 1; done
+i=0; for m in "-look light -card 1" "-look dark -card 2" "-look dark" "-look light"; do i=$((i+1)); open -n $APP --args $m; sleep 7; screencapture -x out/mac-$i.png; pkill -x P; sleep 1; done
 else
   dev() { xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];c=[(k,x['udid']) for k,v in sorted(d.items()) if 'iOS' in k for x in v if x['name'].startswith('$1') and 'Max' not in x['name']];print(c[-1][1])"; }
   D=$(dev "$2"); xcrun simctl boot $D; xcrun simctl bootstatus $D -b; date; xcrun simctl install $D $APP
   N=$3
   snap() { n=$1; shift; xcrun simctl launch --terminate-running-process $D p.preview "$@"; sleep 6; xcrun simctl io $D screenshot out/$N-$n.png; date; }
 xcrun simctl ui $D appearance light; snap card1 -card 1; snap card3 -card 3
-  if [ $N = ipad ]; then snap home; fi
+  snap home; snap home-scroll -scroll 420
   xcrun simctl ui $D appearance dark; snap card1-dark -card 1
-  if [ $N = iphone ]; then snap manage-dark -card 2 -manage 1; snap rtl -card 2 -AppleLanguages "(ar)" -AppleTextDirection YES -NSForceRightToLeftWritingDirection YES; else snap home-dark; fi
+  if [ $N = iphone ]; then snap manage-dark -card 2 -manage 1; snap rtl -card 2 -AppleLanguages "(ar)" -AppleTextDirection YES -NSForceRightToLeftWritingDirection YES; fi; snap home-dark
 fi
