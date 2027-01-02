@@ -17,6 +17,18 @@ struct AccountPhoto: Identifiable {
     var avatar: String?
     var selected = false
     let choose: () -> Void
+
+    /// As many of its words as there is room for under the photo. The whole
+    /// name is under the line.
+    var shortName: String {
+        let words = name.split(whereSeparator: \.isWhitespace)
+        guard var short = words.first.map(String.init) else { return "" }
+        for word in words.dropFirst() {
+            if short.count + 1 + word.count > 13 { break }
+            short += " " + word
+        }
+        return short
+    }
 }
 
 /// Where photos of given widths hang, side by side. The few that fit are kept
@@ -181,11 +193,12 @@ private struct PeggedPhoto: View {
             // Written on the photo, which does not grow with the text size. The
             // name is also under the line, which does.
             Group {
-                if let photo { Text(verbatim: photo.name) } else { Text("Add") }
+                if let photo { Text(verbatim: photo.shortName) } else { Text("Add") }
             }
             .font(.system(size: max(width * 0.115, part * 21), weight: .bold))
             .foregroundStyle(Color(red: 0.090, green: 0.090, blue: 0.106))
             .lineLimit(1)
+            .minimumScaleFactor(0.7)
             .padding(.horizontal, edge)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             if photo != nil {
