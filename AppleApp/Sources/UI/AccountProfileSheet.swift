@@ -18,7 +18,7 @@ struct AccountProfileSheet: View {
     @State private var managing = false
     @State private var leaving: AccountSummary?
     @State private var confirming = false
-    @State private var width: CGFloat = 380
+    @State private var width: CGFloat = 344
     @State private var height: CGFloat = 460
 
     /// The account this sheet is showing, or nil for "whichever is selected".
@@ -30,7 +30,6 @@ struct AccountProfileSheet: View {
 
     var body: some View {
         content
-            .background(AccountLine.panel(colorScheme))
             .task(id: auth.listeningAs?.id) { await auth.refreshChannels() }
             .confirmationDialog(
                 isListening(leaving) ? Text("Sign Out") : Text("Remove Account"),
@@ -56,6 +55,8 @@ struct AccountProfileSheet: View {
     #if os(macOS)
     private var content: some View {
         card.frame(width: width).fixedSize(horizontal: false, vertical: true)
+            .background(AccountLine.panel(colorScheme))
+            .presentationBackground(AccountLine.wall(colorScheme))
     }
     #else
     private var content: some View {
@@ -65,13 +66,12 @@ struct AccountProfileSheet: View {
         }
         .scrollBounceBehavior(.basedOnSize)
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if $0 > 0 { width = $0 } }
-        // As wide as this on an iPad, which fits the sheet to it.
-        .frame(idealWidth: 440, idealHeight: height)
-        .ignoresSafeArea(edges: .top)
-        .presentationSizing(.fitted)
-        .presentationDetents([.height(height)])
-        .presentationDragIndicator(.visible)
-        .presentationBackground(AccountLine.panel(colorScheme))
+        // No wider than the narrowest iPhone has room for.
+        .frame(idealWidth: 344, maxWidth: 380, idealHeight: height, maxHeight: height)
+        .background(AccountLine.panel(colorScheme))
+        .presentationCompactAdaptation(.popover)
+        // Shows in the pointer to the button, which the card's wall runs up into.
+        .presentationBackground(AccountLine.wall(colorScheme))
     }
     #endif
 
@@ -351,7 +351,8 @@ struct TopBarAccountButton: View {
                     auth.stepProfile(forward: value.translation.height > 0)
                 }
         )
-        .sheet(isPresented: $showingProfiles) {
+        // Joined to the button it opens from, on an iPhone too.
+        .popover(isPresented: $showingProfiles) {
             AccountProfileSheet(scopedAccountId: auth.listeningAs?.id)
                 .toastHost()
                 .environment(controller)
@@ -450,7 +451,7 @@ struct AccountAvatarButton: View {
         .opacity(auth.signedIn && auth.listeningAs != nil ? 1 : 0.4)
         .accessibilityLabel(auth.listeningAs.map { String(localized: "Listening as \($0.activeProfile?.name ?? $0.displayName)") } ?? String(localized: "Not signed in"))
         .accessibilityHint("Choose which YouTube channel to listen as")
-        .sheet(isPresented: $showingSheet) {
+        .popover(isPresented: $showingSheet) {
             AccountProfileSheet(scopedAccountId: auth.listeningAs?.id)
                 .toastHost()
                 .environment(controller)

@@ -32,8 +32,6 @@ enum MacInspectorKind: String, Identifiable {
 extension EnvironmentValues {
     /// The inspector the pill's lyrics and queue buttons open and close.
     @Entry var macInspectorSelection: Binding<MacInspectorKind?> = .constant(nil)
-    /// The main window's account sheet, owned by `MacWindowAccountToolbar`.
-    @Entry var macAccountSheet: Binding<Bool> = .constant(false)
 }
 
 /// The main window's trailing controls: account, then Downloads.
@@ -171,7 +169,7 @@ private struct WindowWidthReader: NSViewRepresentable {
 /// matching the account control used by the other Apple shells.
 private struct MacAccountToolbarButton: View {
     @Environment(AuthController.self) private var auth
-    @Environment(\.macAccountSheet) private var isPresented
+    @State private var presented = false
 
     @MainActor
     private static func toolbarIcon(_ image: Image) -> NSImage? {
@@ -183,14 +181,12 @@ private struct MacAccountToolbarButton: View {
     }
 
     var body: some View {
-        Menu {
-            Button(auth.signedIn ? "Account and Profiles" : "Sign In", systemImage: "person.crop.circle") {
-                isPresented.wrappedValue = true
-            }
+        Button {
+            presented.toggle()
         } label: {
             Group {
                 if auth.signedIn, let photo = auth.accountPhotoUrl {
-                    // AppKit can extract the original image from a Menu label,
+                    // AppKit can extract the original image from a toolbar label,
                     // bypassing SwiftUI's frame and clip. Give it only the crop.
                     AsyncImage(url: URL(string: photo)) { phase in
                         if let image = phase.image, let icon = Self.toolbarIcon(image) {
@@ -213,19 +209,7 @@ private struct MacAccountToolbarButton: View {
         }
         .help(auth.signedIn ? "Account and profiles" : "Sign in")
         .accessibilityLabel(auth.signedIn ? "Account and profiles" : "Sign in")
-    }
-}
-
-struct MacWindowAccountToolbar: ViewModifier {
-    @State private var presentsAccount = false
-
-    func body(content: Content) -> some View {
-        // The button itself is in `MacWindowControls`; this owns its sheet.
-        content
-            .environment(\.macAccountSheet, $presentsAccount)
-            .sheet(isPresented: $presentsAccount) {
-                AccountProfileSheet()
-            }
+        .popover(isPresented: $presented, arrowEdge: .bottom) { AccountProfileSheet() }
     }
 }
 

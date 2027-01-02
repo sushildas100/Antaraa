@@ -78,6 +78,11 @@ struct AccountLine: View {
         scheme == .dark ? Color(red: 0.078, green: 0.078, blue: 0.098) : Color(red: 0.984, green: 0.984, blue: 0.992)
     }
 
+    /// The colour along the top of the wall, for what the card is joined to there.
+    static func wall(_ scheme: ColorScheme) -> Color {
+        scheme == .dark ? Color(red: 0.227, green: 0.184, blue: 0.165) : Color(red: 0.937, green: 0.886, blue: 0.816)
+    }
+
     private var part: CGFloat { width / PegLine.across }
 
     private var line: PegLine {
