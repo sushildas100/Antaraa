@@ -33,7 +33,6 @@ struct HomeView: View {
     var body: some View {
         PageStack {
             content
-                .environment(\.homeStrings, true)
                 .overlay { FestiveConfetti(occasion: occasion, burst: confettiBurst) }
                 .navigationTitle(greetingTitle)
                 .toolbar {
