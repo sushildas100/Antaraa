@@ -485,7 +485,6 @@ struct ShelfCarousel: View {
             }
             .padding(.vertical, 2)
         }
-        .homeStrings(behind: StringRow(card: cardSide, gap: 14, art: cardSide, gutter: inset))
     }
 
     /// VIDEO: every card widescreen, upstream's `VideoShelfCard` row — a shelf
@@ -500,10 +499,6 @@ struct ShelfCarousel: View {
             }
             .padding(.vertical, 2)
         }
-        .homeStrings(behind: StringRow(
-            card: cardSide * Self.videoCardWidthRatio, gap: 14,
-            art: cardSide * Self.videoCardWidthRatio * 9 / 16, gutter: inset
-        ))
     }
 
     /// LIST: track rows four to a column, the columns paging sideways —
@@ -865,13 +860,11 @@ struct ShelfCardView: View {
                     ExplicitMark(color: .secondary, size: 11)
                 }
             }
-            .overHomeStrings()
             if let subtitle = card.subtitle, !subtitle.isEmpty {
                 Text(subtitle)
                     .font(Theme.Fonts.itemSubtitle)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                    .overHomeStrings()
             }
         }
         .frame(width: artworkSide, alignment: .leading)
@@ -1018,13 +1011,11 @@ struct ShelfVideoCard: View {
                         ExplicitMark(color: .secondary, size: 11)
                     }
                 }
-                .overHomeStrings()
                 if let subtitle = card.subtitle, !subtitle.isEmpty {
                     Text(subtitle)
                         .font(Theme.Fonts.itemSubtitle)
                         .foregroundStyle(.secondary)
                         .lineLimit(1)
-                        .overHomeStrings()
                 }
             }
             .frame(width: width, alignment: .leading)
@@ -1225,7 +1216,6 @@ struct HeroShelf: View {
                     }
                 }
             }
-            .homeStrings(behind: StringRow(card: heroSide, gap: 16, gutter: inset, margin: 0))
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
