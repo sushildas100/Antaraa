@@ -55,7 +55,7 @@ struct AccountProfileSheet: View {
     #if os(macOS)
     private var content: some View {
         card.frame(width: width).fixedSize(horizontal: false, vertical: true)
-            .background(AccountLine.panel(colorScheme))
+            .background(AccountLine.panel(colorScheme), ignoresSafeAreaEdges: [])
             .presentationBackground(AccountLine.wall(colorScheme))
     }
     #else
@@ -68,7 +68,7 @@ struct AccountProfileSheet: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if $0 > 0 { width = $0 } }
         // No wider than the narrowest iPhone has room for.
         .frame(idealWidth: 344, maxWidth: 380, idealHeight: height, maxHeight: height)
-        .background(AccountLine.panel(colorScheme))
+        .background(AccountLine.panel(colorScheme), ignoresSafeAreaEdges: [])
         .presentationCompactAdaptation(.popover)
         // Shows in the pointer to the button, which the card's wall runs up into.
         .presentationBackground(AccountLine.wall(colorScheme))
