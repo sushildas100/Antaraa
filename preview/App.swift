@@ -99,7 +99,8 @@ struct Row: View {
 }
 
 struct CardPage: View {
-    @State private var width: CGFloat = 380
+    @State private var width: CGFloat = 344
+    @State private var height: CGFloat = 460
     @State private var shown = false
     @Environment(\.colorScheme) private var scheme
     private func person(_ n: String, _ on: Bool = false) -> AccountPhoto { AccountPhoto(id: n, name: n, selected: on) {} }
@@ -111,29 +112,38 @@ struct CardPage: View {
             HStack { ForEach(["Manage", "Settings"], id: \.self) { Text($0).frame(maxWidth: .infinity, minHeight: 48).background(.primary.opacity(0.07), in: .rect(cornerRadius: 15)) } }.padding(14)
         }
     }
-    var body: some View {
-        #if os(macOS)
-        card.frame(width: 380).background(AccountLine.panel(scheme)).preferredColorScheme(arg("look") == "dark" ? .dark : .light)
-        #else
-        Color.gray.ignoresSafeArea().task { shown = true }.sheet(isPresented: $shown) { Sheet(card: card, width: $width) }
-        #endif
+    private var button: some View {
+        Button { shown = true } label: { Text("S").font(.headline).foregroundStyle(.white).frame(width: 34, height: 34).background(.blue, in: .circle) }
+            .buttonStyle(.plain)
+            .popover(isPresented: $shown, arrowEdge: arrow) { content }
     }
-}
-#if os(iOS)
-struct Sheet<C: View>: View {
-    let card: C; @Binding var width: CGFloat
-    @State private var height: CGFloat = 460
-    @Environment(\.colorScheme) private var colorScheme
-    var body: some View {
+    #if os(macOS)
+    private let arrow = Edge.bottom
+    private var content: some View {
+        card.frame(width: width).fixedSize(horizontal: false, vertical: true)
+            .background(AccountLine.panel(scheme)).presentationBackground(AccountLine.wall(scheme))
+    }
+    #else
+    private let arrow = Edge.top
+    private var content: some View {
         ScrollView { card.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 } }
-        .scrollBounceBehavior(.basedOnSize)
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if $0 > 0 { width = $0 } }
-        .frame(idealWidth: 440, idealHeight: height)
-        .ignoresSafeArea(edges: .top)
-        .presentationSizing(.fitted)
-        .presentationDetents([.height(height)])
-        .presentationDragIndicator(.visible)
-        .presentationBackground(AccountLine.panel(colorScheme))
+            .scrollBounceBehavior(.basedOnSize)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if $0 > 0 { width = $0 } }
+            .frame(idealWidth: 344, maxWidth: 380, idealHeight: height, maxHeight: height)
+            .background(AccountLine.panel(scheme))
+            .presentationCompactAdaptation(.popover)
+            .presentationBackground(AccountLine.wall(scheme))
+    }
+    #endif
+    var body: some View {
+        NavigationStack {
+            ScrollView { LinearGradient(colors: [.orange, .purple], startPoint: .top, endPoint: .bottom).frame(height: 900).padding() }
+                .navigationTitle("Good evening")
+                .toolbar { ToolbarItem(placement: .primaryAction) { button } }
+        }
+        #if os(macOS)
+        .frame(minWidth: 900, minHeight: 600).preferredColorScheme(arg("look") == "dark" ? .dark : .light)
+        #endif
+        .task { try? await Task.sleep(for: .seconds(1)); shown = true }
     }
 }
-#endif
