@@ -1,0 +1,20 @@
+name: Preview
+on:
+  push:
+    branches: [render-preview]
+jobs:
+  render:
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ["iphonesimulator \"iPhone 17 Pro\" iphone", "iphonesimulator \"iPad Pro 11\" ipad", "macosx"]
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash preview/run.sh ${{ matrix.sdk }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ strategy.job-index }}
+          path: out/
