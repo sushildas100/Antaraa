@@ -111,6 +111,28 @@ struct HomeHeadString: View {
     }
 }
 
+/// One length of the tape hung from side to side, its ends `top` down and its
+/// bend `sag` under them. `hung(at:across:)` tells how low it hangs.
+struct HungString: View {
+    let top: CGFloat
+    let sag: CGFloat
+
+    var body: some View {
+        StringsView { size in [StringRun.hung(width: size.width, top: top, sag: sag)] }
+    }
+
+    /// How far under its ends the string is at `x`, for each 1 of its sag.
+    static func hung(at x: CGFloat, across width: CGFloat) -> CGFloat {
+        var (from, to): (CGFloat, CGFloat) = (0, 1)
+        for _ in 0..<16 {
+            let t = (from + to) / 2, s = 1 - t
+            let bends = 3 * s * s * t * width * StringRun.hangs + 3 * s * t * t * width * (1 - StringRun.hangs)
+            if t * t * t * (width + StringRun.out) - s * s * s * StringRun.out + bends < x { from = t } else { to = t }
+        }
+        return 3 * from * (1 - from)
+    }
+}
+
 // MARK: - Where they run
 
 /// One string: cubic curves end to end.
@@ -137,7 +159,9 @@ private struct StringRun {
 
     static let width: CGFloat = 8.5
     /// How far past the page's edges a string goes on.
-    private static let out: CGFloat = 24
+    static let out: CGFloat = 24
+    /// Where along its width a hung string bends, from either end.
+    static let hangs: CGFloat = 0.22
 
     private(set) var curves: [Curve] = []
     private var end: CGPoint
@@ -242,6 +266,12 @@ private struct StringRun {
             runs.append(trailing)
         }
         return runs
+    }
+
+    static func hung(width: CGFloat, top: CGFloat, sag: CGFloat) -> StringRun {
+        var run = StringRun(-out, top, lit: 1)
+        run.to(width * hangs, top + sag, width * (1 - hangs), top + sag, width + out, top)
+        return run
     }
 
     /// Straight across under the page's buttons, but for one loop that stands

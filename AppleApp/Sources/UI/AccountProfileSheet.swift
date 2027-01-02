@@ -4,20 +4,22 @@ import UIKit
 #endif
 import AntaraShared
 
-/// Account & Settings hub — Apple-style modal account sheet and profile switcher.
-///
-/// Combines the active identity card, YouTube channel/profile switcher,
-/// seamless inline push into Settings, and account actions (Add Account, Sign Out).
+/// Who is listening, and the way to everything about accounts: the channels as
+/// photos on a line to switch between, adding one, taking one off, Settings.
 struct AccountProfileSheet: View {
     @Environment(AuthController.self) private var auth
-    @Environment(PlaybackController.self) private var controller
     @Environment(AppModel.self) private var appModel
+    @Environment(\.colorScheme) private var colorScheme
     #if os(macOS)
     @Environment(\.openSettings) private var openSettings
     #endif
     @Environment(\.dismiss) private var dismiss
 
-    @State private var showingSignOutConfirm = false
+    @State private var managing = false
+    @State private var leaving: AccountSummary?
+    @State private var confirming = false
+    @State private var width: CGFloat = 380
+    @State private var height: CGFloat = 460
 
     /// The account this sheet is showing, or nil for "whichever is selected".
     let scopedAccountId: String?
@@ -26,207 +28,158 @@ struct AccountProfileSheet: View {
         self.scopedAccountId = scopedAccountId
     }
 
-    private var accounts: [AccountSummary] {
-        auth.accounts
-    }
-
-    private var channelAccounts: [AccountSummary] {
-        auth.signedIn ? accounts.filter { !$0.profiles.isEmpty } : []
-    }
-    /// One channel is already the header; a list is for choosing.
-    private var offersChannels: Bool {
-        channelAccounts.reduce(0) { $0 + $1.profiles.count } > 1
-    }
-
     var body: some View {
         content
+            .background(AccountLine.panel(colorScheme))
             .task(id: auth.listeningAs?.id) { await auth.refreshChannels() }
             .confirmationDialog(
-                "Sign Out",
-                isPresented: $showingSignOutConfirm,
-                titleVisibility: .visible
-            ) {
-                Button("Sign Out", role: .destructive) {
-                    auth.signOut()
+                isListening(leaving) ? Text("Sign Out") : Text("Remove Account"),
+                isPresented: $confirming,
+                titleVisibility: .visible,
+                presenting: leaving
+            ) { account in
+                if isListening(account) {
+                    Button("Sign Out", role: .destructive) { leave { auth.signOut() } }
+                } else {
+                    Button("Remove", role: .destructive) { leave { auth.removeAccount(accountId: account.id) } }
                 }
                 Button("Cancel", role: .cancel) {}
-            } message: {
-                Text("This also removes the sign-in from iCloud Keychain. Devices that already adopted it may remain signed in.")
+            } message: { account in
+                if isListening(account) {
+                    Text("This also removes the sign-in from iCloud Keychain. Devices that already adopted it may remain signed in.")
+                } else {
+                    Text("\(account.displayName) is removed from this device only.")
+                }
             }
     }
 
     #if os(macOS)
-    /// As tall as what it holds, up to where a long list of channels scrolls.
     private var content: some View {
-        VStack(spacing: 0) {
-            if channelAccounts.reduce(0, { $0 + $1.profiles.count }) > 6 {
-                ScrollView { groups }.frame(height: 480)
-            } else {
-                groups
-            }
-            HStack {
-                Spacer()
-                Button("Done") { dismiss() }
-                    .keyboardShortcut(.defaultAction)
-                    .controlSize(.large)
-            }
-            .padding(.horizontal, 20)
-            .padding(.bottom, 20)
-        }
-        .frame(width: 380)
-        .fixedSize(horizontal: false, vertical: true)
-    }
-
-    private var groups: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            if auth.signedIn {
-                identityHeader
-            } else {
-                signedOutCard
-            }
-            if offersChannels {
-                ForEach(channelAccounts) { account in
-                    VStack(alignment: .leading, spacing: 6) {
-                        channelsTitle(account)
-                            .font(.subheadline.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 12)
-                        SheetCard(account.profiles, inset: 60) { profileRow(account: account, profile: $0) }
-                    }
-                }
-            }
-            SheetCard(Action.available(signedIn: auth.signedIn), inset: 48) { actionRow($0) }
-        }
-        .padding(20)
+        card.frame(width: width).fixedSize(horizontal: false, vertical: true)
     }
     #else
     private var content: some View {
-        NavigationStack {
-            List {
-                Section {
-                    if auth.signedIn {
-                        identityHeader
-                            .listRowBackground(Color.clear)
-                            .listRowInsets(EdgeInsets())
-                    } else {
-                        signedOutCard
-                    }
-                }
-                if offersChannels {
-                    ForEach(channelAccounts) { account in
-                        Section {
-                            ForEach(account.profiles) { profileRow(account: account, profile: $0) }
-                        } header: {
-                            channelsTitle(account).textCase(nil)
-                        }
-                    }
-                }
-                Section { actionRow(.settings) }
-                if auth.signedIn {
-                    Section {
-                        actionRow(.add)
-                        actionRow(.signOut)
-                    }
-                }
-            }
-            .listStyle(.insetGrouped)
-            .refreshable { await auth.refreshChannels() }
-            .navigationTitle("Account")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
-                        .fontWeight(.semibold)
-                }
-            }
+        ScrollView {
+            card
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
         }
-        .presentationDetents([.medium, .large])
+        .scrollBounceBehavior(.basedOnSize)
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { if $0 > 0 { width = $0 } }
+        // As wide as this on an iPad, which fits the sheet to it.
+        .frame(idealWidth: 440, idealHeight: height)
+        .ignoresSafeArea(edges: .top)
+        .presentationSizing(.fitted)
+        .presentationDetents([.height(height)])
         .presentationDragIndicator(.visible)
+        .presentationBackground(AccountLine.panel(colorScheme))
     }
     #endif
 
-    // MARK: - Subviews
-
-    private enum Action: Identifiable {
-        case settings, add, signOut
-        var id: Self { self }
-        static func available(signedIn: Bool) -> [Action] { signedIn ? [.settings, .add, .signOut] : [.settings] }
+    private var card: some View {
+        VStack(spacing: 0) {
+            AccountLine(photos: managing ? logins : photos, managing: managing, width: width, add: addAccount)
+            if auth.signedIn { identity } else { signedOutCard.padding(.horizontal, 20) }
+            buttons
+        }
     }
 
-    @ViewBuilder
-    private func actionRow(_ action: Action) -> some View {
-        switch action {
-        case .settings:
-            row("Settings", "gearshape", opens: true) {
-                dismiss()
+    // MARK: - Who there is
+
+    private func isListening(_ account: AccountSummary?) -> Bool {
+        account != nil && auth.listeningAs?.id == account?.id
+    }
+
+    /// Everyone there is to listen as, the one listening first.
+    private var photos: [AccountPhoto] {
+        guard auth.signedIn else { return [] }
+        let all = auth.accounts.flatMap { account in
+            account.profiles.map { profile in
+                AccountPhoto(
+                    id: account.id + "/" + profile.id, name: profile.name, detail: profile.handle, avatar: profile.avatar,
+                    selected: isListening(account) && auth.listeningAs?.activeProfileId == profile.id
+                ) {
+                    auth.select(accountId: account.id, profileId: profile.id)
+                    #if os(iOS)
+                    Haptics.play(.tap)
+                    #endif
+                    dismiss()
+                }
+            }
+        }
+        // Signed in, but its channels are not known yet.
+        guard let listening = all.first(where: \.selected) else {
+            return [AccountPhoto(id: "listening", name: name, avatar: auth.accountPhotoUrl, selected: true) { dismiss() }] + all
+        }
+        return [listening] + all.filter { !$0.selected }
+    }
+
+    /// One photo for each login: signing out takes it with all its channels.
+    private var logins: [AccountPhoto] {
+        auth.accounts.map { account in
+            let face = account.profiles.first { !$0.isBrandAccount } ?? account.profiles.first
+            return AccountPhoto(id: account.id, name: account.displayName, avatar: face?.avatar) {
+                leaving = account
+                confirming = true
+            }
+        }
+    }
+
+    private var name: String {
+        auth.listeningAs?.activeProfile?.name ?? auth.accountName ?? auth.listeningAs?.displayName
+            ?? String(localized: "Signed In")
+    }
+
+    private func leave(_ action: () -> Void) {
+        action()
+        managing = false
+        dismiss()
+    }
+
+    // MARK: - Under the line
+
+    private var identity: some View {
+        let detail = [auth.listeningAs?.activeProfile?.handle, auth.accountEmail].compactMap { $0 }.first { !$0.isEmpty }
+        return VStack(spacing: 2) {
+            Group {
+                if managing { Text("Manage Accounts") } else { Text(verbatim: name) }
+            }
+            .font(.title2.weight(.bold))
+            .lineLimit(1)
+            Group {
+                if managing { Text("Sign Out") } else { Text(verbatim: detail ?? " ") }
+            }
+            .font(.subheadline)
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
+            .truncationMode(.middle)
+        }
+        .padding(.horizontal, 20)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var buttons: some View {
+        HStack(spacing: 8) {
+            if managing {
+                CardButton("Done") { managing = false }
+            } else {
+                if auth.signedIn, !auth.accounts.isEmpty {
+                    CardButton("Manage", symbol: "person.2") { managing = true }
+                }
+                CardButton("Settings", symbol: "gearshape") {
+                    dismiss()
+                    #if os(macOS)
+                    openSettings()
+                    #else
+                    appModel.settingsPresented = true
+                    #endif
+                }
                 #if os(macOS)
-                openSettings()
-                #else
-                appModel.settingsPresented = true
+                CardButton("Done") { dismiss() }
+                    .keyboardShortcut(.defaultAction)
                 #endif
             }
-        case .add: row("Add Account…", "person.badge.plus") { addAccount() }
-        case .signOut:
-            row("Sign Out", "rectangle.portrait.and.arrow.forward", tint: .red) { showingSignOutConfirm = true }
         }
-    }
-
-    private func row(_ title: LocalizedStringKey, _ symbol: String, tint: Color? = nil, opens: Bool = false,
-                     action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                Image(systemName: symbol)
-                    .font(.body)
-                    .foregroundStyle(tint ?? .secondary)
-                    .frame(width: 24)
-                    .accessibilityHidden(true)
-                Text(title).foregroundStyle(tint ?? .primary)
-                Spacer(minLength: 0)
-                if opens {
-                    Image(systemName: "chevron.forward")
-                        .font(.footnote.weight(.semibold))
-                        .foregroundStyle(.tertiary)
-                        .accessibilityHidden(true)
-                }
-            }
-            .sheetRow()
-        }
-        .buttonStyle(SheetRowButtonStyle())
-    }
-
-    @ViewBuilder
-    private func channelsTitle(_ account: AccountSummary) -> some View {
-        if channelAccounts.count > 1 {
-            Text(verbatim: account.email.isEmpty ? account.displayName : account.email)
-        } else {
-            Text("Channels")
-        }
-    }
-
-    /// Who is listening, as the top of an Apple account page has it.
-    private var identityHeader: some View {
-        let profile = auth.listeningAs?.activeProfile
-        let name = profile?.name ?? auth.accountName ?? auth.listeningAs?.displayName ?? String(localized: "Signed In")
-        let detail = [auth.accountEmail, profile?.handle].compactMap { $0 }.first { !$0.isEmpty }
-        return VStack(spacing: 10) {
-            Avatar(url: profile?.avatar ?? auth.accountPhotoUrl, name: name, side: 72)
-            VStack(spacing: 2) {
-                Text(name)
-                    .font(.title3.weight(.semibold))
-                    .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                if let detail {
-                    Text(detail)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .truncationMode(.middle)
-                }
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
+        .padding(14)
     }
 
     @ViewBuilder
@@ -273,47 +226,6 @@ struct AccountProfileSheet: View {
         .padding(.vertical, 4)
     }
 
-    private func profileRow(account: AccountSummary, profile: AccountProfile) -> some View {
-        let isSelected = auth.listeningAs?.id == account.id
-            && auth.listeningAs?.activeProfileId == profile.id
-
-        return Button {
-            auth.select(accountId: account.id, profileId: profile.id)
-            #if os(iOS)
-            Haptics.play(.tap)
-            #endif
-        } label: {
-            HStack(spacing: 12) {
-                Avatar(url: profile.avatar, name: profile.name, side: 36)
-                    .overlay(Circle().strokeBorder(Color.white.opacity(0.18), lineWidth: 0.5))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(profile.name)
-                        .foregroundStyle(.primary)
-                        .lineLimit(1)
-                    if !profile.handle.isEmpty {
-                        Text(profile.handle)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
-                }
-
-                Spacer(minLength: 0)
-
-                if isSelected {
-                    Image(systemName: "checkmark")
-                        .scaledFont(size: 14, weight: .semibold)
-                        .foregroundStyle(Color.accentColor)
-                        .accessibilityLabel("Listening as this channel")
-                }
-            }
-            .sheetRow()
-        }
-        .buttonStyle(SheetRowButtonStyle())
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
     private func addAccount() {
         dismiss()
         Task { @MainActor in
@@ -322,6 +234,33 @@ struct AccountProfileSheet: View {
         }
     }
 
+}
+
+private struct CardButton: View {
+    let title: LocalizedStringKey
+    let symbol: String?
+    let action: () -> Void
+
+    init(_ title: LocalizedStringKey, symbol: String? = nil, action: @escaping () -> Void) {
+        self.title = title
+        self.symbol = symbol
+        self.action = action
+    }
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 7) {
+                if let symbol { Image(systemName: symbol).accessibilityHidden(true) }
+                Text(title).lineLimit(1).minimumScaleFactor(0.8)
+            }
+            .font(.callout.weight(.semibold))
+            .padding(.horizontal, 8)
+            .frame(maxWidth: .infinity, minHeight: 48)
+            .background(.primary.opacity(0.07), in: .rect(cornerRadius: 15, style: .continuous))
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+    }
 }
 
 /// The upstream account affordance at the right end of the top bar.
