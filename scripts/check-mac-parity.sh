@@ -28,8 +28,8 @@ require AppleApp/Sources/UI/MacShell.swift \
   'MacCompactNavigationBar()' 'compact-width shell shows navigation'
 require AppleApp/Sources/UI/MacShell.swift \
   'appModel.requestedTab = tab' 'compact navigation routes through the root tab request'
-require AppleApp/Sources/App/AntaraApp.swift \
-  '.modifier(MacWindowAccountToolbar())' 'window-level toolbar exposes account switching once'
+require AppleApp/Sources/UI/MacShell.swift \
+  '.popover(isPresented: $presented, arrowEdge: .bottom) { AccountProfileSheet() }' 'the toolbar account button opens account switching'
 require AppleApp/Sources/UI/MacMiniPlayer.swift \
   'window.deminiaturize(nil)' 'Dock reopen restores a minimized main window'
 require AppleApp/Sources/UI/MacMiniPlayer.swift \
