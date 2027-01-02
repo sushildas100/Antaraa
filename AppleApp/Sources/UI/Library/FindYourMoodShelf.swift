@@ -292,6 +292,7 @@ struct FindYourMoodShelf: View {
                 }
                 .padding(.vertical, 2)
             }
+            .homeStrings(behind: StringRow(card: tileSide, gap: 14, art: tileSide, gutter: inset))
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }
@@ -343,6 +344,7 @@ struct FindYourMoodTile: View {
                     .font(Theme.Fonts.itemTitle)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
+                    .overHomeStrings()
                     .frame(width: side, alignment: .leading)
             }
         }

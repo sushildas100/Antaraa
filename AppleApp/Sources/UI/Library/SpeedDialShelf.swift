@@ -132,6 +132,7 @@ struct SpeedDialShelf: View {
                 }
                 .padding(.vertical, 2)
             }
+            .homeStrings(behind: StringRow(card: tileSide, gap: speedDialGap, gutter: inset))
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { width = $0 }
     }

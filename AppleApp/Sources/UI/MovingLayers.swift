@@ -6,72 +6,18 @@ import UIKit
 #endif
 import AntaraShared
 
-/// The brand's five stripes, warm to cool: the wave's run of colour, and the
-/// cassette's label.
-enum BrandStripes {
-    private static let stops: [(Double, Double, Double)] = [
-        (255, 159, 28), (255, 106, 61), (255, 45, 120), (181, 47, 192), (123, 47, 247),
-    ]
-
-    /// The stripes as one continuous run, at `t` from 0 to 1.
-    static func color(at t: Double) -> CGColor {
-        let place = min(max(t, 0), 1) * Double(stops.count - 1)
-        let index = min(Int(place), stops.count - 2)
-        let part = place - Double(index)
-        let (a, b) = (stops[index], stops[index + 1])
-        func mix(_ x: Double, _ y: Double) -> CGFloat { CGFloat((x + (y - x) * part) / 255) }
-        return CGColor(red: mix(a.0, b.0), green: mix(a.1, b.1), blue: mix(a.2, b.2), alpha: 1)
-    }
-}
-
-/// The logo's own little sound wave, carried on across the top of Home. It
-/// dances while a song plays and settles into a low line when none does.
-struct SoundWave: View {
-    @Environment(PlaybackController.self) private var controller
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.layoutDirection) private var layoutDirection
-
-    var body: some View {
-        SoundWaveLayers(
-            playing: controller.isPlaying,
-            still: reduceMotion,
-            mirrored: layoutDirection == .rightToLeft
-        )
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-}
-
 #if os(iOS)
-private typealias LayersRepresentable = UIViewRepresentable
-private typealias LayersBase = UIView
+typealias LayersRepresentable = UIViewRepresentable
+typealias LayersBase = UIView
 #else
-private typealias LayersRepresentable = NSViewRepresentable
-private typealias LayersBase = NSView
+typealias LayersRepresentable = NSViewRepresentable
+typealias LayersBase = NSView
 #endif
-
-private struct SoundWaveLayers: LayersRepresentable {
-    let playing: Bool
-    let still: Bool
-    let mirrored: Bool
-
-    #if os(iOS)
-    func makeUIView(context: Context) -> SoundWaveView { SoundWaveView(frame: .zero) }
-    func updateUIView(_ view: SoundWaveView, context: Context) {
-        view.configure(playing: playing, still: still, mirrored: mirrored)
-    }
-    #else
-    func makeNSView(context: Context) -> SoundWaveView { SoundWaveView(frame: .zero) }
-    func updateNSView(_ view: SoundWaveView, context: Context) {
-        view.configure(playing: playing, still: still, mirrored: mirrored)
-    }
-    #endif
-}
 
 /// A view whose layers are moved by Core Animation, for the reason
 /// `PlayingBars` gives: the render server runs the motion, and the app does no
 /// work per frame. `place` lays the layers out, `animate` starts or stops them.
-private class MovingLayersView: LayersBase {
+class MovingLayersView: LayersBase {
     #if os(iOS)
     private var foregroundObserver: NSObjectProtocol?
     final var host: CALayer { layer }
@@ -136,100 +82,6 @@ private class MovingLayersView: LayersBase {
         animate()
     }
     #endif
-}
-
-private final class SoundWaveView: MovingLayersView {
-    /// A bar's width, and from one bar to the next.
-    private static let bar: CGFloat = 4.5
-    private static let step: CGFloat = 8.25
-    private static let low: CGFloat = 6
-    /// How much of its full height the wave keeps while nothing plays.
-    private static let resting: CGFloat = 0.16
-    /// One round of the dance, which ends where it began.
-    private static let round: CFTimeInterval = 5
-    private static let frames = 60
-    private static let settle: CFTimeInterval = 0.5
-
-    private var bars: [CALayer] = []
-    private var placedSize = CGSize.zero
-    private var playing = false
-    private var still = false
-    private var mirrored = false
-
-    func configure(playing: Bool, still: Bool, mirrored: Bool) {
-        guard playing != self.playing || still != self.still || mirrored != self.mirrored else { return }
-        let turned = mirrored != self.mirrored
-        self.playing = playing
-        self.still = still
-        self.mirrored = mirrored
-        if turned { placedSize = .zero; place() } else { animate() }
-    }
-
-    /// How tall a bar stands, 0 to 1, at `time` from 0 to 1 through the round:
-    /// nothing at either end, fullest in the middle, each bar on its own beat.
-    private static func level(_ index: Int, of count: Int, at time: Double) -> CGFloat {
-        guard count > 1 else { return 0 }
-        let i = Double(index)
-        let swell = max(0, sin(.pi * i / Double(count - 1)))
-        let drift = 0.9 * sin(i * 0.7 + 2 * .pi * time) - 0.9 * sin(i * 0.7)
-        return CGFloat(swell * (0.3 + 0.7 * abs(sin(i * 1.15 + 0.4 + 4 * .pi * time + drift))))
-    }
-
-    private func height(_ index: Int, at time: Double, swell: CGFloat) -> CGFloat {
-        Self.low + max(0, bounds.height - Self.low) * swell * Self.level(index, of: bars.count, at: time)
-    }
-
-    override func place() {
-        guard bounds.size != placedSize else { return }
-        placedSize = bounds.size
-        let span = bounds.width - Self.bar
-        // Too few bars would not read as a wave.
-        let count = span < 48 ? 0 : Int(span / Self.step) + 1
-        withoutActions {
-            while bars.count > count { bars.removeLast().removeFromSuperlayer() }
-            while bars.count < count {
-                let layer = CALayer()
-                layer.cornerRadius = Self.bar / 2
-                host.addSublayer(layer)
-                bars.append(layer)
-            }
-            for (index, layer) in bars.enumerated() {
-                let part = CGFloat(index) / CGFloat(max(count - 1, 1))
-                let x = Self.bar / 2 + span * (mirrored ? 1 - part : part)
-                layer.backgroundColor = BrandStripes.color(at: Double(part))
-                layer.position = CGPoint(x: x, y: bounds.height / 2)
-            }
-        }
-        animate()
-    }
-
-    override func animate() {
-        let moving = playing && !still && window != nil
-        withoutActions {
-            for (index, layer) in bars.enumerated() {
-                let before = layer.presentation()?.bounds.height ?? layer.bounds.height
-                let after = height(index, at: 0, swell: playing ? 1 : Self.resting)
-                layer.removeAllAnimations()
-                layer.bounds = CGRect(x: 0, y: 0, width: Self.bar, height: after)
-                guard !still, window != nil else { continue }
-                // From wherever the bar stands to where it is going, then on.
-                let settle = CABasicAnimation(keyPath: "bounds.size.height")
-                settle.fromValue = before
-                settle.toValue = after
-                settle.duration = Self.settle
-                settle.timingFunction = CAMediaTimingFunction(name: .easeInEaseOut)
-                layer.add(settle, forKey: "settle")
-                guard moving else { continue }
-                let dance = CAKeyframeAnimation(keyPath: "bounds.size.height")
-                dance.values = (0...Self.frames).map { height(index, at: Double($0) / Double(Self.frames), swell: 1) }
-                dance.duration = Self.round
-                dance.repeatCount = .infinity
-                dance.beginTime = layer.convertTime(CACurrentMediaTime(), from: nil) + Self.settle
-                dance.isRemovedOnCompletion = false
-                layer.add(dance, forKey: "dance")
-            }
-        }
-    }
 }
 
 // MARK: - The cassette's reels
