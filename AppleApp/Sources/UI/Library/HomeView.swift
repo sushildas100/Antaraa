@@ -28,6 +28,11 @@ struct HomeView: View {
     /// Counts taps on the dressed-up mark; each sets off confetti.
     @State private var confettiBurst = 0
 
+    #if os(macOS)
+    /// The sky has begun to scroll away under the title bar.
+    @State private var scrolled = false
+    #endif
+
     private var occasion: Occasion? { OccasionClock.shared.today }
 
     var body: some View {
@@ -300,6 +305,15 @@ struct HomeView: View {
                     .padding(.vertical, 20)
                 }
             }
+            #if os(macOS)
+            .onScrollGeometryChange(for: Bool.self) { geometry in
+                geometry.contentOffset.y + geometry.contentInsets.top > 8
+            } action: { _, isScrolled in
+                scrolled = isScrolled
+            }
+            // The sky reaches the window's top edge until it scrolls away.
+            .toolbarBackgroundVisibility(scrolled ? .automatic : .hidden, for: .windowToolbar)
+            #endif
             .modifier(ExternalScrollPosition(position: scrollPosition))
         }
     }

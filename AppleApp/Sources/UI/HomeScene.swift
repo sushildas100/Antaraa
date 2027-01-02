@@ -129,6 +129,16 @@ private final class HomeSceneView: MovingLayersView {
         #endif
     }
 
+    /// A Mac with a mouse keeps its scroll bar in view, in a strip of its own
+    /// that the scene would otherwise stop dead at.
+    private var besideScroller: Bool {
+        #if os(iOS)
+        false
+        #else
+        NSScroller.preferredScrollerStyle == .legacy
+        #endif
+    }
+
     override func place() {
         guard let part, bounds.width > 0, bounds.height > 0 else { return }
         let unit = SceneBoard.unit
@@ -145,6 +155,10 @@ private final class HomeSceneView: MovingLayersView {
             let left = (bounds.width - width) / 2
             stage.position = CGPoint(x: mirrored ? left + width : left, y: 0)
             stage.transform = CATransform3DMakeScale(mirrored ? -unit : unit, unit, 1)
+            // The mask is the page's width, not the drawing's.
+            fade.frame = CGRect(
+                x: -left / unit, y: 0, width: bounds.width / unit, height: bounds.height / unit
+            )
         }
         guard next != look else { return }
         let old = scene
@@ -154,10 +168,7 @@ private final class HomeSceneView: MovingLayersView {
         let scene = SceneLayers(part: part, dark: dark, size: size, scale: next.scale)
         self.scene = scene
         withoutActions {
-            if fade.bounds.size != size {
-                fade.bounds = CGRect(origin: .zero, size: size)
-                fade.contents = SceneBoard.fade(height: size.height)
-            }
+            fade.contents = SceneBoard.fade(height: size.height, trailing: besideScroller ? 0.06 : 0)
             stage.addSublayer(scene.root)
         }
         if fades, let old {
@@ -201,12 +212,20 @@ private enum SceneBoard {
         (0, 1), (0.34, 1), (0.46, 0.93), (0.58, 0.74), (0.70, 0.45), (0.82, 0.19), (0.92, 0.05), (1, 0),
     ]
 
-    static func fade(height full: CGFloat) -> CGImage? {
+    /// The mask for a scene `full` units tall, going also over the last
+    /// `trailing` part of its width.
+    static func fade(height full: CGFloat, trailing: CGFloat) -> CGImage? {
         let sky = full - height
-        return picture(CGSize(width: 1, height: full), scale: 1) { context in
+        return picture(CGSize(width: trailing > 0 ? 200 : 1, height: full), scale: 1) { context in
             context.fill(
                 fading.map { (($0.0 * height + sky) / full, CGColor(gray: 0, alpha: $0.1)) },
                 from: 0, to: full
+            )
+            guard trailing > 0 else { return }
+            context.setBlendMode(.destinationIn)
+            context.fill(
+                [(0, CGColor(gray: 0, alpha: 1)), (1, CGColor(gray: 0, alpha: 0))],
+                from: 200 * (1 - trailing), to: 199, across: true
             )
         }
     }
@@ -368,11 +387,12 @@ private extension CGContext {
         )
     }
 
-    /// Fills the clip with `stops` running down from `top` to `bottom`.
-    func fill(_ stops: [(CGFloat, CGColor)], from top: CGFloat, to bottom: CGFloat) {
+    /// Fills the clip with `stops` running down from `start` to `end`, or `across`.
+    func fill(_ stops: [(CGFloat, CGColor)], from start: CGFloat, to end: CGFloat, across: Bool = false) {
         guard let gradient = ramp(stops) else { return }
         drawLinearGradient(
-            gradient, start: CGPoint(x: 0, y: top), end: CGPoint(x: 0, y: bottom),
+            gradient, start: CGPoint(x: across ? start : 0, y: across ? 0 : start),
+            end: CGPoint(x: across ? end : 0, y: across ? 0 : end),
             options: [.drawsBeforeStartLocation, .drawsAfterEndLocation]
         )
     }
