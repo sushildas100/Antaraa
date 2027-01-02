@@ -280,6 +280,9 @@ struct HomeChipContent: View {
                         .background(.quaternary.opacity(0.45), in: RoundedRectangle(cornerRadius: 12))
                         .accessibilityElement(children: .contain)
                         .accessibilityHint(message)
+                    } else if (state.continuation ?? "").isEmpty {
+                        // Edge to edge, out of the shelves' gutter.
+                        HomeEnding().padding(.horizontal, -24)
                     }
                 }
                 .padding(.horizontal, 24)
